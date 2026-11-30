@@ -1,0 +1,61 @@
+{
+  "schema_version": "core-generation-closeout-v1",
+  "generation_finished_at": "2026-11-30T13:08:26.008449Z",
+  "status": "generation_complete_pending_semantic_review",
+  "planned_trials": 123,
+  "terminal_trials": 123,
+  "complete_trials": 112,
+  "raw_status_counts": {
+    "complete": 112,
+    "task_limit": 1,
+    "infrastructure_failure": 2,
+    "interrupted": 8
+  },
+  "owner_interrupted": [
+    "cell-034",
+    "cell-067",
+    "cell-073",
+    "cell-091",
+    "cell-107"
+  ],
+  "whole_trial_timeouts": [
+    "cell-069",
+    "cell-072"
+  ],
+  "known_local_native_deadline": [
+    "cell-071"
+  ],
+  "resource_interrupted": [
+    "cell-112"
+  ],
+  "infrastructure_failures": [
+    "cell-055",
+    "cell-121"
+  ],
+  "never_started_trials": 0,
+  "started_trial_repeats": 0,
+  "original_source_bindings_verified": 494,
+  "amendment_bindings_verified": 7,
+  "partial_token_usage_not_inferred": true,
+  "last_two_artifact_acceptance": {
+    "cell-122": false,
+    "cell-123": false
+  },
+  "ranking": "No overall quality ranking from generation or formal checks alone. Existing deterministic checks and semantic/source judgments stay separate.",
+  "private_closeout": "results/agentic-studies/profiled-core-comparison-v0.1/preparation-20261126T173838Z/generation-closeout-20261130T160951Z.json",
+  "semantic_assessment": {
+    "status": "pending_semantic_review",
+    "planned_slots": 78,
+    "existing_contracts_only": true,
+    "masked_bundles_required": true,
+    "paid_judge_api": false,
+    "operator_knows_model_set_and_schedule": true,
+    "judgments_must_precede_analytical_unmasking": true,
+    "regularly_completed_trial_slots": 73,
+    "completed_direct_text_trial_slots": 44,
+    "completed_log_document_trial_slots": 29,
+    "candidate_artifact_admission": "Not yet checked: lifecycle completion is not evidence of a parseable or semantically gradable final report. Inspect existing outcome/artifact validity before judging."
+  },
+  "verified_epoch_artifact_hashes": 11642,
+  "epochs": 9
+}

@@ -35,6 +35,12 @@ The following remain local even if they are tracked in the research history:
 - the chronological research diary and mutable project status notes; and
 - editor, environment, dependency, cache, and build artifacts.
 
+The exporter applies one explicit field projection to the curated profiled-core
+assessment JSON: opaque judge candidate IDs are removed from its cell records.
+Numeric results and run IDs are retained. The frozen local research report is
+unchanged; other artifacts, including all frozen task fixtures, are copied
+byte-for-byte. Unexpected remaining candidate identifiers reject that export.
+
 Project-authored reference dossiers are public where they summarize and cite
 sources without reproducing them. All log-incident fixtures are synthetic.
 Binary benchmark fixtures are admitted only by exact path and frozen SHA-256;

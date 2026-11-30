@@ -1,0 +1,62 @@
+{
+  "schema_version": "core-profile-comparison-preparation-summary-v1",
+  "status": "prepared_pending_joint_start_decision",
+  "date": "2026-11-26",
+  "private_preparation": "results/agentic-studies/profiled-core-comparison-v0.1/preparation-20261126T173838Z",
+  "plan_sha256": "90ba9ebc52f2a5ed8e18e494035dcb15d5fc77ddf90e4697bfa4d1a906c324f8",
+  "models": [
+    {
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "think": true,
+      "profile_id": "bolt74b-thinking-ollama04017-core-proposed-v1"
+    },
+    {
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "think": "max",
+      "profile_id": "inkling2-mini-max-ollama04017-core-proposed-v1"
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "think": "xhigh",
+      "profile_id": "qwen38-xhigh-ollama04017-core-v2"
+    }
+  ],
+  "distinct_cases": 23,
+  "cells_per_model": 41,
+  "total_cells": 123,
+  "systems_per_model": {
+    "direct": 19,
+    "mini": 8,
+    "pi": 8,
+    "mirror": 3,
+    "vibe": 3
+  },
+  "repeats": 1,
+  "seed": 42,
+  "context_per_request": 131072,
+  "aggregate_token_cap": null,
+  "whole_trial_timeout_seconds": 3600,
+  "maximum_active_safety_hours_not_forecast": 123,
+  "execution_authorized": false,
+  "model_generations_in_preparation": 0,
+  "source_bindings": 494,
+  "offline_tests": {
+    "command": "PYTHONPATH=tests python3 -B -m unittest discover -s tests -t .",
+    "tests_run": 865,
+    "passed": 855,
+    "skipped": 10,
+    "errors": 0,
+    "failures": 0,
+    "log": "offline-validation/core-comparison-regression-v2.log",
+    "previous_attempt": "v1 omitted the legacy tests import path and had two import errors; preserved, not a measurement"
+  },
+  "focused_tests_passed": 8,
+  "fixture_lifecycles_passed": 13,
+  "semantic_review_queue": {
+    "existing_text_rubric": 45,
+    "supplemental_log_document": 33
+  },
+  "historical_evidence_unchanged": true,
+  "protected_historical_files": 112,
+  "resource_observation": "Nomic and BGE resident; four known services registered. No model/process state changed. Fresh exclusive window required at execution."
+}

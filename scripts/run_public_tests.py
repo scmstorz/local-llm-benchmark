@@ -20,6 +20,7 @@ PUBLIC_TEST_MODULES = (
     "tests.test_coding",
     "tests.test_coding_track_a_report",
     "tests.test_core_suite",
+    "tests.test_core_comparison_assessment",
     "tests.test_core_records",
     "tests.test_core_records_v03",
     "tests.test_external_cli",

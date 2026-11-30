@@ -1,0 +1,377 @@
+{
+  "schema_version": "core-profile-live-qualification-report-v1",
+  "at": "2026-11-25T19:39:14.628519+00:00",
+  "status": "partial_qualification_stopped_for_owner_feedback",
+  "selected_registry": "models/core-comparison-profiles-v0.2.json",
+  "qwen_owner_selected_reasoning": "xhigh",
+  "new_registry_preserves_historical_v01": true,
+  "controls": {
+    "context_per_request": 131072,
+    "complete_trial_seconds": 3600,
+    "aggregate_token_cap": null,
+    "seed": 42,
+    "technical_parity_output_tokens": 1,
+    "cli_output": "exact remaining context"
+  },
+  "rows": [
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t01",
+      "kind": "parity",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "think": true,
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 11.466829708311707,
+      "generation_requests": 1,
+      "wire_requests": 1,
+      "input_tokens": 23,
+      "generated_tokens_including_thinking": 1,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t02",
+      "kind": "parity",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "think": "max",
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 6.6741553749889135,
+      "generation_requests": 1,
+      "wire_requests": 1,
+      "input_tokens": 23,
+      "generated_tokens_including_thinking": 1,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t03",
+      "kind": "parity",
+      "model": "qwen3.8:27b-mlx",
+      "think": "xhigh",
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 5.606376083102077,
+      "generation_requests": 1,
+      "wire_requests": 1,
+      "input_tokens": 59,
+      "generated_tokens_including_thinking": 1,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t04",
+      "kind": "pi",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "think": true,
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 25.361531666945666,
+      "generation_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 1275,
+      "generated_tokens_including_thinking": 238,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0,
+        461
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t05",
+      "kind": "pi",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "think": "max",
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 18.051191207952797,
+      "generation_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 833,
+      "generated_tokens_including_thinking": 387,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0,
+        187
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t06",
+      "kind": "pi",
+      "model": "qwen3.8:27b-mlx",
+      "think": "xhigh",
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 10.675172834191471,
+      "generation_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 1168,
+      "generated_tokens_including_thinking": 118,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0,
+        85
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t07",
+      "kind": "mirror",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "think": true,
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 39.33588208304718,
+      "generation_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 5168,
+      "generated_tokens_including_thinking": 188,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0,
+        127
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t08",
+      "kind": "mirror",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "think": "max",
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 22.534010000061244,
+      "generation_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 4915,
+      "generated_tokens_including_thinking": 335,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0,
+        137
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t09",
+      "kind": "mirror",
+      "model": "qwen3.8:27b-mlx",
+      "think": "xhigh",
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 17.875583791639656,
+      "generation_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 4481,
+      "generated_tokens_including_thinking": 139,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0,
+        85
+      ]
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t10",
+      "kind": "vibe",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "think": true,
+      "qualified": false,
+      "status": "technical_failure",
+      "active_seconds": 69.033181166742,
+      "generation_requests": 4,
+      "wire_requests": 5,
+      "input_tokens": 17399,
+      "generated_tokens_including_thinking": 522,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": {
+        "type": "ValueError",
+        "message": "Incomplete CLI backend request"
+      },
+      "history_reasoning_supplied_characters": [
+        0,
+        224,
+        308,
+        636
+      ]
+    },
+    {
+      "study_id": "followup-20261125T192919Z",
+      "trial_id": "t01",
+      "kind": "mini_json",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "think": true,
+      "qualified": true,
+      "status": "complete",
+      "active_seconds": 85.22715641604736,
+      "generation_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 310,
+      "generated_tokens_including_thinking": 1430,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": null,
+      "history_reasoning_supplied_characters": [
+        0,
+        0
+      ]
+    },
+    {
+      "study_id": "followup-20261125T192919Z",
+      "trial_id": "t02",
+      "kind": "mini_json",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "think": "max",
+      "qualified": false,
+      "status": "technical_failure",
+      "active_seconds": 53.384448166936636,
+      "generation_requests": 1,
+      "wire_requests": 1,
+      "input_tokens": 86,
+      "generated_tokens_including_thinking": 1772,
+      "input_tokenizer_parity": true,
+      "actual_context": 131072,
+      "backend_empty": true,
+      "timeout": false,
+      "error": {
+        "type": "ValueError",
+        "message": "Expected exactly one in-scope Mini read action"
+      },
+      "history_reasoning_supplied_characters": [
+        0
+      ]
+    }
+  ],
+  "totals": {
+    "attempts": 12,
+    "passed_attempts": 10,
+    "failed_attempts": 2,
+    "actual_generations": 22,
+    "wire_requests": 23,
+    "blocked_before_generation": 1,
+    "generated_tokens_including_thinking": 5132,
+    "active_seconds": 365.2255184999667,
+    "timeouts": 0
+  },
+  "accepted_scope": [
+    "All three deployed models: exact tokenizer parity and observed131072context.",
+    "Pi and Mirror: all three model/profile native file-read/tool-return/final cycles passed. Supplied reasoning retained on continuation.",
+    "Bolt: Mini native format/schema/parser/real-read/finish cycle passed."
+  ],
+  "failures": [
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t10",
+      "outcome": "Vibe/Bolt relative-path probe failed",
+      "observed": "Three denied shell navigation attempts; then scratchpad/probe.txt guessed incorrectly. Four generations; fifth wire request blocked before generation. No timeout.",
+      "confound": "Probe omitted workspace hint that regular benchmark provides; read-only sandbox denied shell though advertised Vibe tools included bash. No causal isolation or model-quality conclusion.",
+      "new_condition_status": "Absolute workspace/file hint condition prepared and offline-tested for all three Vibe models; not yet executed, because follow-up stopped earlier."
+    },
+    {
+      "study_id": "followup-20261125T192919Z",
+      "trial_id": "t02",
+      "outcome": "Inkling Mini short-prompt probe returned valid finish JSON without a read",
+      "observed": "Model said no native read_file tool available and refused to invent contents. Input86tokens,output1772tokens,normal stop,53.384seconds whole active trial.",
+      "confound": "Short custom system prompt did not include the original Mini action examples or clearly describe controller-executed JSON actions. format=JSON-schema constrains syntax but does not itself explain the tool contract in the visible prompt.",
+      "interpretation": "Structured output transport works; action selection/instructions remain unqualified. No proof that Inkling cannot use Mini or that reasoning max is poor.",
+      "next_condition": "Use exact original Mini v0.3 system prompt, unchanged schema/parser/engine; offline-tested, no further live generation."
+    }
+  ],
+  "pending": {
+    "directory": "results/agentic-dry-runs/core-profile-live-qualification-v0.1/original-prompt-preparation-20261125T193758Z",
+    "plan_sha256": "a915375f9afb38e07f36ed9add0a019fe9bd4e29c7419893d326ffde32c87523",
+    "status": "prepared_not_started_awaiting_owner_feedback",
+    "trials": 5,
+    "new_generation_ceiling": 16,
+    "combined_generation_ceiling": 38,
+    "scope": "Mini original-prompt cycles for Inkling and Qwen; Vibe absolute-workspace cycles for all three. Reuse passed Bolt Mini.",
+    "profile_changes": null
+  },
+  "validation": {
+    "studies": [
+      {
+        "study_id": "preparation-20261125T185820Z",
+        "sources_checked": 206,
+        "artifacts_checked": 427,
+        "unchanged": true
+      },
+      {
+        "study_id": "followup-20261125T192919Z",
+        "sources_checked": 589,
+        "artifacts_checked": 59,
+        "unchanged": true
+      }
+    ],
+    "protected_historical_files_unchanged": 112,
+    "qwen_calibration_freezes_unchanged": true,
+    "all_attempted_postflights_empty": true,
+    "all_completed_requests_exact_input_count_match": true,
+    "all_effective_thinking_controls_match_selected_profiles": true
+  },
+  "limitations": [
+    "Technical fixtures, no model quality scores or broad suite results.",
+    "Native CLI read and Mini shared action engine are limited interface checks; no full lifecycle, edit, public-test, compaction or full-window stress qualification.",
+    "Both failed conditions remain failed and frozen; future variants are separate and may not be pooled or substituted.",
+    "Corrected prompts only tested with fixtures so far; success with actual models is unknown.",
+    "Original Qwen xhigh Mini log calibration remains valid historical evidence, not a newly executed Mini probe in this condition.",
+    "No full123-cell performance comparison started."
+  ],
+  "resource_state": {
+    "final_backend_empty": true,
+    "consumer_services_restarted": false
+  },
+  "next_step": "Owner feedback at the predeclared failed-follow-up boundary; then decide whether to execute the five prepared corrected rest probes before broad-suite preparation."
+}

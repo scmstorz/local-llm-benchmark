@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -38,6 +40,10 @@ PUBLIC_DOCS = {
     "docs/core-records-v0.2.md",
     "docs/core-suite-v0.1.md",
     "docs/model-profile-controls-v0.1.md",
+    "docs/core-profile-integration-v0.1.md",
+    "docs/core-profile-comparison-v0.1.md",
+    "docs/core-profile-live-qualification-v0.1.md",
+    "docs/core-transport-amendment-v0.2.md",
     "docs/benchmark-design.md",
     "docs/coding-routing-roadmap.md",
     "docs/hard-knowledge-v0.2.md",
@@ -77,6 +83,21 @@ PRIVATE_RUNTIME_PREFIXES = (
     "integrations/mirror/.venv/",
     "integrations/vibe/.venv/",
 )
+
+
+def public_report_payload(relative: str, payload: bytes) -> bytes:
+    """Remove judge-to-model bindings from one curated report copy only."""
+    if relative != "reports/core-profile-comparison-assessment-v0.1.json":
+        return payload
+    value = json.loads(payload)
+    if value.get("schema_version") != "profiled-core-assessment-v0.1":
+        raise ValueError("Unreviewed core assessment report schema")
+    for cell in value["cells"]:
+        cell.pop("candidate_id", None)
+    result = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    if re.search(rb"candidate-[a-z0-9-]+|\"candidate_id\"", result):
+        raise ValueError("Unexpected private candidate identity in public report")
+    return result
 
 
 def git(repo: Path, *args: str) -> str:
@@ -135,6 +156,9 @@ def main() -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         if source.is_symlink():
             target.symlink_to(source.readlink())
+        elif relative == "reports/core-profile-comparison-assessment-v0.1.json":
+            target.write_bytes(public_report_payload(relative, source.read_bytes()))
+            shutil.copystat(source, target)
         else:
             shutil.copy2(source, target)
 

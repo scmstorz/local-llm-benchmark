@@ -20,6 +20,15 @@ representative tasks and ten cells per deployment, with its candidate and
 runtime deliberately unbound. Structured extraction and normalization is
 reserved for the next suite version.
 
+The [profiled Bolt/Inkling/Qwen comparison](reports/core-profile-comparison-assessment-v0.1.md)
+now covers all 23 cases and 41 task/system positions per deployment (123 total),
+including Mirror CLI and Mistral Vibe on coding. Its 44 direct-text judgments,
+43 pairwise comparisons and 29 log/document source reviews were frozen before
+analytical unmasking. Qwen xhigh leads the three text-family means; Inkling max
+is faster on knowledge and summaries. Coding success, transport failures,
+censored attempts and source grounding remain separate. This single-seed
+development comparison does not establish a universal model or harness winner.
+
 The [selected first cohort](models/cohorts/core-first-comparison-2026-10-17.json)
 binds installed Qwen 3.8, Gemma 4 MLX and Nemotron 3.5 Lightning MLX under
 Ollama 0.40.5. Its [first comparison results](reports/core-first-comparison-20261017.md)

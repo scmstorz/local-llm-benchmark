@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import subprocess
+import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from scripts.audit_public_snapshot import audit
-from scripts.export_public_snapshot import is_public
+from scripts.export_public_snapshot import is_public, public_report_payload
 from scripts.prepare_public_release import (
     canonical_remote,
     run_full_candidate_diff_check,
@@ -17,6 +18,22 @@ from scripts.run_public_tests import PUBLIC_TEST_MODULES, REPO_ROOT
 
 
 class PublicSnapshotPolicyTests(unittest.TestCase):
+    def test_core_report_publication_removes_mapping_without_changing_results(self) -> None:
+        value = {"schema_version": "profiled-core-assessment-v0.1",
+                 "cells": [{"cell_id": "cell-001", "candidate_id": "candidate-secret",
+                            "model": "model", "quality_score": 83.5}]}
+        raw = json.dumps(value).encode()
+        public = json.loads(public_report_payload(
+            "reports/core-profile-comparison-assessment-v0.1.json", raw))
+        self.assertNotIn("candidate_id", public["cells"][0])
+        self.assertEqual(public["cells"][0]["quality_score"], 83.5)
+        self.assertEqual(json.loads(raw), value)
+        self.assertEqual(public_report_payload("tasks/frozen.json", raw), raw)
+        value["unexpected"] = "candidate-secret"
+        with self.assertRaises(ValueError):
+            public_report_payload("reports/core-profile-comparison-assessment-v0.1.json",
+                                  json.dumps(value).encode())
+
     def test_public_project_artifacts_are_included(self) -> None:
         self.assertTrue(is_public(".gitattributes"))
         self.assertTrue(is_public("CHANGELOG.md"))

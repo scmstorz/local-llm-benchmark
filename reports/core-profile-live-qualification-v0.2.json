@@ -1,0 +1,1202 @@
+{
+  "schema_version": "core-profile-live-qualification-report-v2",
+  "at": "2026-11-26T06:15:29.900914+00:00",
+  "status": "five_owner_authorized_rest_probes_completed_one_exact_output_failure",
+  "registry": "models/core-comparison-profiles-v0.2.json",
+  "registry_sha256": "fe1e48ecf9cbec0ea039a223bf5e1dc3ef216ca5daec47608389da2089c706d0",
+  "model_profiles": [
+    {
+      "profile_id": "bolt74b-thinking-ollama04017-core-proposed-v1",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "model_digest": "d6d3deeca27134af015d1ab4d57ee655dd6d624dbef4f5dfd18f4b54f76bb554",
+      "ollama_version": "0.40.17",
+      "status": "proposed_needs_current_tool_history_qualification",
+      "think": true,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
+      "history_policy": "preserve_supplied",
+      "maximum_context_tokens": 262144,
+      "unadvertised_boolean_probe": false,
+      "basis": "Installed metadata and parameters captured before inference; source history semantics need qualification.",
+      "renderer": "nemotron-3.5-super",
+      "parser": "nemotron-3-nano"
+    },
+    {
+      "profile_id": "inkling2-mini-max-ollama04017-core-proposed-v1",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "model_digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+      "ollama_version": "0.40.17",
+      "status": "owner_selected_reasoning_needs_tool_history_qualification",
+      "think": "max",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      },
+      "history_policy": "preserve_supplied",
+      "maximum_context_tokens": 1048576,
+      "unadvertised_boolean_probe": false,
+      "basis": "Owner selected max in prior single-turn pilot; tools/history and current context remain unqualified.",
+      "renderer": "inkling2",
+      "parser": "inkling2"
+    },
+    {
+      "profile_id": "qwen38-xhigh-ollama04017-core-v2",
+      "model": "qwen3.8:27b-mlx",
+      "model_digest": "5642e97495e1a088883805981563dcdc4a040c2f53388b7a41d1f24d3622cf7e",
+      "ollama_version": "0.40.17",
+      "status": "owner_selected_pending_real_harness_qualification",
+      "think": "xhigh",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      },
+      "history_policy": "preserve_supplied",
+      "maximum_context_tokens": 262144,
+      "unadvertised_boolean_probe": false,
+      "basis": "Owner: ja, qwen mit xhigh. Fahr fort! Calibration reports/qwen38-reasoning-calibration-v0.1 supports a provisional quality-first choice, with substantial coding latency risk; no claim of universal superiority.",
+      "renderer": "qwen3.8",
+      "parser": "qwen3.5"
+    }
+  ],
+  "condition_id": "core-model-profile-overlay-v0.1",
+  "controls": {
+    "context_per_request": 131072,
+    "whole_trial_safety_seconds": 3600,
+    "aggregate_token_cap": null,
+    "seed": 42,
+    "parity_output_exception": 1,
+    "normal_output": "exact remaining context"
+  },
+  "five_rest_probes": [
+    {
+      "study_id": "original-prompt-preparation-20261125T193758Z",
+      "trial_id": "t01",
+      "interface": "mini_json",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "thinking": "max",
+      "original_qualified": true,
+      "original_checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 13.726399709004909,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 957,
+      "generated_tokens_including_thinking": 145,
+      "observed_thinking_characters": 293,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        },
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "original-prompt-preparation-20261125T193758Z",
+      "trial_id": "t02",
+      "interface": "mini_json",
+      "model": "qwen3.8:27b-mlx",
+      "thinking": "xhigh",
+      "original_qualified": true,
+      "original_checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 11.135808665771037,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 885,
+      "generated_tokens_including_thinking": 197,
+      "observed_thinking_characters": 548,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        },
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "original-prompt-preparation-20261125T193758Z",
+      "trial_id": "t03",
+      "interface": "vibe",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "thinking": true,
+      "original_qualified": false,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": false,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 46.38065658323467,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 8674,
+      "generated_tokens_including_thinking": 200,
+      "observed_thinking_characters": 258,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 139,
+          "preserved": 139,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": {
+        "type": "ValueError",
+        "message": "Technical probe requirements not satisfied"
+      }
+    },
+    {
+      "study_id": "unstarted-vibe-20261125T203643Z",
+      "trial_id": "t04",
+      "interface": "vibe",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "thinking": "max",
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 24.348606790881604,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 9001,
+      "generated_tokens_including_thinking": 201,
+      "observed_thinking_characters": 305,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 145,
+          "preserved": 145,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "unstarted-vibe-20261125T203643Z",
+      "trial_id": "t05",
+      "interface": "vibe",
+      "model": "qwen3.8:27b-mlx",
+      "thinking": "xhigh",
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 29.313156665768474,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 8486,
+      "generated_tokens_including_thinking": 211,
+      "observed_thinking_characters": 369,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 172,
+          "preserved": 172,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    }
+  ],
+  "latest_interface_matrix": [
+    {
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "interface": "pi",
+      "proof": {
+        "study_id": "preparation-20261125T185820Z",
+        "trial_id": "t04"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "interface": "pi",
+      "proof": {
+        "study_id": "preparation-20261125T185820Z",
+        "trial_id": "t05"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "interface": "pi",
+      "proof": {
+        "study_id": "preparation-20261125T185820Z",
+        "trial_id": "t06"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "interface": "mirror",
+      "proof": {
+        "study_id": "preparation-20261125T185820Z",
+        "trial_id": "t07"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "interface": "mirror",
+      "proof": {
+        "study_id": "preparation-20261125T185820Z",
+        "trial_id": "t08"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "interface": "mirror",
+      "proof": {
+        "study_id": "preparation-20261125T185820Z",
+        "trial_id": "t09"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "interface": "vibe",
+      "proof": {
+        "study_id": "original-prompt-preparation-20261125T193758Z",
+        "trial_id": "t03"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": false,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": false,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "interface": "mini_json",
+      "proof": {
+        "study_id": "followup-20261125T192919Z",
+        "trial_id": "t01"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      }
+    },
+    {
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "interface": "mini_json",
+      "proof": {
+        "study_id": "original-prompt-preparation-20261125T193758Z",
+        "trial_id": "t01"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "interface": "mini_json",
+      "proof": {
+        "study_id": "original-prompt-preparation-20261125T193758Z",
+        "trial_id": "t02"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      }
+    },
+    {
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "interface": "vibe",
+      "proof": {
+        "study_id": "unstarted-vibe-20261125T203643Z",
+        "trial_id": "t04"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "qwen3.8:27b-mlx",
+      "interface": "vibe",
+      "proof": {
+        "study_id": "unstarted-vibe-20261125T203643Z",
+        "trial_id": "t05"
+      },
+      "transport_and_tools": true,
+      "strict_original_probe_result": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    }
+  ],
+  "all_attempts": [
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t01",
+      "interface": "parity",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "thinking": true,
+      "original_qualified": true,
+      "original_checks": {},
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 11.466829708311707,
+      "model_requests": 1,
+      "wire_requests": 1,
+      "input_tokens": 23,
+      "generated_tokens_including_thinking": 1,
+      "observed_thinking_characters": 3,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t02",
+      "interface": "parity",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "thinking": "max",
+      "original_qualified": true,
+      "original_checks": {},
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 6.6741553749889135,
+      "model_requests": 1,
+      "wire_requests": 1,
+      "input_tokens": 23,
+      "generated_tokens_including_thinking": 1,
+      "observed_thinking_characters": 0,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t03",
+      "interface": "parity",
+      "model": "qwen3.8:27b-mlx",
+      "thinking": "xhigh",
+      "original_qualified": true,
+      "original_checks": {},
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 5.606376083102077,
+      "model_requests": 1,
+      "wire_requests": 1,
+      "input_tokens": 59,
+      "generated_tokens_including_thinking": 1,
+      "observed_thinking_characters": 2,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t04",
+      "interface": "pi",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "thinking": true,
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 25.361531666945666,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 1275,
+      "generated_tokens_including_thinking": 238,
+      "observed_thinking_characters": 623,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 461,
+          "preserved": 461,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t05",
+      "interface": "pi",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "thinking": "max",
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 18.051191207952797,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 833,
+      "generated_tokens_including_thinking": 387,
+      "observed_thinking_characters": 1286,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 187,
+          "preserved": 187,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t06",
+      "interface": "pi",
+      "model": "qwen3.8:27b-mlx",
+      "thinking": "xhigh",
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 10.675172834191471,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 1168,
+      "generated_tokens_including_thinking": 118,
+      "observed_thinking_characters": 239,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 85,
+          "preserved": 85,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t07",
+      "interface": "mirror",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "thinking": true,
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 39.33588208304718,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 5168,
+      "generated_tokens_including_thinking": 188,
+      "observed_thinking_characters": 231,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 127,
+          "preserved": 127,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t08",
+      "interface": "mirror",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "thinking": "max",
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 22.534010000061244,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 4915,
+      "generated_tokens_including_thinking": 335,
+      "observed_thinking_characters": 1119,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 137,
+          "preserved": 137,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t09",
+      "interface": "mirror",
+      "model": "qwen3.8:27b-mlx",
+      "thinking": "xhigh",
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 17.875583791639656,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 4481,
+      "generated_tokens_including_thinking": 139,
+      "observed_thinking_characters": 302,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 85,
+          "preserved": 85,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "preparation-20261125T185820Z",
+      "trial_id": "t10",
+      "interface": "vibe",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "thinking": true,
+      "original_qualified": false,
+      "original_checks": {},
+      "transport_and_tool_checks_passed": false,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 69.033181166742,
+      "model_requests": 4,
+      "wire_requests": 5,
+      "input_tokens": 17399,
+      "generated_tokens_including_thinking": 522,
+      "observed_thinking_characters": 733,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 224,
+          "preserved": 224,
+          "dropped": 0
+        },
+        {
+          "supplied": 308,
+          "preserved": 308,
+          "dropped": 0
+        },
+        {
+          "supplied": 636,
+          "preserved": 636,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": {
+        "type": "ValueError",
+        "message": "Incomplete CLI backend request"
+      }
+    },
+    {
+      "study_id": "followup-20261125T192919Z",
+      "trial_id": "t01",
+      "interface": "mini_json",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "thinking": true,
+      "original_qualified": true,
+      "original_checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 85.22715641604736,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 310,
+      "generated_tokens_including_thinking": 1430,
+      "observed_thinking_characters": 5232,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        },
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "followup-20261125T192919Z",
+      "trial_id": "t02",
+      "interface": "mini_json",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "thinking": "max",
+      "original_qualified": false,
+      "original_checks": {},
+      "transport_and_tool_checks_passed": false,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 53.384448166936636,
+      "model_requests": 1,
+      "wire_requests": 1,
+      "input_tokens": 86,
+      "generated_tokens_including_thinking": 1772,
+      "observed_thinking_characters": 7567,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": {
+        "type": "ValueError",
+        "message": "Expected exactly one in-scope Mini read action"
+      }
+    },
+    {
+      "study_id": "original-prompt-preparation-20261125T193758Z",
+      "trial_id": "t01",
+      "interface": "mini_json",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "thinking": "max",
+      "original_qualified": true,
+      "original_checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 13.726399709004909,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 957,
+      "generated_tokens_including_thinking": 145,
+      "observed_thinking_characters": 293,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        },
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "original-prompt-preparation-20261125T193758Z",
+      "trial_id": "t02",
+      "interface": "mini_json",
+      "model": "qwen3.8:27b-mlx",
+      "thinking": "xhigh",
+      "original_qualified": true,
+      "original_checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 11.135808665771037,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 885,
+      "generated_tokens_including_thinking": 197,
+      "observed_thinking_characters": 548,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        },
+        {
+          "supplied": 0,
+          "preserved": null,
+          "dropped": null
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "original-prompt-preparation-20261125T193758Z",
+      "trial_id": "t03",
+      "interface": "vibe",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "thinking": true,
+      "original_qualified": false,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": false,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 46.38065658323467,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 8674,
+      "generated_tokens_including_thinking": 200,
+      "observed_thinking_characters": 258,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 139,
+          "preserved": 139,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": {
+        "type": "ValueError",
+        "message": "Technical probe requirements not satisfied"
+      }
+    },
+    {
+      "study_id": "unstarted-vibe-20261125T203643Z",
+      "trial_id": "t04",
+      "interface": "vibe",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "thinking": "max",
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 24.348606790881604,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 9001,
+      "generated_tokens_including_thinking": 201,
+      "observed_thinking_characters": 305,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 145,
+          "preserved": 145,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    },
+    {
+      "study_id": "unstarted-vibe-20261125T203643Z",
+      "trial_id": "t05",
+      "interface": "vibe",
+      "model": "qwen3.8:27b-mlx",
+      "thinking": "xhigh",
+      "original_qualified": true,
+      "original_checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "transport_and_tool_checks_passed": true,
+      "transport_interpretation": "Retrospective decomposition of existing checks; original qualified/verifier unchanged.",
+      "active_seconds": 29.313156665768474,
+      "model_requests": 2,
+      "wire_requests": 2,
+      "input_tokens": 8486,
+      "generated_tokens_including_thinking": 211,
+      "observed_thinking_characters": 369,
+      "supplied_history": [
+        {
+          "supplied": 0,
+          "preserved": 0,
+          "dropped": 0
+        },
+        {
+          "supplied": 172,
+          "preserved": 172,
+          "dropped": 0
+        }
+      ],
+      "watchdog_passed": true,
+      "postflight_empty": true,
+      "failure": null
+    }
+  ],
+  "current_round_totals": {
+    "attempted": 5,
+    "strict_pass": 4,
+    "strict_fail": 1,
+    "generations": 10,
+    "generated_tokens_including_thinking": 954,
+    "active_seconds": 124.90462841466069,
+    "timeouts": 0
+  },
+  "all_round_totals": {
+    "attempted": 17,
+    "strict_pass": 14,
+    "strict_fail": 3,
+    "generations": 32,
+    "wire_requests": 33,
+    "generated_tokens_including_thinking": 6086,
+    "active_seconds": 490.1301469146274,
+    "timeouts": 0
+  },
+  "key_observations": [
+    "Inkling passes Mini read/finish with exact original system prompt; shortened-prompt failure remains unchanged.",
+    "Qwen xhigh passes Mini shared JSON action cycle.",
+    "Vibe Bolt reads correct file, returns normally and preserves tool data; final answer includes Vibe line-number decoration1→. exact_final_nonce=false and qualified=false remain unchanged.",
+    "Vibe Inkling/max and Qwen/xhigh pass all six strict read-cycle checks."
+  ],
+  "interpretation": {
+    "basic_tool_transport": "Observed for12/12 model/interface combinations. This is an analysis of existing component checks, not a changed qualification rule or retroactive all-pass verdict.",
+    "exact_task_success": "11/12 latest interface cells pass their original strict criteria; Bolt/Vibe fails exact final value.",
+    "probe_revision": "Corrected instruction variants helped in observed trials. Single seeded attempts do not isolate every cause or establish a model ranking.",
+    "vibe_bolt": "Source presentation can contaminate final answer: line-number decoration copied as file content. Keep as content fidelity finding, not network/tool transport failure.",
+    "selection": "No exclusion or profile downgrade follows from this small technical check. Preserve Bolt/Vibe for a real quality comparison while scoring the observed failure honestly."
+  },
+  "continuation": {
+    "original_five_cell_plan": "original-prompt-preparation-20261125T193758Z",
+    "original_plan_sha256": "a915375f9afb38e07f36ed9add0a019fe9bd4e29c7419893d326ffde32c87523",
+    "automation_stopped_after": "Bolt/Vibe exact final answer mismatch, with remaining transport/resource checks passing.",
+    "separate_completion_plan": "unstarted-vibe-20261125T203643Z",
+    "separate_completion_sha256": "d6794627fe49ff1a181796ea3342224d010f59c3b71247cee3c870bff5d55e75",
+    "scope": "Only previously unstarted t04/t05 under unchanged conditions; no Bolt rerun, normalization, relaxed criterion or extra model/profile.",
+    "generation_budget": "32actual completed generations across phases, within initially announced39 and latest prospective36 maximum."
+  },
+  "validation": {
+    "studies": [
+      {
+        "study_id": "preparation-20261125T185820Z",
+        "plan_sha256": "a5a0fc46871a96140314d69535c57dfc343f0580a9eb4e9e7b408efb5cc9d6c2",
+        "source_bindings_checked": 206,
+        "frozen_artifacts_checked": 427,
+        "unchanged": true
+      },
+      {
+        "study_id": "followup-20261125T192919Z",
+        "plan_sha256": "c5f13d5b59ceede3ec9b1abe8cc05441eb2d238cc71710016a60bf758d43fddf",
+        "source_bindings_checked": 589,
+        "frozen_artifacts_checked": 59,
+        "unchanged": true
+      },
+      {
+        "study_id": "original-prompt-preparation-20261125T193758Z",
+        "plan_sha256": "a915375f9afb38e07f36ed9add0a019fe9bd4e29c7419893d326ffde32c87523",
+        "source_bindings_checked": 652,
+        "frozen_artifacts_checked": 112,
+        "unchanged": true
+      },
+      {
+        "study_id": "unstarted-vibe-20261125T203643Z",
+        "plan_sha256": "d6794627fe49ff1a181796ea3342224d010f59c3b71247cee3c870bff5d55e75",
+        "source_bindings_checked": 765,
+        "frozen_artifacts_checked": 97,
+        "unchanged": true
+      }
+    ],
+    "completed_request_input_tokenizer_parity": true,
+    "all_effective_thinking_and_context_match_selected_profiles": true,
+    "all_attempted_postflights_empty": true,
+    "native_normal_done_reason_checked_in_raw_events": true,
+    "journal_converted_finish_note": "Gateway field backend_finish_reason contains OpenAI-converted tool_calls on tool requests; raw native done_reason=stop. Not an error.",
+    "protected_historical_files_unchanged": 112,
+    "previous_qwen_calibration_freezes_unchanged": true,
+    "previous_v01_report_and_closeout_unchanged": true,
+    "runtime_source_changes_this_round": false
+  },
+  "limitations": [
+    "Read-only interface probes, not performance/quality evaluation of23real tasks.",
+    "Mini qualifies shared native JSON payload/parser/read/finish engine; not every production lifecycle or log/document schema.",
+    "Native read cycles do not test all edits, shell/public tests, compaction, long-generation frontend deadlines or full131072-token memory stress.",
+    "Latest paths use different technical prompt variants; no pooling or speed ranking. Earlier failed variants retained.",
+    "Transport/task separation is retrospective diagnostic interpretation. Original qualified flags unchanged.",
+    "No full123-cell study started and no broad-suite model scores available."
+  ],
+  "next_step": "Return findings for feedback, then prepare executable frozen123-cell comparison plan. Predeclare transport/safety failures separately from task scores and continue independent planned cells only after verified cleanup."
+}

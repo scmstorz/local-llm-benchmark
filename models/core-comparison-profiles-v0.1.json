@@ -1,0 +1,70 @@
+{
+  "schema_version": "model-starting-profiles-v2",
+  "registry_id": "core-comparison-profiles-v0.1",
+  "status": "proposed_starting_profiles_offline_integration_only",
+  "selection": "Bolt and Inkling are candidates; Qwen 3.8 is the fresh reference. Inkling max was owner-selected. No execution authorization or optimality claim.",
+  "profiles": [
+    {
+      "profile_id": "bolt74b-thinking-ollama04017-core-proposed-v1",
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "model_digest": "d6d3deeca27134af015d1ab4d57ee655dd6d624dbef4f5dfd18f4b54f76bb554",
+      "ollama_version": "0.40.17",
+      "status": "proposed_needs_current_tool_history_qualification",
+      "think": true,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95
+      },
+      "history_policy": "preserve_supplied",
+      "maximum_context_tokens": 262144,
+      "unadvertised_boolean_probe": false,
+      "basis": "Installed metadata and parameters captured before inference; source history semantics need qualification.",
+      "renderer": "nemotron-3.5-super",
+      "parser": "nemotron-3-nano"
+    },
+    {
+      "profile_id": "inkling2-mini-max-ollama04017-core-proposed-v1",
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "model_digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+      "ollama_version": "0.40.17",
+      "status": "owner_selected_reasoning_needs_tool_history_qualification",
+      "think": "max",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      },
+      "history_policy": "preserve_supplied",
+      "maximum_context_tokens": 1048576,
+      "unadvertised_boolean_probe": false,
+      "basis": "Owner selected max in prior single-turn pilot; tools/history and current context remain unqualified.",
+      "renderer": "inkling2",
+      "parser": "inkling2"
+    },
+    {
+      "profile_id": "qwen38-medium-ollama04017-core-proposed-v1",
+      "model": "qwen3.8:27b-mlx",
+      "model_digest": "5642e97495e1a088883805981563dcdc4a040c2f53388b7a41d1f24d3622cf7e",
+      "ollama_version": "0.40.17",
+      "status": "proposed_current_runtime_needs_harness_qualification",
+      "think": "medium",
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "repeat_penalty": 1.0
+      },
+      "history_policy": "preserve_supplied",
+      "maximum_context_tokens": 262144,
+      "unadvertised_boolean_probe": false,
+      "basis": "Current local default medium; prior owner-agreed medium candidate. Prior stronger document pilot is not proof medium wins knowledge/coding; final profile to freeze jointly before measured execution.",
+      "renderer": "qwen3.8",
+      "parser": "qwen3.5"
+    }
+  ]
+}
