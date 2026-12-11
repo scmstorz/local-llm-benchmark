@@ -29,6 +29,29 @@ is faster on knowledge and summaries. Coding success, transport failures,
 censored attempts and source grounding remain separate. This single-seed
 development comparison does not establish a universal model or harness winner.
 
+The [systematic six-model comparison](reports/comprehensive-comparison-assessment-v0.1.md)
+is now complete: Qwen, Gemma, Inkling, Bolt, Lightning and Ornith each cover the
+same 25 tasks and applicable systems with two repetitions (516 positions).
+The common review froze 204 text judgments, 510 pair comparisons and 124
+structured-output source audits before analytical unmasking. Qwen xhigh leads
+summary and knowledge quality; Inkling has the most accepted coding attempts
+(29/30); Gemma delivers four usable practical German texts out of four with
+strong readability. The two practical cases remain known calibration material.
+
+497 positions ended regularly, which does not establish correctness. Strict
+structured acceptance is low: 13/72 logs and 14/60 document decisions. In the
+supplier case, 21/22 submitted reports make the correct core decision while
+0/24 attempts meet every evidence/action requirement. A possible log-verifier
+gap for equivalent evidence is documented without revising frozen results.
+The [machine-readable results](reports/comprehensive-comparison-assessment-v0.1.json)
+retain both seeds, denominators, failures, profiles and provenance. The fixed
+25 supplemental attempts replace only specified external gaps; genuine failures
+remain. See the [original preparation](reports/comprehensive-comparison-preparation-v0.1.md),
+[technical qualification](reports/comprehensive-qualification-v0.1.md) and
+[plan/evaluation freeze](reports/comprehensive-study-readiness-v0.1.md) for the
+prospective conditions. This is development evidence, not a held-out universal
+model or harness ranking.
+
 The [selected first cohort](models/cohorts/core-first-comparison-2026-10-17.json)
 binds installed Qwen 3.8, Gemma 4 MLX and Nemotron 3.5 Lightning MLX under
 Ollama 0.40.5. Its [first comparison results](reports/core-first-comparison-20261017.md)

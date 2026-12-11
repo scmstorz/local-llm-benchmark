@@ -36,6 +36,11 @@ PUBLIC_PREFIXES = (
 )
 
 PUBLIC_DOCS = {
+    "docs/mistral-technical-qualification-v0.1.md",
+    "docs/mini-reasoning-history-v0.1.md",
+    "docs/comprehensive-evaluation-v0.1.md",
+    "docs/comprehensive-comparison-v0.1.md",
+    "docs/comprehensive-qualification-v0.1.md",
     "docs/core-records-v0.3.md",
     "docs/core-records-v0.2.md",
     "docs/core-suite-v0.1.md",
@@ -86,7 +91,16 @@ PRIVATE_RUNTIME_PREFIXES = (
 
 
 def public_report_payload(relative: str, payload: bytes) -> bytes:
-    """Remove judge-to-model bindings from one curated report copy only."""
+    """Create narrow public copies; never mutate frozen research reports."""
+    if relative == "reports/comprehensive-comparison-with-flint-v0.1.json":
+        value = json.loads(payload)
+        if value.get("schema_version") != "common-seven-model-assessment-with-flint-v0.1":
+            raise ValueError("Unreviewed seven-profile assessment schema")
+        # Preserve every value while fitting the existing public file limit.
+        compact = (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        if re.search(rb'"(?:candidate_id|run_id|completion_path)"|candidate-[a-z0-9-]+|/Users/|results/agentic-studies/', compact):
+            raise ValueError("Private material in seven-profile public assessment")
+        return compact
     if relative != "reports/core-profile-comparison-assessment-v0.1.json":
         return payload
     value = json.loads(payload)
@@ -156,7 +170,8 @@ def main() -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         if source.is_symlink():
             target.symlink_to(source.readlink())
-        elif relative == "reports/core-profile-comparison-assessment-v0.1.json":
+        elif relative in {"reports/core-profile-comparison-assessment-v0.1.json",
+                          "reports/comprehensive-comparison-with-flint-v0.1.json"}:
             target.write_bytes(public_report_payload(relative, source.read_bytes()))
             shutil.copystat(source, target)
         else:

@@ -1,0 +1,228 @@
+from __future__ import annotations
+
+import copy
+import json
+import signal
+from pathlib import Path
+import sys
+import tempfile
+import time
+import unittest
+import urllib.request
+from unittest.mock import patch
+
+from local_llm_benchmark import mistral_profile as p
+from local_llm_benchmark import mistral_qualification as q
+from local_llm_benchmark.workflow_context import ContextAdmission
+
+
+class MistralTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.profiles = json.loads(q.REGISTRY.read_text())["profiles"]
+
+    def binding(self, alias):
+        selected = next(x for x in self.profiles if x["alias"] == alias)
+        registry = self.root / (alias + ".json")
+        registry.write_text(json.dumps({"schema_version": "mistral-technical-profiles-v1", "profiles": [selected]}))
+        return p.MistralBinding(p.condition(registry), registry_path=registry)
+
+    def events(self, pieces, reason="stop", thinking="", tools=None):
+        events = [{"model": "test", "message": {"role": "assistant", "content": x}, "done": False} for x in pieces]
+        if thinking:
+            events[0]["message"]["thinking"] = thinking
+        if tools:
+            events[-1]["message"]["tool_calls"] = tools
+        events.append({"model": "test", "message": {"role": "assistant", "content": ""}, "done": True,
+                       "done_reason": reason, "prompt_eval_count": 11, "eval_count": 30})
+        return events
+
+    def test_exact_owner_sampler_and_digest_binding_reject_drift(self):
+        b = self.binding("small32")
+        changed = copy.deepcopy(b.condition)
+        changed["candidate"]["sampling"]["temperature"] = 1.0
+        with self.assertRaisesRegex(ValueError, "profile changed"):
+            p.validate_condition(changed, b.registry_path)
+        changed = copy.deepcopy(b.condition)
+        changed["limits"]["num_ctx"] = 262144
+        with self.assertRaisesRegex(ValueError, "capacity"):
+            p.validate_condition(changed, b.registry_path)
+
+    def test_no_invented_thinking_switch_and_cli_caps_do_not_limit_profile(self):
+        for alias in ["small32", "ministral_reasoning"]:
+            with self.subTest(alias=alias):
+                b = self.binding(alias)
+                payload = {"model": b.profile["model"], "stream": True, "messages": [{"role": "user", "content": "hello"}],
+                           "reasoning_effort": "none", "temperature": 0.0, "max_tokens": 9}
+                native, audit = b.prepare(payload, api="openai")
+                self.assertNotIn("think", native)
+                self.assertEqual(native["options"]["num_predict"], 131071)
+                self.assertEqual(native["options"]["temperature"], b.profile["sampling"]["temperature"])
+                self.assertEqual(audit["original_controls"]["max_tokens"], 9)
+
+    def test_reasoning_prompt_and_exact_history_replay_under_existing_system(self):
+        b = self.binding("ministral_reasoning")
+        messages = [{"role": "system", "content": "Original harness instructions."}, {"role": "user", "content": "Read."},
+                    {"role": "assistant", "content": "action", "thinking": "actual model reasoning"}, {"role": "user", "content": "observation"}]
+        before = copy.deepcopy(messages)
+        native, audit = b.prepare({"model": b.profile["model"], "messages": messages, "stream": True}, api="native")
+        self.assertEqual(messages, before)
+        self.assertTrue(native["messages"][0]["content"].endswith("\n\nOriginal harness instructions."))
+        self.assertEqual(native["messages"][2]["content"], "[THINK]actual model reasoning[/THINK]action")
+        self.assertNotIn("thinking", native["messages"][2])
+        self.assertEqual(audit["history"]["reasoning_characters_preserved"], len("actual model reasoning"))
+
+    def test_json_grammar_condition_is_explicit_and_small_unchanged(self):
+        for alias in ["small32", "ministral_reasoning"]:
+            b = self.binding(alias)
+            schema = {"type": "object", "required": ["action"]}
+            native, audit = b.prepare({"model": b.profile["model"], "messages": [{"role": "user", "content": "read"}],
+                                      "stream": True, "format": schema}, api="native")
+            self.assertEqual("format" in native, alias == "small32")
+            self.assertEqual(audit["client_format_recorded_but_not_forwarded"], alias != "small32")
+
+    def test_ambiguous_replay_and_strict_tool_promises_fail_closed(self):
+        b = self.binding("ministral_reasoning")
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            b.prepare({"model": b.profile["model"], "messages": [{"role": "assistant", "content": "[THINK]already[/THINK]answer", "thinking": "duplicate"}]}, api="native")
+        with self.assertRaisesRegex(ValueError, "Strict"):
+            b.prepare({"model": b.profile["model"], "messages": [{"role": "user", "content": "read"}],
+                       "tools": [{"type": "function", "function": {"name": "read", "parameters": {}, "strict": True}}]}, api="native")
+
+    def test_tag_split_across_any_chunk_boundary_preserves_tools_usage_and_final_literals(self):
+        text = "[THINK]real thought[/THINK]answer mentions [THINK] literally"
+        tool = [{"function": {"name": "read", "arguments": {"path": "probe.txt"}}}]
+        for cut in range(1, len(text)):
+            with self.subTest(cut=cut):
+                source = self.events([text[:cut], text[cut:]], tools=tool)
+                normalized, audit = p.normalize_events(source, "tagged_mistral_thinking")
+                self.assertEqual("".join(e["message"].get("thinking", "") for e in normalized), "real thought")
+                self.assertEqual("".join(e["message"]["content"] for e in normalized), "answer mentions [THINK] literally")
+                self.assertEqual(normalized[-1], {**source[-1], "message": {**source[-1]["message"], "thinking": ""}})
+                self.assertEqual(normalized[-2]["message"]["tool_calls"], tool)
+                self.assertTrue(audit["tool_objects_unchanged"])
+                self.assertNotIn("thinking", source[0]["message"])
+
+    def test_no_fabricated_reasoning_and_only_intentional_length_allows_open_frame(self):
+        source = self.events(["plain answer"])
+        normalized, audit = p.normalize_events(source, "tagged_mistral_thinking")
+        self.assertEqual(normalized, source)
+        self.assertEqual(audit["representation"], "unframed_final_no_thinking")
+        with self.assertRaisesRegex(ValueError, "Unterminated"):
+            p.normalize_events(self.events(["[THINK]unfinished"]), "tagged_mistral_thinking")
+        normalized, audit = p.normalize_events(self.events(["[THINK]unfinished"], reason="length"), "tagged_mistral_thinking")
+        self.assertEqual("".join(e["message"]["content"] for e in normalized), "")
+        self.assertTrue(audit["frame_incomplete_due_to_output_length"])
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            p.normalize_events(source[:-1], "tagged_mistral_thinking")
+
+    def test_native_reasoning_is_preserved_and_double_framing_rejected(self):
+        source = self.events(["answer"], thinking="real native reasoning")
+        normalized, audit = p.normalize_events(source, "tagged_mistral_thinking")
+        self.assertEqual(normalized, source)
+        self.assertEqual(audit["representation"], "actual_native_thinking")
+        with self.assertRaisesRegex(ValueError, "Ambiguous"):
+            p.normalize_events(self.events(["[THINK]duplicate[/THINK]answer"], thinking="native"), "tagged_mistral_thinking")
+
+    def test_tool_history_requires_real_correlated_result(self):
+        b = self.binding("small32")
+        with self.assertRaisesRegex(ValueError, "Unmatched"):
+            b.prepare({"model": b.profile["model"], "messages": [{"role": "tool", "tool_call_id": "invented", "content": "nonce"}]}, api="native")
+
+    def test_gateway_separates_real_reasoning_and_preserves_usage_without_ollama(self):
+        b = self.binding("ministral_reasoning")
+        profile = json.loads(b.registry_path.read_text())
+        profile["profiles"][0]["template_sha256"] = q.hashlib.sha256(b"fixture template").hexdigest()
+        profile["profiles"][0]["parameters_sha256"] = q.hashlib.sha256(b"").hexdigest()
+        b.registry_path.write_text(json.dumps(profile))
+        b = p.MistralBinding(p.condition(b.registry_path), registry_path=b.registry_path)
+        test = self
+
+        class FixtureBackend:
+            def version(self):
+                return {"version": "0.40.17"}
+
+            def list_models(self):
+                return {"models": [{"name": b.profile["model"], "digest": b.profile["model_digest"]}]}
+
+            def show_model(self, model):
+                return {"capabilities": ["completion", "tools", "vision"], "details": {"quantization_level": "Q8_0"},
+                        "model_info": {"mistral3.context_length": 262144}, "template": "fixture template", "parameters": ""}
+
+            def render(self, request):
+                self.request = request
+                return {"model": b.profile["model"], "_debug_info": {"rendered_template": "fixture prompt", "image_count": 0}}
+
+            def stream_chat(self, request):
+                test.assertNotIn("think", request)
+                test.assertEqual(request["options"]["num_predict"], 131061)
+                events = test.events(["[THI", "NK]actual thought[/TH", "INK]final answer"])
+                for event in events:
+                    event["model"] = b.profile["model"]
+                events[-1]["prompt_eval_count"] = 11
+                normalized, _ = p.normalize_events(events, b.profile["reasoning_control"])
+                yield from normalized
+
+        backend = FixtureBackend()
+        admission = ContextAdmission(backend.render, lambda text: 11, context_tokens=131072)
+        with p.MistralGateway(b, directory=self.root / "wire", backend=backend, admission=admission,
+                              deadline=time.monotonic() + 30) as gateway:
+            request = urllib.request.Request(gateway.origin + "/v1/chat/completions", json.dumps({
+                "model": b.profile["model"], "messages": [{"role": "user", "content": "probe"}], "stream": False,
+            }).encode(), {"Content-Type": "application/json"})
+            with urllib.request.urlopen(request, timeout=5) as response:
+                value = json.load(response)
+        self.assertEqual(value["choices"][0]["message"]["content"], "final answer")
+        self.assertEqual(value["choices"][0]["message"]["reasoning_content"], "actual thought")
+        self.assertEqual(value["usage"]["prompt_tokens"], 11)
+        self.assertEqual(gateway.requests[0]["observed_thinking_characters"], len("actual thought"))
+
+    def test_scoped_adapter_restored_after_exception(self):
+        old = q.base.ProfileSession, q.base.configure_cli, q.mini._request_payload
+        with self.assertRaisesRegex(RuntimeError, "stop"):
+            with q.configured_tools():
+                self.assertIs(q.base.ProfileSession, p.MistralSession)
+                raise RuntimeError("stop")
+        self.assertEqual((q.base.ProfileSession, q.base.configure_cli, q.mini._request_payload), old)
+
+    def test_owner_pause_signal_unwinds_and_restores_original_handlers(self):
+        previous = signal.getsignal(signal.SIGTERM)
+        with self.assertRaisesRegex(q.OwnerPause, "owner_requested_pause_signal"):
+            with q.owner_pause_signals():
+                signal.getsignal(signal.SIGTERM)(signal.SIGTERM, None)
+        self.assertIs(signal.getsignal(signal.SIGTERM), previous)
+
+    def test_dirty_worktree_rejected_before_backend_or_generation(self):
+        with patch.object(q, "verify", return_value={"model": "test"}), patch.object(q.subprocess, "check_output", return_value="?? pending.py\n"), patch.object(q, "LocalClient") as client:
+            with self.assertRaisesRegex(ValueError, "Commit the reviewed"):
+                q.execute(self.root, "unused")
+            client.assert_not_called()
+
+    def test_extra_probe_or_changed_bound_source_rejected(self):
+        source = self.root / "source"
+        source.write_text("fixed")
+        blob = self.root / "blob"
+        blob.write_bytes(b"bounded metadata")
+        plan = {"schema_version": "mistral-technical-qualification-v1", "python_version": sys.version, "trial_seconds": 3600,
+                "maximum_model_requests": 15, "aggregate_token_cap": None, "automatic_retries": False,
+                "trials": [{"kind": k, "maximum_model_requests": n} for k, n in q.KINDS],
+                "source_sha256": {str(source): q.sha(source)}, "tokenizer": {"model_blob": str(blob), "model_bytes": blob.stat().st_size,
+                "metadata_prefix": {"metadata_prefix_bytes": blob.stat().st_size, "metadata_prefix_sha256": q.sha(blob)}}}
+        target = self.root / "plan.json"
+        target.write_text(json.dumps(plan))
+        q.verify(self.root, q.sha(target))
+        extra = copy.deepcopy(plan)
+        extra["trials"].append(extra["trials"][-1])
+        target.write_text(json.dumps(extra))
+        with self.assertRaisesRegex(ValueError, "scope changed"):
+            q.verify(self.root, q.sha(target))
+        target.write_text(json.dumps(plan))
+        source.write_text("changed")
+        with self.assertRaisesRegex(ValueError, "source changed"):
+            q.verify(self.root, q.sha(target))
+
+
+if __name__ == "__main__":
+    unittest.main()

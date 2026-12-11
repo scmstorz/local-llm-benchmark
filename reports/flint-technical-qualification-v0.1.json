@@ -1,0 +1,312 @@
+{
+  "schema_version": "flint-technical-qualification-closeout-v1",
+  "recorded_at": "2026-12-08T19:27:56.567130Z",
+  "status": "all_five_planned_technical_probes_passed",
+  "scope": "tokenizer_parity_and_small_read_only_tool_cycles",
+  "preparation_id": "memory-freed-20261208T192142Z",
+  "plan_sha256": "20b9315b219ab7f8821670585a92d8749a11e40e59587fffcd93a4e09a2a9380",
+  "execution_freeze_sha256": "a1a2dac3a87de239ba6cb426670fb160745c7ae4770aaf68ecf540340896e20d",
+  "source_commit": "5c732dd64353a614e0f9c518cb8ab2f5a88255ef",
+  "verified_frozen_artifacts": 211,
+  "bound_sources_verified": 180,
+  "owner_authorization": "Explicit new attempt after owner reported freeing memory; previous resource-interrupted attempt retained.",
+  "full_comparison_started": false,
+  "performance_profile_jointly_selected": false,
+  "model": {
+    "name": "flint-1.1:40b-a2b-nvfp4",
+    "digest": "6b0c6f02bb3add72ad2a0e115330ae885cb6288971c962a184d32a8f11fb7c52",
+    "backend": "MLX",
+    "weight_format": "NVFP4",
+    "ollama_version": "0.40.17",
+    "reasoning_control": "model_default_no_prefill",
+    "explicit_think_sent": false
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0
+  },
+  "limits": {
+    "context_per_request": 131072,
+    "per_trial_seconds": 3600,
+    "aggregate_token_cap": null,
+    "maximum_generation_requests": 15,
+    "require_memory_pressure_level": 1,
+    "automatic_retries": false
+  },
+  "trials": [
+    {
+      "trial_id": "r01",
+      "kind": "parity",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "one_intentionally_limited_output_token": true
+      },
+      "generation_requests": 1,
+      "worker_elapsed_seconds": 6.925058125052601,
+      "prompt_tokens": 10,
+      "completion_tokens": 1,
+      "usage": [
+        {
+          "prompt_tokens": 10,
+          "completion_tokens": 1,
+          "total_tokens": 11
+        }
+      ],
+      "observed_context_tokens": [
+        131072
+      ],
+      "pressure_levels_observed": [
+        1
+      ],
+      "postflight_clean": true,
+      "thinking_characters_observed": 3,
+      "reasoning_replay": {
+        "applicable_transitions": 0,
+        "exact_typed_replay_transitions": 0,
+        "missing_replay_characters": 0
+      }
+    },
+    {
+      "trial_id": "r02",
+      "kind": "mini_json",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      },
+      "generation_requests": 2,
+      "worker_elapsed_seconds": 7.239939999766648,
+      "prompt_tokens": 692,
+      "completion_tokens": 142,
+      "usage": [
+        {
+          "prompt_tokens": 298,
+          "completion_tokens": 19,
+          "total_tokens": 317
+        },
+        {
+          "prompt_tokens": 394,
+          "completion_tokens": 123,
+          "total_tokens": 517
+        }
+      ],
+      "observed_context_tokens": [
+        131072
+      ],
+      "pressure_levels_observed": [
+        1
+      ],
+      "postflight_clean": true,
+      "thinking_characters_observed": 423,
+      "reasoning_replay": {
+        "applicable_transitions": 1,
+        "exact_typed_replay_transitions": 0,
+        "missing_replay_characters": 27
+      }
+    },
+    {
+      "trial_id": "r03",
+      "kind": "pi",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "generation_requests": 2,
+      "worker_elapsed_seconds": 11.909460708964616,
+      "prompt_tokens": 1044,
+      "completion_tokens": 426,
+      "usage": [
+        {
+          "prompt_tokens": 344,
+          "completion_tokens": 331,
+          "total_tokens": 675
+        },
+        {
+          "prompt_tokens": 700,
+          "completion_tokens": 95,
+          "total_tokens": 795
+        }
+      ],
+      "observed_context_tokens": [
+        131072
+      ],
+      "pressure_levels_observed": [
+        1
+      ],
+      "postflight_clean": true,
+      "thinking_characters_observed": 1422,
+      "reasoning_replay": {
+        "applicable_transitions": 1,
+        "exact_typed_replay_transitions": 1,
+        "missing_replay_characters": 0
+      }
+    },
+    {
+      "trial_id": "r04",
+      "kind": "mirror",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "generation_requests": 4,
+      "worker_elapsed_seconds": 11.705510917119682,
+      "prompt_tokens": 8145,
+      "completion_tokens": 340,
+      "usage": [
+        {
+          "prompt_tokens": 1892,
+          "completion_tokens": 111,
+          "total_tokens": 2003
+        },
+        {
+          "prompt_tokens": 2024,
+          "completion_tokens": 36,
+          "total_tokens": 2060
+        },
+        {
+          "prompt_tokens": 2067,
+          "completion_tokens": 74,
+          "total_tokens": 2141
+        },
+        {
+          "prompt_tokens": 2162,
+          "completion_tokens": 119,
+          "total_tokens": 2281
+        }
+      ],
+      "observed_context_tokens": [
+        131072
+      ],
+      "pressure_levels_observed": [
+        1
+      ],
+      "postflight_clean": true,
+      "thinking_characters_observed": 893,
+      "reasoning_replay": {
+        "applicable_transitions": 3,
+        "exact_typed_replay_transitions": 3,
+        "missing_replay_characters": 0
+      }
+    },
+    {
+      "trial_id": "r05",
+      "kind": "vibe",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      },
+      "generation_requests": 2,
+      "worker_elapsed_seconds": 13.866925125010312,
+      "prompt_tokens": 7556,
+      "completion_tokens": 273,
+      "usage": [
+        {
+          "prompt_tokens": 3671,
+          "completion_tokens": 102,
+          "total_tokens": 3773
+        },
+        {
+          "prompt_tokens": 3885,
+          "completion_tokens": 171,
+          "total_tokens": 4056
+        }
+      ],
+      "observed_context_tokens": [
+        131072
+      ],
+      "pressure_levels_observed": [
+        1
+      ],
+      "postflight_clean": true,
+      "thinking_characters_observed": 838,
+      "reasoning_replay": {
+        "applicable_transitions": 1,
+        "exact_typed_replay_transitions": 1,
+        "missing_replay_characters": 0
+      }
+    }
+  ],
+  "totals": {
+    "technical_probes_passed": 5,
+    "technical_probes_planned": 5,
+    "generation_requests": 11,
+    "benchmark_task_generations": 0,
+    "prompt_tokens": 17447,
+    "completion_tokens": 1182,
+    "whole_execution_wall_seconds": 203.72046,
+    "summed_worker_elapsed_seconds": 51.64689487591386,
+    "gate_observation_seconds_per_trial": 30,
+    "maximum_observed_prompt_tokens": 3885,
+    "maximum_observed_prompt_plus_completion_tokens": 4056
+  },
+  "history_finding": {
+    "mini": "Read/finish behavior passed, but the second call omitted 27 characters of reasoning from the first response. The existing Mini action-history builder does not replay thinking; the profile gateway preserved supplied fields.",
+    "pi_mirror_vibe": "Exact typed reasoning replay observed for all five applicable subsequent-request transitions.",
+    "planned_acceptance_rule": "Behavioral probe criteria are unchanged; replay omission is an additional audit finding, not a retroactive score change.",
+    "next_step_before_performance_comparison": "Agree on a prospective Mini reasoning-history policy, preserve previous results, implement/test and qualify any new condition before comparing quality."
+  },
+  "postflight": {
+    "at": "2026-12-08T19:26:19.847863Z",
+    "running": {
+      "models": []
+    },
+    "memory_pressure_level": 1,
+    "mlx_runner_present": false
+  },
+  "prior_integrity_verification": [
+    {
+      "preparation_or_study": "preparation-20261208T184230Z",
+      "freeze_sha256": "dc21e1c88fe43e582e540904a0a9d01c2917aee2dc1a0f4b0020469af6284a7d",
+      "verified_artifacts": 27
+    },
+    {
+      "preparation_or_study": "preparation-20261208T171559Z",
+      "freeze_sha256": "ac302b7cf90cce58b200376cd56cd172782f6cc440b5f3f9f506403bad0b4ff0",
+      "verified_artifacts": 25
+    },
+    {
+      "preparation_or_study": "capacity-16384-20261208T173937Z",
+      "freeze_sha256": "253c2c43b5795538c26b87f81d82077fc90c9e98a3c94ba2005da29905a6f24f",
+      "verified_artifacts": 21
+    },
+    {
+      "preparation_or_study": "common-evaluation-v0.1",
+      "freeze_sha256": "9f0bb235abe79e0970fda9e265251ebae97373d2aedd089a9aa17549e4cedb5c",
+      "verified_artifacts": 15
+    }
+  ],
+  "limitations": [
+    "One small technical probe per interface, with one seed; no evidence of real-task quality or relative model ranking.",
+    "131072 configured and observed per request; only short prompts tested, no full-window memory or quality stress.",
+    "Worker times include cold load and setup; not normalized generation throughput or harness performance measurements.",
+    "The parity probe intentionally used one output token and is not quality-scored.",
+    "Mini reasoning replay needs a separate prospective decision before a performance profile can meet the publisher history recommendation."
+  ],
+  "public_push_performed": false
+}

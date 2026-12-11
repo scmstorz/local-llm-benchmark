@@ -1,0 +1,65 @@
+{
+  "schema_version": "mistral-technical-profiles-v1",
+  "profiles": [
+    {
+      "profile_id": "small32-q8-ollama04017-technical-v1",
+      "alias": "small32",
+      "model": "mistral-small3.2:24b-instruct-2506-q8_0",
+      "model_digest": "9b58e7bb625cc16ba3ff689a57b01fffa2557854712cc0094750cbcc02cae17a",
+      "ollama_version": "0.40.17",
+      "reasoning_control": "instruct_no_reasoning_switch",
+      "history_policy": "preserve_supplied",
+      "maximum_context_tokens": 131072,
+      "qualification_context_tokens": 131072,
+      "sampling": {
+        "temperature": 0.15,
+        "top_p": 0.9,
+        "top_k": 40,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "sampling_basis": "Owner-selected publisher temperature; remaining explicit values match pinned Ollama DefaultOptions, not a publisher optimum claim.",
+      "system_prompt_prefix": "",
+      "system_prompt_basis": "Keep harness system instructions; no synthetic thinking prompt.",
+      "upstream_think_parameter": "omitted",
+      "backend_json_grammar": "native",
+      "template_sha256": "706c4d1164f7f1bbce2a852f2bc9cfa66b98d24f79300b9034388e07fcda98c8",
+      "parameters_sha256": "e96fd3cee0f18f63a5df2dc1115f0bdf681fd2c9f75aa0f082f840f974111b9a",
+      "renderer": null,
+      "parser": null,
+      "performance_profile_owner_approved": false,
+      "technical_start_profile_owner_approved": true
+    },
+    {
+      "profile_id": "ministral_reasoning-q8-ollama04017-technical-v1",
+      "alias": "ministral_reasoning",
+      "model": "hf.co/mistralai/Ministral-3-14B-Reasoning-2512-GGUF:Q8_0",
+      "model_digest": "f6211072052ba4ddf3b08eb6b2c8b7971acad4e37270587db155de901a042f36",
+      "ollama_version": "0.40.17",
+      "reasoning_control": "tagged_mistral_thinking",
+      "history_policy": "preserve_supplied",
+      "maximum_context_tokens": 262144,
+      "qualification_context_tokens": 131072,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.9,
+        "top_k": 40,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "sampling_basis": "Owner-selected publisher temperature; remaining explicit values match pinned Ollama DefaultOptions, not a publisher optimum claim.",
+      "system_prompt_prefix": "# HOW YOU SHOULD THINK AND ANSWER\n\nFirst draft your thinking process (inner monologue) until you arrive at a response. Format your response using Markdown, and use LaTeX for any mathematical equations. Write both your thoughts and the response in the same language as the input.\n\nYour thinking process must follow the template below:[THINK]Your thoughts or/and draft, like working through an exercise on scratch paper. Be as casual and as long as you want until you are confident to generate the response to the user.[/THINK]Here, provide a self-contained response.",
+      "system_prompt_basis": "Exact default reasoning prompt extracted from the downloaded official GGUF template; applied before the unchanged harness system instructions.",
+      "upstream_think_parameter": "omitted",
+      "backend_json_grammar": "final_response_validator_only",
+      "template_sha256": "39f03c383413f531fd302c06c7e982ad98c83f0657a8339ae25478ccb81fdcda",
+      "parameters_sha256": "14c1ed1fd4e8322b9d26d89241dff0f3f317f5100149bb47679aacd34abc0b53",
+      "renderer": null,
+      "parser": null,
+      "performance_profile_owner_approved": false,
+      "technical_start_profile_owner_approved": true
+    }
+  ]
+}

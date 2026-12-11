@@ -1,0 +1,114 @@
+{
+  "schema_version": "flint-technical-resource-closeout-v1",
+  "recorded_at": "2026-12-08T18:47:19.349466Z",
+  "status": "live_qualification_incomplete_resource_interruption",
+  "scope": "technical_preparation_and_short_probes_only",
+  "full_comparison_started": false,
+  "performance_profile_jointly_selected": false,
+  "model": {
+    "name": "flint-1.1:40b-a2b-nvfp4",
+    "digest": "6b0c6f02bb3add72ad2a0e115330ae885cb6288971c962a184d32a8f11fb7c52",
+    "backend": "MLX",
+    "weight_format": "NVFP4",
+    "weight_file_bytes": 23560499719,
+    "ollama_version": "0.40.17",
+    "reasoning_control": "model_default_no_prefill",
+    "optional_boolean_prefill_supported": true,
+    "explicit_think_sent": false
+  },
+  "technical_starting_sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0
+  },
+  "condition": {
+    "preparation_id": "preparation-20261208T184230Z",
+    "plan_sha256": "fdb207dfc2848938de896c9708c6618c7a5569383846f6971316632c4443c70e",
+    "execution_freeze_sha256": "dc21e1c88fe43e582e540904a0a9d01c2917aee2dc1a0f4b0020469af6284a7d",
+    "verified_frozen_artifacts": 27,
+    "requested_context_tokens": 131072,
+    "resident_context_verified": false,
+    "trial_id": "r01",
+    "trial_kind": "parity",
+    "worker_started_at": "2026-12-08T18:44:53.386607Z",
+    "worker_elapsed_seconds": 5.834644000045955,
+    "timed_out": false,
+    "stop_reason": "memory_pressure_level_changed_from_1_to_2_during_cold_load",
+    "memory_pressure_before": 1,
+    "memory_pressure_at_stop": 2,
+    "system_swap_used_initial_M": 37496.44,
+    "system_swap_used_at_stop_M": 37496.44,
+    "server_reported_free_system_memory_GiB": 8.1,
+    "preflight_passed": true,
+    "preflight_observation_seconds": 30,
+    "render_only_requests": 1,
+    "render_response_records": 0,
+    "upstream_generation_requests": 0,
+    "resident_before_generation_records": 0,
+    "model_answers": 0,
+    "unstarted_probes": [
+      "mini_json",
+      "pi",
+      "mirror",
+      "vibe"
+    ],
+    "owned_process_cleanup_passed": true,
+    "postflight_models": [],
+    "watchdog_backend_cancellation_verified": false
+  },
+  "limits": {
+    "per_trial_seconds": 3600,
+    "aggregate_token_cap": null,
+    "maximum_generation_requests": 15,
+    "automatic_retries": false,
+    "require_memory_pressure_level": 1
+  },
+  "offline_tests": {
+    "at": "2026-12-08T18:44:12.300002Z",
+    "tests_run": 64,
+    "passed": 63,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "generation_requests": 0,
+    "test_command": "python3.14 -B -m unittest tests.test_flint_profile tests.test_flint_qualification tests.test_ripple_profile tests.test_ripple_qualification tests.test_core_profile tests.test_model_profiles tests.test_core_profile_cli",
+    "prior_delivery_and_ripple_freezes_verified": true,
+    "plan_and_all_bound_sources_verified": true
+  },
+  "implementation_checkpoint": "1062b95",
+  "prior_integrity_verification": [
+    {
+      "preparation_or_study": "preparation-20261208T171559Z",
+      "freeze_sha256": "ac302b7cf90cce58b200376cd56cd172782f6cc440b5f3f9f506403bad0b4ff0",
+      "verified_artifacts": 25
+    },
+    {
+      "preparation_or_study": "capacity-16384-20261208T173937Z",
+      "freeze_sha256": "253c2c43b5795538c26b87f81d82077fc90c9e98a3c94ba2005da29905a6f24f",
+      "verified_artifacts": 21
+    },
+    {
+      "preparation_or_study": "common-evaluation-v0.1",
+      "freeze_sha256": "9f0bb235abe79e0970fda9e265251ebae97373d2aedd089a9aa17549e4cedb5c",
+      "verified_artifacts": 15
+    }
+  ],
+  "post_stop_diagnosis": {
+    "observed_at": "2026-12-08T18:45:46.123253+00:00",
+    "memory_pressure_level": 1,
+    "loaded_models": [],
+    "mlx_runner_present": false
+  },
+  "interpretation": {
+    "quality_result_available": false,
+    "harness_result_available": false,
+    "oom_demonstrated": false,
+    "fundamental_64GiB_incompatibility_demonstrated": false,
+    "current_conclusion": "Cold load was canceled by the normal-pressure-only policy under the observed system conditions; no live interface or performance qualification completed."
+  },
+  "next_step": "Changed memory conditions and a new prospective condition before any further loading; no automatic continuation or download.",
+  "public_push_performed": false
+}

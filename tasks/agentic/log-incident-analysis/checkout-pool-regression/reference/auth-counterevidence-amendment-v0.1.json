@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "amendment_id": "checkout-auth-counterevidence-v0.1",
+  "status": "offline_audited_proposal_not_integrated",
+  "case_id": "agentic.ops.checkout-pool-regression",
+  "case_path": "tasks/agentic/log-incident-analysis/checkout-pool-regression/case-v0.5.json",
+  "base_verifier_version": "5.0.0",
+  "operation": "append_one_accepted_evidence_group",
+  "hypothesis_code": "authentication_failure",
+  "evidence_group": [
+    "AUTH-502",
+    "GATE-104"
+  ],
+  "rationale": "AUTH-502 records healthy customer-token validation. GATE-104 records an expired-token 401 for /admin trace probe-19, the same unrelated probe as accepted AUTH-500. Both required facts are attached directly; the visible contract allows one sufficient direct-evidence group.",
+  "limits": [
+    "Neither event alone suffices under this amendment.",
+    "Existing evidence groups, schema, citation integrity, other checks and free-text source review stay required.",
+    "This is a post-reveal diagnostic proposal, not a prospective confirmation or a change to frozen results.",
+    "No harness, runner or case selects this amendment automatically."
+  ],
+  "base_sha256": {
+    "tasks/agentic/log-incident-analysis/checkout-pool-regression/case-v0.5.json": "df20ccc55b0db7b4a463d945ee4d7bc4f5df2977db6b07ac7164c21ed728dacd",
+    "tasks/agentic/log-incident-analysis/checkout-pool-regression/TASK-v0.5.md": "0229b23f3e7928bca1dfb1cc9bc54e67b1c2f233837cd458dff8179967365f86",
+    "tasks/agentic/log-incident-analysis/checkout-pool-regression/reference/ground-truth-v0.5.json": "5a6dd63a6417c8839dce8bf60ff126fa58ef06a891ee6618466ef30d0603a9a2",
+    "tasks/agentic/log-incident-analysis/checkout-pool-regression/fixture/logs/auth.jsonl": "fbd93517089fa57babc07b628f5ee1dd38641e0103601cde559cfa64d2be7860",
+    "tasks/agentic/log-incident-analysis/checkout-pool-regression/fixture/logs/gateway-2026-09-05.log": "a9e782bccb211056e9688c364c92f4f57022901ca4060193b9d95c58736cc3d7",
+    "tasks/agentic/log-incident-analysis/evaluation-contract-v0.5.json": "7887fd537ad2273054e55285b20499766c2c835d8acbdee61f1a7ae97e89ef23",
+    "local_llm_benchmark/log_incident_v05.py": "84e6bdcd6c4ae080a9b1b03c5eff965b45a4f864d0b820086c47cd187061374b"
+  }
+}

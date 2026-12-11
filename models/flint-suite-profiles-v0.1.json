@@ -1,0 +1,28 @@
+{
+  "schema_version": "model-starting-profiles-v2",
+  "profiles": [
+    {
+      "profile_id": "flint11-nvfp4-thinking-262k-suite-v1",
+      "model": "flint-1.1:40b-a2b-nvfp4",
+      "model_digest": "6b0c6f02bb3add72ad2a0e115330ae885cb6288971c962a184d32a8f11fb7c52",
+      "ollama_version": "0.40.17",
+      "status": "owner_requested_suite_after_profile_and_context_review",
+      "think": true,
+      "sampling": {
+        "temperature": 1.0,
+        "top_p": 0.95,
+        "top_k": 20,
+        "min_p": 0.0,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0
+      },
+      "history_policy": "preserve_supplied",
+      "reasoning_replay_encoding": "native_thinking",
+      "maximum_context_tokens": 262144,
+      "unadvertised_boolean_probe": true,
+      "renderer": "flint",
+      "parser": "flint",
+      "basis": "Owner requested suite tests with Flint after accepting the 262144 context investigation. Publisher sampling. Thinking is explicitly enabled, matching the observed enabled default in pinned Ollama; no model-managed-prefill claim. New Mini history is a separately bound suite condition."
+    }
+  ]
+}

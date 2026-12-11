@@ -1,0 +1,388 @@
+{
+  "schema_version": "flint-context-capacity-closeout-v1",
+  "recorded_at": "2026-12-08T21:07:21.458631Z",
+  "status": "long_inputs_recalled_correctly_and_256k_mini_passed_with_preserved_initial_calibration_stop",
+  "scope": "Technical memory/context/tokenizer and synthetic three-fact retrieval probes; no performance suite.",
+  "context_per_request": 262144,
+  "largest_observed_input_tokens": 229331,
+  "largest_observed_input_plus_output_tokens": 229484,
+  "output_room_for_largest_input": 32813,
+  "minimum_reserved_output_tokens": 32768,
+  "model": {
+    "name": "flint-1.1:40b-a2b-nvfp4",
+    "digest": "6b0c6f02bb3add72ad2a0e115330ae885cb6288971c962a184d32a8f11fb7c52",
+    "backend": "MLX",
+    "weight_format": "NVFP4",
+    "ollama_version": "0.40.17",
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0
+    }
+  },
+  "thinking_correction": {
+    "api_think_parameter": "omitted",
+    "effective_thinking": true,
+    "actual_prompt_suffix": "<|assistant|><think>",
+    "cause": "Pinned Ollama routes.go supplies Think=true for a thinking-capable model when request Think and model Thinking metadata are nil.",
+    "earlier_model_decides_or_no_prefill_description_correct": false,
+    "historical_profile_label": "model_default_no_prefill",
+    "label_caveat": "Historical registry name describes client omission; it must not be interpreted as effective backend prefill absence.",
+    "server_source_url": "https://github.com/ollama/ollama/blob/v0.40.17/server/routes.go",
+    "server_source_sha256": "e2caec2f6b041342f33dda8b3fed43f5936408a066dcc626b45bedd13e8b42ae",
+    "performance_profile_recommendation": "Record Thinking enabled explicitly in the next agreed profile; observed behavior was already enabled throughout these Flint tests."
+  },
+  "executions": [
+    {
+      "preparation": "preparation-20261208T203754Z",
+      "plan_sha256": "87afc16e2f28b402c8fc88f1f161aef5fdb6f578a12730a36d77a21fbafe6881",
+      "execution_freeze_sha256": "739939a01fef3a5e329a45a0ca2317b8ed2ce5211e577c2c85bcb7fa663ba773",
+      "verified_artifacts": 54,
+      "source_commit": "dea833b965bf53a35fe0247991e1a9be368a779f",
+      "status": "stopped"
+    },
+    {
+      "preparation": "calibrated-unstarted-20261208T204439Z",
+      "plan_sha256": "eca6238b2f94b4fcebc8457ff027a4a9bb8607c0689636b9ef4649d76be6ac48",
+      "execution_freeze_sha256": "c9a6bb4abd0ae5a055c6aee4dda1b7b6c29b91dd10f36c5208821afde881d302",
+      "verified_artifacts": 84,
+      "source_commit": "bd957512f753c5604ca6cf6a050fbcd7f2b62a87",
+      "status": "complete"
+    }
+  ],
+  "calibration": {
+    "original_trial": "c02",
+    "original_recorded_status": "technical_failure",
+    "cause": "Offline prompt calibration omitted server-default <think>, giving32736 instead of32737 input tokens; exact actual-render tokenizer/backend parity and three-fact recall had passed.",
+    "first_attempt_preserved": true,
+    "repeated_started_trials": [],
+    "followup_admitted_only": [
+      "c03",
+      "c04",
+      "c05"
+    ],
+    "all_followup_checks_passed": true,
+    "initial_implementation_commit": "dea833b965bf53a35fe0247991e1a9be368a779f",
+    "corrected_implementation_commit": "bd957512f753c5604ca6cf6a050fbcd7f2b62a87",
+    "original_code_snapshot_hashes_verified": true
+  },
+  "trials": [
+    {
+      "preparation": "preparation-20261208T203754Z",
+      "trial_id": "c01",
+      "kind": "parity",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "one_intentionally_limited_output_token": true
+      },
+      "generation_requests": 1,
+      "usage": [
+        {
+          "prompt_tokens": 10,
+          "completion_tokens": 1,
+          "total_tokens": 11
+        }
+      ],
+      "input_tokens": null,
+      "available_output_tokens": null,
+      "completion_tokens": null,
+      "fact_position_fractions": null,
+      "worker_elapsed_seconds": 6.4792829169891775,
+      "prompt_eval_seconds": 0.0,
+      "answer_eval_seconds": 0.0,
+      "peak_ollama_reported_model_bytes": 23576643292,
+      "global_swap_snapshots": [
+        "vm.swapusage: total = 12288.00M  used = 11057.12M  free = 1230.88M  (encrypted)"
+      ],
+      "global_compressor_peak_bytes": 14344208384,
+      "runner_rss_available": false,
+      "memory_pressure_levels": [
+        1
+      ],
+      "postflight_clean": true
+    },
+    {
+      "preparation": "preparation-20261208T203754Z",
+      "trial_id": "c02",
+      "kind": "recall_32k",
+      "status": "technical_failure",
+      "qualified": false,
+      "checks": {
+        "exact_three_fact_answer": true,
+        "complete_generation": true,
+        "offline_live_renderer_match": false,
+        "exact_tokenizer_parity": false,
+        "reserved_output_room": true
+      },
+      "generation_requests": 1,
+      "usage": [
+        {
+          "prompt_tokens": 32737,
+          "completion_tokens": 190,
+          "total_tokens": 32927
+        }
+      ],
+      "input_tokens": 32737,
+      "available_output_tokens": 229407,
+      "completion_tokens": 190,
+      "fact_position_fractions": {
+        "anfang": 0.05190004887585533,
+        "mitte": 0.4996028836754643,
+        "ende": 0.9465420332355816
+      },
+      "worker_elapsed_seconds": 32.09807129204273,
+      "prompt_eval_seconds": 22.709951208,
+      "answer_eval_seconds": 3.224778916,
+      "peak_ollama_reported_model_bytes": 24685475548,
+      "global_swap_snapshots": [
+        "vm.swapusage: total = 12288.00M  used = 11057.12M  free = 1230.88M  (encrypted)"
+      ],
+      "global_compressor_peak_bytes": 7305920512,
+      "runner_rss_available": false,
+      "memory_pressure_levels": [
+        1
+      ],
+      "postflight_clean": true
+    },
+    {
+      "preparation": "calibrated-unstarted-20261208T204439Z",
+      "trial_id": "c03",
+      "kind": "recall_128k",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "exact_three_fact_answer": true,
+        "complete_generation": true,
+        "offline_live_renderer_match": true,
+        "exact_tokenizer_parity": true,
+        "reserved_output_room": true
+      },
+      "generation_requests": 1,
+      "usage": [
+        {
+          "prompt_tokens": 131055,
+          "completion_tokens": 1000,
+          "total_tokens": 132055
+        }
+      ],
+      "input_tokens": 131055,
+      "available_output_tokens": 131089,
+      "completion_tokens": 1000,
+      "fact_position_fractions": {
+        "anfang": 0.050391057189729506,
+        "mitte": 0.49985120750829803,
+        "ende": 0.9494258135897142
+      },
+      "worker_elapsed_seconds": 272.5448141666129,
+      "prompt_eval_seconds": 238.107893792,
+      "answer_eval_seconds": 27.802513375,
+      "peak_ollama_reported_model_bytes": 33154061203,
+      "global_swap_snapshots": [
+        "vm.swapusage: total = 12288.00M  used = 11057.12M  free = 1230.88M  (encrypted)"
+      ],
+      "global_compressor_peak_bytes": 14290927616,
+      "runner_rss_available": false,
+      "memory_pressure_levels": [
+        1
+      ],
+      "postflight_clean": true
+    },
+    {
+      "preparation": "calibrated-unstarted-20261208T204439Z",
+      "trial_id": "c04",
+      "kind": "recall_224k",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "exact_three_fact_answer": true,
+        "complete_generation": true,
+        "offline_live_renderer_match": true,
+        "exact_tokenizer_parity": true,
+        "reserved_output_room": true
+      },
+      "generation_requests": 1,
+      "usage": [
+        {
+          "prompt_tokens": 229331,
+          "completion_tokens": 153,
+          "total_tokens": 229484
+        }
+      ],
+      "input_tokens": 229331,
+      "available_output_tokens": 32813,
+      "completion_tokens": 153,
+      "fact_position_fractions": {
+        "anfang": 0.0503202794214476,
+        "mitte": 0.5001504375771266,
+        "ende": 0.9496012314078777
+      },
+      "worker_elapsed_seconds": 775.9327026670799,
+      "prompt_eval_seconds": 764.091824375,
+      "answer_eval_seconds": 5.931072083,
+      "peak_ollama_reported_model_bytes": 38038051731,
+      "global_swap_snapshots": [
+        "vm.swapusage: total = 12288.00M  used = 11057.12M  free = 1230.88M  (encrypted)"
+      ],
+      "global_compressor_peak_bytes": 7864516608,
+      "runner_rss_available": false,
+      "memory_pressure_levels": [
+        1
+      ],
+      "postflight_clean": true
+    },
+    {
+      "preparation": "calibrated-unstarted-20261208T204439Z",
+      "trial_id": "c05",
+      "kind": "mini_json",
+      "status": "complete",
+      "qualified": true,
+      "checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true,
+        "nonempty_first_response_thinking": true,
+        "exact_thinking_replay_in_second_client_request": true
+      },
+      "generation_requests": 2,
+      "usage": [
+        {
+          "prompt_tokens": 298,
+          "completion_tokens": 19,
+          "total_tokens": 317
+        },
+        {
+          "prompt_tokens": 405,
+          "completion_tokens": 243,
+          "total_tokens": 648
+        }
+      ],
+      "input_tokens": null,
+      "available_output_tokens": null,
+      "completion_tokens": null,
+      "fact_position_fractions": null,
+      "worker_elapsed_seconds": 9.798446292057633,
+      "prompt_eval_seconds": 0.0,
+      "answer_eval_seconds": 0.0,
+      "peak_ollama_reported_model_bytes": 23660852956,
+      "global_swap_snapshots": [
+        "vm.swapusage: total = 12288.00M  used = 11057.12M  free = 1230.88M  (encrypted)"
+      ],
+      "global_compressor_peak_bytes": 8134967296,
+      "runner_rss_available": false,
+      "memory_pressure_levels": [
+        1
+      ],
+      "postflight_clean": true
+    }
+  ],
+  "totals": {
+    "generation_requests": 6,
+    "parity_requests": 1,
+    "long_input_requests": 3,
+    "mini_requests": 2,
+    "correct_long_input_answers": 3,
+    "long_input_values_correct": 9,
+    "long_input_values_requested": 9,
+    "total_prompt_tokens": 393836,
+    "total_completion_tokens": 1606,
+    "all_observed_memory_pressure_levels": [
+      1
+    ],
+    "largest_ollama_reported_model_bytes": 38038051731,
+    "runner_rss_available": false,
+    "historical_swap_increased_during_probes": false,
+    "benchmark_task_generations": 0
+  },
+  "limits": {
+    "per_trial_seconds": 3600,
+    "aggregate_token_cap": null,
+    "maximum_generations_across_both_plans": 6,
+    "automatic_retries": false,
+    "memory_pressure_required": 1
+  },
+  "offline_tests": {
+    "initial": {
+      "run": 46,
+      "passed": 46
+    },
+    "after_renderer_calibration": {
+      "run": 48,
+      "passed": 48
+    },
+    "model_generations": 0
+  },
+  "independent_verification": {
+    "all_six_actual_input_token_counts_match_native_backend_usage": true,
+    "all_six_resident_contexts_verified": 262144,
+    "exact_long_input_source_values_verified": true,
+    "exact_mini_thinking_replay_in_client_backend_and_renderer": true,
+    "current_bound_sources_verified": 201,
+    "prior_integrity": [
+      {
+        "preparation_or_study": "preparation-20261208T194314Z",
+        "freeze_sha256": "bbbefb025e7bcceba2ed680a4e96b64dfe922d781aae8153b88cf93a63a8115d",
+        "verified_artifacts": 40
+      },
+      {
+        "preparation_or_study": "memory-freed-20261208T192142Z",
+        "freeze_sha256": "a1a2dac3a87de239ba6cb426670fb160745c7ae4770aaf68ecf540340896e20d",
+        "verified_artifacts": 211
+      },
+      {
+        "preparation_or_study": "preparation-20261208T184230Z",
+        "freeze_sha256": "dc21e1c88fe43e582e540904a0a9d01c2917aee2dc1a0f4b0020469af6284a7d",
+        "verified_artifacts": 27
+      },
+      {
+        "preparation_or_study": "preparation-20261208T171559Z",
+        "freeze_sha256": "ac302b7cf90cce58b200376cd56cd172782f6cc440b5f3f9f506403bad0b4ff0",
+        "verified_artifacts": 25
+      },
+      {
+        "preparation_or_study": "capacity-16384-20261208T173937Z",
+        "freeze_sha256": "253c2c43b5795538c26b87f81d82077fc90c9e98a3c94ba2005da29905a6f24f",
+        "verified_artifacts": 21
+      },
+      {
+        "preparation_or_study": "common-evaluation-v0.1",
+        "freeze_sha256": "9f0bb235abe79e0970fda9e265251ebae97373d2aedd089a9aa17549e4cedb5c",
+        "verified_artifacts": 15
+      }
+    ]
+  },
+  "postflight": {
+    "at": "2026-12-08T21:06:00.475779Z",
+    "running": {
+      "models": []
+    },
+    "memory_pressure_level": 1,
+    "mlx_runner_present": false
+  },
+  "profile_recommendation": {
+    "context_per_request": 262144,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "thinking": "enabled",
+    "mini_history_policy": "mini-native-thinking-history-v0.1",
+    "maximum_trial_seconds": 3600,
+    "aggregate_token_limit": null,
+    "status": "recommended_not_a_full_benchmark_launch"
+  },
+  "full_comparison_started": false,
+  "performance_profile_jointly_finalized": false,
+  "limitations": [
+    "One synthetic retrieval case at each input size with one seed, not broad long-document understanding or a reliable recall success probability.",
+    "All three target facts are explicitly marked and near5%,50%,95% of the input; no claim about subtle evidence consolidation.",
+    "Actual prompt plus output reached229484 tokens; filling262144 including a long output was not tested.",
+    "Pi/Mirror/Vibe transport probes previously passed at131072; they have not been qualified at262144 in this phase.",
+    "Ollama reported model bytes and global memory samples are not isolated physical allocation; process RSS snapshots were unavailable for the runner.",
+    "The initial calibration failure is retained, no original status or source evidence was rewritten."
+  ],
+  "public_push_performed": false
+}

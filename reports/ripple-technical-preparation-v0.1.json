@@ -1,0 +1,160 @@
+{
+  "schema_version": "ripple-technical-resource-closeout-v1",
+  "recorded_at": "2026-12-08T17:48:08.478659+00:00",
+  "status": "live_qualification_incomplete_resource_interruption",
+  "scope": "technical_preparation_and_short_probes_only",
+  "full_comparison_started": false,
+  "performance_profile_jointly_selected": false,
+  "model": {
+    "name": "ripple-preview:65b",
+    "digest": "0e919750fcf07a5105d7655097b031002d6456ec2d29cebc9b54d24dd92c53f5",
+    "backend": "MLX",
+    "weight_format": "NVFP4",
+    "weight_file_bytes": 45759479234,
+    "ollama_version": "0.40.17",
+    "reasoning_control": "model_managed_no_switch"
+  },
+  "technical_starting_sampling": {
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "top_k": 40,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "presence_penalty": 0.0
+  },
+  "limits": {
+    "per_trial_seconds": 3600,
+    "aggregate_token_cap": null,
+    "maximum_combined_generation_requests": 15,
+    "automatic_retries": false,
+    "require_memory_pressure_level": 1
+  },
+  "conditions": [
+    {
+      "preparation_id": "preparation-20261208T171559Z",
+      "plan_sha256": "3e90a6e1dfcf06390e79c96cef5d2642ee6e596e4638c0e9eb4ec33ed318f5fb",
+      "requested_context_tokens": 131072,
+      "resident_context_verified": false,
+      "status": "resource_interrupted_inconclusive",
+      "trial_id": "r01",
+      "trial_kind": "parity",
+      "worker_started_at": "2026-12-08T17:33:37.963690Z",
+      "worker_elapsed_seconds": 5.717359916772693,
+      "timed_out": false,
+      "stop_reason": "memory_pressure_level_changed_from_1_to_2_during_cold_load",
+      "memory_pressure_before": 1,
+      "memory_pressure_at_stop": 2,
+      "system_swap_used_initial_M": 39243.5,
+      "system_swap_used_at_stop_M": 39243.5,
+      "system_swap_change_M": 0.0,
+      "preflight_passed": true,
+      "preflight_observation_seconds": 30,
+      "render_only_requests": 1,
+      "render_response_records": 0,
+      "upstream_generation_requests": 0,
+      "resident_before_generation_records": 0,
+      "model_answers": 0,
+      "unstarted_probes": [
+        "mini_json",
+        "pi",
+        "mirror",
+        "vibe"
+      ],
+      "postflight_models": [],
+      "owned_process_cleanup_passed": true,
+      "watchdog_backend_cancellation_verified": false
+    },
+    {
+      "preparation_id": "capacity-16384-20261208T173937Z",
+      "plan_sha256": "8cb5309652055d330c558e288c806337ab60210eb763fe109e622a5acf4d882f",
+      "requested_context_tokens": 16384,
+      "resident_context_verified": false,
+      "status": "resource_interrupted_inconclusive",
+      "trial_id": "r01",
+      "trial_kind": "parity",
+      "worker_started_at": "2026-12-08T17:40:32.750772Z",
+      "worker_elapsed_seconds": 5.7711257906630635,
+      "timed_out": false,
+      "stop_reason": "memory_pressure_level_changed_from_1_to_2_during_cold_load",
+      "memory_pressure_before": 1,
+      "memory_pressure_at_stop": 2,
+      "system_swap_used_initial_M": 39079.75,
+      "system_swap_used_at_stop_M": 39945.5,
+      "system_swap_change_M": 865.75,
+      "preflight_passed": true,
+      "preflight_observation_seconds": 30,
+      "render_only_requests": 1,
+      "render_response_records": 0,
+      "upstream_generation_requests": 0,
+      "resident_before_generation_records": 0,
+      "model_answers": 0,
+      "unstarted_probes": [
+        "mini_json",
+        "pi",
+        "mirror",
+        "vibe"
+      ],
+      "postflight_models": [],
+      "owned_process_cleanup_passed": true,
+      "watchdog_backend_cancellation_verified": false
+    }
+  ],
+  "totals": {
+    "cold_load_attempts": 2,
+    "upstream_generation_requests": 0,
+    "model_answers": 0,
+    "benchmark_task_generations": 0,
+    "completed_tool_probes": 0,
+    "unstarted_tool_probes_across_conditions": 8
+  },
+  "offline_tests": {
+    "tests_run": 77,
+    "passed": 76,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "live_generation_performed": false,
+    "modules": [
+      "tests.test_ripple_profile",
+      "tests.test_ripple_qualification",
+      "tests.test_core_profile",
+      "tests.test_model_profiles",
+      "tests.test_core_profile_cli",
+      "tests.test_checkout_auth_evidence_audit_v01",
+      "tests.test_log_incident_v05"
+    ]
+  },
+  "implementation_checkpoint": "736f2a9b0bce62cc070412191150db328e8a9536",
+  "integrity_verification": [
+    {
+      "preparation_id": "preparation-20261208T171559Z",
+      "freeze_sha256": "ac302b7cf90cce58b200376cd56cd172782f6cc440b5f3f9f506403bad0b4ff0",
+      "verified_artifacts": 25
+    },
+    {
+      "preparation_id": "capacity-16384-20261208T173937Z",
+      "freeze_sha256": "253c2c43b5795538c26b87f81d82077fc90c9e98a3c94ba2005da29905a6f24f",
+      "verified_artifacts": 21
+    },
+    {
+      "study": "previous_six_model_common_assessment",
+      "freeze_sha256": "9f0bb235abe79e0970fda9e265251ebae97373d2aedd089a9aa17549e4cedb5c",
+      "verified_artifacts": 15
+    }
+  ],
+  "post_stop_diagnosis": {
+    "observed_at": "2026-12-08T17:41:48.818082+00:00",
+    "memory_pressure_level": 1,
+    "loaded_models": [],
+    "mlx_runner_present": false
+  },
+  "interpretation": {
+    "quality_result_available": false,
+    "harness_result_available": false,
+    "oom_demonstrated": false,
+    "fundamental_64GiB_incompatibility_demonstrated": false,
+    "current_conclusion": "Cold loads were canceled by the normal-pressure-only policy under the observed system conditions; no live interface or performance qualification completed."
+  },
+  "next_step": "Owner choice and changed memory conditions before any fresh prospective loading attempt; no automatic continuation, model replacement or download.",
+  "public_push_performed": false
+}

@@ -1,0 +1,272 @@
+{
+  "strict_probes_passed": 14,
+  "probes": 15,
+  "tool_interfaces_working": 12,
+  "tool_interfaces": 12,
+  "actual_generation_requests": 28,
+  "declared_original_ceiling": 45,
+  "verified_execution_artifacts": 595,
+  "old_generation_integrity": {
+    "epochs": 9,
+    "epoch_artifact_hashes": 11642,
+    "original_source_bindings": 494,
+    "amendment_source_bindings": 7
+  },
+  "large_execution_authorized": false,
+  "large_plan_not_frozen": "Existing strict qualification gate correctly refuses15/15 acceptance; discuss technical admission separately from probe instruction accuracy before final large plan.",
+  "schema_version": "comprehensive-qualification-report-v1",
+  "date": "2026-11-30",
+  "scope": "Technical interfaces, not benchmark-task quality",
+  "rows": [
+    {
+      "model": "gemma4:31b-mlx",
+      "interface": "parity",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 1,
+      "thinking_characters": 0,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {}
+    },
+    {
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "interface": "parity",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 1,
+      "thinking_characters": 4,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {}
+    },
+    {
+      "model": "ornith-1.5:35b",
+      "interface": "parity",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 1,
+      "thinking_characters": 3,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {}
+    },
+    {
+      "model": "gemma4:31b-mlx",
+      "interface": "mini_json",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 465,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      }
+    },
+    {
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "interface": "mini_json",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 3875,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      }
+    },
+    {
+      "model": "ornith-1.5:35b",
+      "interface": "mini_json",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 352,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "exact_read_then_finish": true,
+        "one_real_file_read": true,
+        "workspace_unchanged": true,
+        "no_writes_or_tests": true
+      }
+    },
+    {
+      "model": "gemma4:31b-mlx",
+      "interface": "pi",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 406,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "interface": "pi",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 1056,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "ornith-1.5:35b",
+      "interface": "pi",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 128,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "gemma4:31b-mlx",
+      "interface": "mirror",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 242,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "interface": "mirror",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 1022,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "ornith-1.5:35b",
+      "interface": "mirror",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 3,
+      "thinking_characters": 487,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "gemma4:31b-mlx",
+      "interface": "vibe",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 379,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "interface": "vibe",
+      "strict_probe_success": false,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 311,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": false,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    },
+    {
+      "model": "ornith-1.5:35b",
+      "interface": "vibe",
+      "strict_probe_success": true,
+      "transport_and_tools": true,
+      "model_requests": 2,
+      "thinking_characters": 114,
+      "backend_empty": true,
+      "watchdog_passed": true,
+      "checks": {
+        "cli_returncode_zero": true,
+        "tool_result_nonce_observed": true,
+        "exact_final_nonce": true,
+        "workspace_unchanged": true,
+        "last_generation_stop": true,
+        "owned_cli_cleanup_passed": true
+      }
+    }
+  ],
+  "validation": {
+    "new_preparation_runtime_tests": 26,
+    "existing_gateway_cli_transport_tests": 21,
+    "expected_skips": 1
+  },
+  "monitor_policy": "status-transport-unavailable-at-most60s-v1",
+  "strict_lightning_vibe_failure_preserved": true
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "mini-native-thinking-history-qualification-closeout-v1",
+  "recorded_at": "2026-12-08T19:45:55.330505Z",
+  "status": "passed",
+  "policy": {
+    "policy_id": "mini-native-thinking-history-v0.1",
+    "encoding": "native_thinking",
+    "implementation_sha256": "9181f766711f5f6b43f444884804f766289c9b0b3d5f252a3b8708ec136d6f95",
+    "source": "actual_model_response_only"
+  },
+  "scope": "Opt-in Mini history correction, offline real-caller tests and one live Flint read/finish probe.",
+  "preparation_id": "preparation-20261208T194314Z",
+  "plan_sha256": "3ac4eec97703ed55bf987be71a82f7db1b65d7cf145d40a71c769b18f65e2ab1",
+  "execution_freeze_sha256": "bbbefb025e7bcceba2ed680a4e96b64dfe922d781aae8153b88cf93a63a8115d",
+  "source_commit": "fc7597374e8c978b14d5d2c608f95eb67bc7251c",
+  "verified_frozen_artifacts": 40,
+  "bound_sources_verified": 189,
+  "model": {
+    "profile_id": "flint40b-publisher-default-ollama04017-technical-v1",
+    "model": "flint-1.1:40b-a2b-nvfp4",
+    "model_digest": "6b0c6f02bb3add72ad2a0e115330ae885cb6288971c962a184d32a8f11fb7c52",
+    "ollama_version": "0.40.17",
+    "reasoning_control": "model_default_no_prefill",
+    "history_policy": "preserve_supplied",
+    "renderer": "flint",
+    "parser": "flint",
+    "maximum_context_tokens": 262144,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0
+    },
+    "status": "technical_starting_defaults_not_owner_selected_performance_profile",
+    "sampling_basis": "Installed generation_config and Ollama model parameters match publisher recommendation: temperature1.0, top_p0.95, top_k20; neutral other controls.",
+    "reasoning_basis": "Publisher bare assistant prompt lets model choose reasoning. Omit explicit thinking controls; Ollama can otherwise prefill true/false. Preserve supplied reasoning and tool history."
+  },
+  "limits": {
+    "context_per_request": 131072,
+    "per_trial_seconds": 3600,
+    "aggregate_token_cap": null,
+    "maximum_generation_requests": 2,
+    "automatic_retries": false,
+    "require_memory_pressure_level": 1
+  },
+  "live_trial": {
+    "trial_id": "h01",
+    "qualified": true,
+    "checks": {
+      "exact_read_then_finish": true,
+      "one_real_file_read": true,
+      "workspace_unchanged": true,
+      "no_writes_or_tests": true,
+      "nonempty_first_response_thinking": true,
+      "exact_thinking_replay_in_second_client_request": true
+    },
+    "generation_requests": 2,
+    "usage": [
+      {
+        "prompt_tokens": 298,
+        "completion_tokens": 19,
+        "total_tokens": 317
+      },
+      {
+        "prompt_tokens": 404,
+        "completion_tokens": 126,
+        "total_tokens": 530
+      }
+    ],
+    "worker_elapsed_seconds": 9.970049417112023,
+    "whole_execution_wall_seconds": 40.36851,
+    "exact_thinking_replay_characters": 27,
+    "exact_thinking_sha256": "f8c2f3bb6d96a77bea68a259e03623b221c010ab01953c4b0ed62a80578c2f4a",
+    "exact_client_replay": true,
+    "exact_backend_request_replay": true,
+    "exact_rendered_thinking_section": true,
+    "both_contexts_verified": 131072,
+    "memory_pressure_levels": [
+      1
+    ],
+    "watchdog_passed": true,
+    "postflight_clean": true
+  },
+  "offline_tests": {
+    "at": "2026-12-08T19:43:15.065243Z",
+    "tests_run": 74,
+    "passed": 74,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "generation_requests": 0,
+    "modules": [
+      "tests.test_mini_reasoning_history",
+      "tests.test_flint_mini_history_qualification",
+      "tests.test_mini_v03_adapter",
+      "tests.test_log_incident_mini_v05",
+      "tests.test_multi_format_mini",
+      "tests.test_multi_format_mini_v02",
+      "tests.test_flint_profile",
+      "tests.test_flint_qualification",
+      "tests.test_core_profile"
+    ]
+  },
+  "prior_integrity_verification": [
+    {
+      "preparation_or_study": "memory-freed-20261208T192142Z",
+      "freeze_sha256": "a1a2dac3a87de239ba6cb426670fb160745c7ae4770aaf68ecf540340896e20d",
+      "verified_artifacts": 211
+    },
+    {
+      "preparation_or_study": "preparation-20261208T184230Z",
+      "freeze_sha256": "dc21e1c88fe43e582e540904a0a9d01c2917aee2dc1a0f4b0020469af6284a7d",
+      "verified_artifacts": 27
+    },
+    {
+      "preparation_or_study": "preparation-20261208T171559Z",
+      "freeze_sha256": "ac302b7cf90cce58b200376cd56cd172782f6cc440b5f3f9f506403bad0b4ff0",
+      "verified_artifacts": 25
+    },
+    {
+      "preparation_or_study": "capacity-16384-20261208T173937Z",
+      "freeze_sha256": "253c2c43b5795538c26b87f81d82077fc90c9e98a3c94ba2005da29905a6f24f",
+      "verified_artifacts": 21
+    },
+    {
+      "preparation_or_study": "common-evaluation-v0.1",
+      "freeze_sha256": "9f0bb235abe79e0970fda9e265251ebae97373d2aedd089a9aa17549e4cedb5c",
+      "verified_artifacts": 15
+    }
+  ],
+  "postflight": {
+    "at": "2026-12-08T19:45:55.330505Z",
+    "running": {
+      "models": []
+    },
+    "memory_pressure_level": 1,
+    "mlx_runner_present": false
+  },
+  "historical_behavior_changed": false,
+  "existing_runs_adopted": false,
+  "default_cli_behavior_changed": false,
+  "full_comparison_started": false,
+  "performance_profile_jointly_selected": false,
+  "limitations": [
+    "One short technical read/finish cycle; no evidence of real-task quality improvement.",
+    "Offline integration exercises actual Coding/Log/Document callers using a simulated model client; live probe exercises their shared history assembler with the existing Mini schema/action engine.",
+    "Future benchmark controllers must explicitly activate and bind this new Mini condition; historical default CLI behavior stays unchanged.",
+    "Other model renderers may require a separate profile-specific history encoding."
+  ],
+  "next_step": "Jointly select the Flint performance profile and prospective comparison scope, explicitly accounting for the new Mini history condition.",
+  "public_push_performed": false
+}

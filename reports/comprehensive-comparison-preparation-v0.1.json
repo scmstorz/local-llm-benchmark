@@ -1,0 +1,93 @@
+{
+  "schema_version": "comprehensive-comparison-preparation-report-v1",
+  "execution_authorized": false,
+  "status": "coverage_and_reuse_audited_not_executable_launch_plan",
+  "distinct_tasks": 25,
+  "task_system_combinations_per_model": 43,
+  "repetitions": 2,
+  "seeds": [
+    42,
+    314159
+  ],
+  "positions": 516,
+  "counts": {
+    "reuse_raw_attempt": 117,
+    "new_attempt_needed": 399
+  },
+  "per_model": [
+    {
+      "model": "qwen3.8:27b-mlx",
+      "positions": 86,
+      "reuse_raw_attempt": 40,
+      "new_attempt_needed": 46
+    },
+    {
+      "model": "gemma4:31b-mlx",
+      "positions": 86,
+      "new_attempt_needed": 86
+    },
+    {
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "positions": 86,
+      "reuse_raw_attempt": 39,
+      "new_attempt_needed": 47
+    },
+    {
+      "model": "nemotron-3.5-bolt:74b-a9b",
+      "positions": 86,
+      "reuse_raw_attempt": 38,
+      "new_attempt_needed": 48
+    },
+    {
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "positions": 86,
+      "new_attempt_needed": 86
+    },
+    {
+      "model": "ornith-1.5:35b",
+      "positions": 86,
+      "new_attempt_needed": 86
+    }
+  ],
+  "external_censors_preserved": 6,
+  "existing_scores_imported": false,
+  "model_requests": 0,
+  "remaining_work": [
+    "Joint profile and replacement-attempt review",
+    "Offline six-profile controller/adapter integration and meaningful safety checks",
+    "Bounded current-runtime tool/history/context qualification for Gemma, Lightning and Ornith",
+    "Freeze executable plan and review exact count before any large run"
+  ],
+  "evaluation": "Retain old scores. Freeze one common cohort protocol before new generations; map all eligible raw answers into a new masked review, with family-specific existing rubrics, separate source checks, readability, reliability and latency. No pooled universal ranking.",
+  "schedule": "First finish all missing seed42 positions, then seed314159. Historical order stays recorded. Runtime comparisons stratify old/new epochs; seeds do not guarantee reproducibility across models or autonomous trajectories.",
+  "censor_policy": "Six old external interruptions remain visible and unscored. Six new independently identified attempts are proposed under a future explicit plan, never silent overwrites or resumes of original cells.",
+  "runtime_limits": {
+    "context_tokens_per_request": 131072,
+    "whole_trial_seconds": 3600,
+    "aggregate_token_cap": null,
+    "output": "actual remaining context",
+    "automatic_retries": false,
+    "mirror_native_request_seconds": 600,
+    "emergency_request_ceiling": 10000,
+    "emergency_controller_steps": 20000
+  },
+  "date": "2026-11-30",
+  "methodology": "docs/comprehensive-comparison-v0.1.md",
+  "publication": {
+    "commit": "ee730ee0781f197ad0db9715b2f46bfcd54555be",
+    "verified": true,
+    "public_tests": 524,
+    "expected_skips": 11,
+    "scope": "Previously completed three-model assessment; subsequent preparation is local."
+  },
+  "validation": {
+    "new_preparation_tests": 6,
+    "existing_assessment_tests": 4,
+    "historical_epoch_artifacts": 11642,
+    "original_generation_sources": 494,
+    "amendment_sources": 7,
+    "practical_pilot_unit_artifacts": 464,
+    "qwen_calibration_artifacts": 368
+  },
+  "historical_timing_stratum_disclosed": true
+}

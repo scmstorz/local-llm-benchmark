@@ -18,6 +18,21 @@ from scripts.run_public_tests import PUBLIC_TEST_MODULES, REPO_ROOT
 
 
 class PublicSnapshotPolicyTests(unittest.TestCase):
+    def test_seven_profile_public_copy_compacts_without_changing_values_or_source(self) -> None:
+        value = {"schema_version": "common-seven-model-assessment-with-flint-v0.1",
+                 "family_model": [{"model": "model", "quality_mean": 73.4}],
+                 "limits": {"tokens": None}, "label": "Quellenprüfung"}
+        original = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+        copy = public_report_payload("reports/comprehensive-comparison-with-flint-v0.1.json", original)
+        self.assertEqual(json.loads(copy), value)
+        self.assertEqual(json.loads(original), value)
+        self.assertLess(len(copy), len(original))
+        value["private"] = {"candidate_id": "candidate-secret"}
+        with self.assertRaisesRegex(ValueError, "Private material"):
+            public_report_payload("reports/comprehensive-comparison-with-flint-v0.1.json", json.dumps(value).encode())
+        with self.assertRaisesRegex(ValueError, "schema"):
+            public_report_payload("reports/comprehensive-comparison-with-flint-v0.1.json", b"{}")
+
     def test_core_report_publication_removes_mapping_without_changing_results(self) -> None:
         value = {"schema_version": "profiled-core-assessment-v0.1",
                  "cells": [{"cell_id": "cell-001", "candidate_id": "candidate-secret",
