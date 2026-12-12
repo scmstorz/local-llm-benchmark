@@ -62,6 +62,33 @@ class MistralTests(unittest.TestCase):
                 self.assertEqual(native["options"]["temperature"], b.profile["sampling"]["temperature"])
                 self.assertEqual(audit["original_controls"]["max_tokens"], 9)
 
+    def test_post_reboot_runtime_remains_exactly_bound(self):
+        for alias in ["small32", "ministral_reasoning"]:
+            b = self.binding(alias)
+            value = json.loads(b.registry_path.read_text())
+            value["profiles"][0]["ollama_version"] = "0.40.22"
+            b.registry_path.write_text(json.dumps(value))
+            b = p.MistralBinding(p.condition(b.registry_path), registry_path=b.registry_path)
+            show = {"capabilities": ["completion", "tools"], "details": {"quantization_level": "Q8_0"},
+                    "model_info": {"mistral3.context_length": b.profile["maximum_context_tokens"]},
+                    "template": "fixture", "parameters": ""}
+            value["profiles"][0].update(template_sha256=q.hashlib.sha256(b"fixture").hexdigest(),
+                                       parameters_sha256=q.hashlib.sha256(b"").hexdigest())
+            b.registry_path.write_text(json.dumps(value))
+            b = p.MistralBinding(p.condition(b.registry_path), registry_path=b.registry_path)
+            metadata = {"registry": b.registry_path, "tag": {"name": b.profile["model"], "digest": b.profile["model_digest"]}, "show": show}
+            p.validate_deployment(b.condition, runtime={"version": "0.40.22"}, **metadata)
+            with self.assertRaisesRegex(ValueError, "identity drift"):
+                p.validate_deployment(b.condition, runtime={"version": "0.40.17"}, **metadata)
+
+    def test_prepare_does_not_silently_adopt_updated_runtime(self):
+        (self.root / "owner-profile-selection.json").write_text(json.dumps({"owner_answer": "Ja, diese Startprofile", "context": 131072}))
+        with patch.object(q, "BASE", self.root.resolve()), patch.object(q, "LocalClient") as client:
+            client.return_value.version.return_value = {"version": "0.40.22"}
+            with self.assertRaisesRegex(ValueError, "Explicit pinned Ollama version"):
+                q.prepare(self.root / "new", alias="small32", intake=self.root)
+        self.assertFalse((self.root / "new").exists())
+
     def test_reasoning_prompt_and_exact_history_replay_under_existing_system(self):
         b = self.binding("ministral_reasoning")
         messages = [{"role": "system", "content": "Original harness instructions."}, {"role": "user", "content": "Read."},
@@ -155,6 +182,33 @@ class MistralTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unmatched"):
             b.prepare({"model": b.profile["model"], "messages": [{"role": "tool", "tool_call_id": "invented", "content": "nonce"}]}, api="native")
 
+    def test_instruct_mirror_empty_reasoning_placeholder_does_not_break_real_tool_cycle(self):
+        b = self.binding("small32")
+        for api, key in [("openai", "reasoning_content"), ("native", "thinking")]:
+            for whitespace in [" ", "\n\t "]:
+                with self.subTest(api=api, whitespace=repr(whitespace)):
+                    payload = {"model": b.profile["model"], "messages": [
+                        {"role": "user", "content": "Read probe.txt."},
+                        {"role": "assistant", key: whitespace, "tool_calls": [
+                            {"id": "actual-call", "type": "function", "function": {"name": "read", "arguments": {"file_path": "probe.txt"}}}]},
+                        {"role": "tool", "tool_call_id": "actual-call", "content": "actual nonce"}]}
+                    original = copy.deepcopy(payload)
+                    native, audit = b.prepare(payload, api=api)
+                    self.assertEqual(payload, original)
+                    self.assertNotIn("thinking", native["messages"][1])
+                    self.assertEqual(native["messages"][1]["tool_calls"][0]["id"], "actual-call")
+                    self.assertEqual(native["messages"][2]["content"], "actual nonce")
+                    self.assertEqual(audit["history"]["reasoning_characters_supplied"], len(whitespace))
+                    self.assertEqual(audit["history"]["reasoning_characters_preserved"], 0)
+                    self.assertEqual(audit["history"]["reasoning_characters_dropped"], len(whitespace))
+                    self.assertEqual(audit["history"]["empty_reasoning_characters_omitted"], len(whitespace))
+
+    def test_instruct_substantive_reasoning_still_rejected(self):
+        b = self.binding("small32")
+        with self.assertRaisesRegex(ValueError, "Unqualified thinking history"):
+            b.prepare({"model": b.profile["model"], "messages": [
+                {"role": "assistant", "reasoning_content": " actual reasoning "}]}, api="openai")
+
     def test_gateway_separates_real_reasoning_and_preserves_usage_without_ollama(self):
         b = self.binding("ministral_reasoning")
         profile = json.loads(b.registry_path.read_text())
@@ -229,7 +283,7 @@ class MistralTests(unittest.TestCase):
         source.write_text("fixed")
         blob = self.root / "blob"
         blob.write_bytes(b"bounded metadata")
-        plan = {"schema_version": "mistral-technical-qualification-v3", "binding_condition_id": p.CONDITION, "python_version": sys.version, "trial_seconds": 3600,
+        plan = {"schema_version": "mistral-technical-qualification-v5", "binding_condition_id": p.CONDITION, "runtime": {"version": "0.40.17"}, "python_version": sys.version, "trial_seconds": 3600,
                 "maximum_model_requests": 15, "aggregate_token_cap": None, "automatic_retries": False,
                 "trials": [{"kind": k, "maximum_model_requests": n} for k, n in q.KINDS],
                 "source_sha256": {str(source): q.sha(source)}, "tokenizer": {"model_blob": str(blob), "model_bytes": blob.stat().st_size,

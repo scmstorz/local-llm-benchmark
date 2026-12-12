@@ -21,7 +21,7 @@ from . import core_qualification_followup as mini
 from .calibration_run import LocalClient,once,save
 from .comprehensive_qualification_monitor import StatusMonitor
 from .qwen_core_calibration_recovery import processes,registered_services
-from .mistral_profile import CONDITION,MistralBinding,MistralGateway,MistralSession,condition,validate_deployment,normalize_events
+from .mistral_profile import CONDITION,OLLAMA_VERSIONS,MistralBinding,MistralGateway,MistralSession,condition,validate_deployment,normalize_events
 from .comprehensive_runtime import SixProfileBackend
 from .flint_qualification import cli_identity
 from .runner import utc_now
@@ -74,7 +74,7 @@ class MistralBackend(SixProfileBackend):
         yield from normalized
 
 
-def prepare(directory:Path,*,alias:str,intake:Path):
+def prepare(directory:Path,*,alias:str,intake:Path,ollama_version:str='0.40.17'):
     directory=directory.resolve();intake=intake.resolve()
     if directory.exists() or not directory.is_relative_to(BASE):raise ValueError('Fresh private Mistral qualification directory required')
     selected=read(intake/'owner-profile-selection.json')
@@ -82,6 +82,10 @@ def prepare(directory:Path,*,alias:str,intake:Path):
         raise ValueError('Owner-selected technical starting profiles required')
     profiles=read(REGISTRY);p=next(x for x in profiles['profiles'] if x['alias']==alias)
     client=LocalClient(15);metadata={'runtime':client.version(),'models':client.list_models(),'running':client.list_running_models(),'show':client.show_model(p['model'])}
+    if ollama_version not in OLLAMA_VERSIONS or metadata['runtime'].get('version')!=ollama_version:
+        raise ValueError('Explicit pinned Ollama version differs from installed runtime')
+    p['ollama_version']=ollama_version
+    p['profile_id']=p['profile_id'].replace('ollama04017','ollama'+ollama_version.replace('.',''))
     tag=next(t for t in metadata['models']['models'] if t['name']==p['model'])
     directory.mkdir(parents=True)
     once(directory/'profiles.json',{'schema_version':profiles['schema_version'],'profiles':[p]})
@@ -98,7 +102,7 @@ def prepare(directory:Path,*,alias:str,intake:Path):
     sources=set((ROOT/'local_llm_benchmark').glob('*.py'))|set((ROOT/'tests').glob('test_mistral*.py'))
     sources.update([REGISTRY,PROMPT,mini.SCHEMA,ROOT/'docs/mistral-technical-qualification-v0.1.md',prior,Path(tokenizer['manifest']),intake/'owner-profile-selection.json',intake/'owner-scope.json',directory/'profiles.json',directory/'metadata-before.json',directory/'tokenizer-binding.json'])
     source_defaults=ROOT/'results/agentic-dry-runs/offline-writing-workflow-v0.1/live-preparation-20261125T063844Z/upstream-source/api/types.go';sources.add(source_defaults)
-    plan={'schema_version':'mistral-technical-qualification-v3','binding_condition_id':CONDITION,'prepared_at':utc_now(),'model':p['model'],'alias':alias,
+    plan={'schema_version':'mistral-technical-qualification-v5','binding_condition_id':CONDITION,'runtime':metadata['runtime'],'prepared_at':utc_now(),'model':p['model'],'alias':alias,
       'owner_scope':'Both models requested; owner approved these technical starting profiles. No large172-position execution authorization.',
       'trial_seconds':3600,'maximum_model_requests':15,'aggregate_token_cap':None,'automatic_retries':False,'trials':trials,
       'resource_gate':priorplan['resource_gate'],'tokenizer':tokenizer,'identities':identities,
@@ -106,8 +110,9 @@ def prepare(directory:Path,*,alias:str,intake:Path):
       'sleep_policy':'Owned caffeinate and independent sleep-inclusive whole-trial deadline.',
       'python':sys.executable,'python_version':sys.version,'source_sha256':{str(p):sha(p) for p in sorted(sources)},
       'framing_condition':'Raw native events saved in real time; one bounded response buffered for exact outer [THINK] split before client event replay. No generated/reconstructed thoughts.',
-      'json_condition':'Both profiles forward the exact native JSON schema. Exact publisher reasoning prompt and original Mini prompt/action validator retained. Ministral must produce nonempty actual thinking and replay it in the second request. New v0.3 condition; previous no-grammar format failures retained, no response repair.',
-      'native_json_basis':'Pinned Ollama v0.40.17 llm/llama_server.go forwards response_format on the native Jinja chat path and has reasoning-aware schema support. Actual model reasoning preservation must be demonstrated by these probes, not inferred from source.',
+      'json_condition':'Both profiles forward the exact native JSON schema. Exact publisher reasoning prompt and original Mini prompt/action validator retained. Ministral must produce nonempty actual thinking and replay it in the second request. Native JSON policy from v0.3, explicit runtime binding v0.4; previous failures retained, no response repair.',
+      'native_json_basis':f'Explicitly pinned Ollama v{ollama_version} llm/llama_server.go forwards response_format on the native Jinja chat path and has reasoning-aware schema support. Actual model reasoning preservation must be demonstrated by these probes, not inferred from source.',
+      'empty_reasoning_policy':'v0.5: Small instruct omits only whitespace-only client reasoning placeholders with exact character accounting. Substantive thinking remains rejected. Ministral supplied reasoning remains exactly preserved.',
       'technical_output_exception':'One parity token intentionally may end length; never a quality judgment.',
       'failure_policy':'Stop at first failed boundary; preserve raw outcome; no retry or parameter fallback.',
       'limitations':'Small nonce probes; not full-window memory stress, text quality, arbitrary tools, complete-suite or vision qualification.'}
@@ -118,7 +123,8 @@ def prepare(directory:Path,*,alias:str,intake:Path):
 def verify(directory:Path,digest:str):
     if sha(directory/'plan.json')!=digest:raise ValueError('Mistral plan changed')
     p=read(directory/'plan.json')
-    if (p['schema_version']!='mistral-technical-qualification-v3' or p.get('binding_condition_id')!=CONDITION or p['python_version']!=sys.version
+    if (p['schema_version']!='mistral-technical-qualification-v5' or p.get('binding_condition_id')!=CONDITION
+        or p.get('runtime',{}).get('version') not in OLLAMA_VERSIONS or p['python_version']!=sys.version
         or p['trial_seconds']!=3600 or p['maximum_model_requests']!=15 or p['aggregate_token_cap'] is not None
         or p['automatic_retries'] is not False or [(t['kind'],t['maximum_model_requests']) for t in p['trials']]!=KINDS):
         raise ValueError('Mistral qualification scope changed')
@@ -250,7 +256,7 @@ def _execute(directory: Path, digest: str):
             output.mkdir(parents=True, exist_ok=False)
             once(output / "trial-starting.json", {"at":utc_now(), "kind":trial["kind"]})
             try:
-                gate = base.run_resource_gate({"resource_gate":plan["resource_gate"],"runtime":{"version":"0.40.17"},
+                gate = base.run_resource_gate({"resource_gate":plan["resource_gate"],"runtime":plan["runtime"],
                         "deployment":{"name":MODEL,"digest":trial["condition"]["candidate"]["model_digest"]}}, client=client, process_reader=processes)
             except Exception as exc:
                 once(output / "resource-gate-failure.json", {"type":type(exc).__name__,"message":str(exc),"evidence":getattr(exc,"evidence",None)})
@@ -310,8 +316,8 @@ def _execute(directory: Path, digest: str):
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('command',choices=['prepare','worker','execute']);parser.add_argument('--directory',type=Path,required=True);parser.add_argument('--intake',type=Path);parser.add_argument('--alias',choices=['small32','ministral_reasoning']);parser.add_argument('--plan-sha256');parser.add_argument('--trial');a=parser.parse_args(argv)
-    if a.command=='prepare':value=prepare(a.directory,alias=a.alias,intake=a.intake)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('command',choices=['prepare','worker','execute']);parser.add_argument('--directory',type=Path,required=True);parser.add_argument('--intake',type=Path);parser.add_argument('--alias',choices=['small32','ministral_reasoning']);parser.add_argument('--plan-sha256');parser.add_argument('--trial');parser.add_argument('--ollama-version',choices=sorted(OLLAMA_VERSIONS),default='0.40.17');a=parser.parse_args(argv)
+    if a.command=='prepare':value=prepare(a.directory,alias=a.alias,intake=a.intake,ollama_version=a.ollama_version)
     elif a.command=='worker':return worker(a.directory,a.plan_sha256,a.trial)
     else:value=execute(a.directory,a.plan_sha256)
     print(json.dumps(value,indent=2));return 0 if value.get('status','complete')=='complete' else 1

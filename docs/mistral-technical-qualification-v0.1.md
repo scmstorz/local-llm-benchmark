@@ -39,7 +39,7 @@ im Antwortinhalt wiedergegeben, weil dieses Template ein natives `thinking`-
 Feld nicht selbst rendert. Keine fremden oder fehlenden Inhalte werden ergänzt.
 
 Beide Profile reichen das native JSON-Schema für Mini unverändert weiter.
-Die neue Anbindungsbedingung `mistral-explicit-profile-v0.3` prüft ausdrücklich,
+Die Anbindungsbedingung ab `mistral-explicit-profile-v0.3` prüft ausdrücklich,
 ob Ministrals nativer Jinja-/llama-server-Pfad das Schema zusammen mit echtem
 Reasoning einhält. Nichtleeres Thinking und dessen exakte Wiederverwendung
 beim Folgeaufruf sind zwingende Prüfpunkte. Ein JSON-Erfolg ohne das verlangte
@@ -64,6 +64,28 @@ erhält eigene v3-Pläne, neue Prüfwerte und eigene Ergebnisse. Modellparameter
 Kontext, Zeitbudget und Qualitätsverifier ändern sich dadurch nicht.
 
 ## Prüfablauf und Betrieb
+
+Nach einem Eigentümer-Neustart war Ollama von 0.40.17 auf 0.40.22 aktualisiert.
+Die zusätzliche Bedingung `mistral-explicit-profile-v0.4` bindet deshalb eine
+ausdrücklich bei der Vorbereitung gewählte Version. Zugelassen sind genau
+0.40.17 und 0.40.22; Metadaten, Profil, Plan und Ressourcenprüfung müssen zur
+gewählten Version passen. Eine erkannte Aktualisierung wird nicht automatisch
+übernommen. Die Modellgewichte, Sampler, 131.072 Kontexttokens, Zeitgrenze und
+native JSON-/Thinking-Regeln bleiben gleich. Frühere Versuche werden nicht
+fortgesetzt; ihre Version und Belege bleiben erhalten. Ergebnisse verschiedener
+Laufzeitversionen sind keine isolierten Modellvergleiche.
+
+Die anschließende Bedingung `mistral-explicit-profile-v0.5` behandelt einen
+beobachteten leeren Mirror-Platzhalter korrekt. Nach einem echten Toolaufruf
+ohne Modell-Thinking sendete Mirror `reasoning_content: " "`. Small hatte die
+Leseaktion korrekt erzeugt; die Anbindung lehnte jedoch das reine Leerzeichen
+als unzulässigen Denkverlauf ab. Für Small werden deshalb ausschließlich solche
+Whitespace-Felder ausgelassen und ihre Zeichen als geliefert, ausgelassen und
+nicht erhalten protokolliert. Inhaltlicher Denktext wird weiterhin abgelehnt;
+Ministrals echter Denkverlauf bleibt unverändert. Der ursprüngliche Fehlversuch
+bleibt erhalten. Modelle, Prompts und Aktionsverifier werden nicht angepasst.
+Harness-eigene HTTP-Wiederholungen bleiben im Wire-Protokoll sichtbar; vor der
+Generierung abgewiesene Anfragen werden nicht als Modellgenerierungen gezählt.
 
 Jedes Modell hat einen eigenen unveränderlichen Plan: eine Ein-Token-Probe für
 exakte Tokenparität, ein Mini-Lese-/Abschlusszyklus mit zwei Anfragen und je eine

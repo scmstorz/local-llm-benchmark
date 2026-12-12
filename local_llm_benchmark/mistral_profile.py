@@ -16,7 +16,8 @@ from .core_profile_gateway import CoreProfileGateway
 from .external_cli_native import _keys
 from .ripple_profile import _messages
 ROOT=Path(__file__).resolve().parents[1]
-CONDITION='mistral-explicit-profile-v0.3'
+CONDITION='mistral-explicit-profile-v0.5'
+OLLAMA_VERSIONS={'0.40.17','0.40.22'}
 MODELS={'small32':'mistral-small3.2:24b-instruct-2506-q8_0',
         'ministral_reasoning':'hf.co/mistralai/Ministral-3-14B-Reasoning-2512-GGUF:Q8_0'}
 
@@ -29,7 +30,7 @@ def profile(registry:Path)->dict:
     expected='tagged_mistral_thinking' if alias=='ministral_reasoning' else 'instruct_no_reasoning_switch'
     if (alias not in MODELS or p.get('model')!=MODELS[alias]
         or not re.fullmatch(r'[a-f0-9]{64}',p.get('model_digest',''))
-        or p.get('ollama_version')!='0.40.17' or 'think' in p
+        or p.get('ollama_version') not in OLLAMA_VERSIONS or 'think' in p
         or p.get('reasoning_control')!=expected or p.get('history_policy')!='preserve_supplied'
         or p.get('upstream_think_parameter')!='omitted'
         or p.get('qualification_context_tokens')!=131072):
@@ -164,8 +165,16 @@ class MistralBinding:
             prefix=p['system_prompt_prefix']
             if messages and messages[0]['role']=='system':messages[0]['content']=prefix+'\n\n'+messages[0]['content']
             else:messages.insert(0,{'role':'system','content':prefix})
-        elif any(m.get('thinking') for m in messages):
-            raise ValueError('Unqualified thinking history for instruct profile')
+        else:
+            empty_reasoning=0
+            for m in messages:
+                reasoning=m.get('thinking','')
+                if reasoning.strip():raise ValueError('Unqualified thinking history for instruct profile')
+                empty_reasoning+=len(m.pop('thinking',''))
+            if empty_reasoning:
+                history['empty_reasoning_characters_omitted']=empty_reasoning
+                history['reasoning_characters_preserved']-=empty_reasoning
+                history['reasoning_characters_dropped']+=empty_reasoning
         limits = self.condition["limits"]
         request = {"model": self.profile["model"], "messages": messages, "stream": True,
                    "keep_alive": limits["keep_alive"], "truncate": False, "shift": False,
