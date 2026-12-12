@@ -53,7 +53,7 @@
       "system_prompt_prefix": "# HOW YOU SHOULD THINK AND ANSWER\n\nFirst draft your thinking process (inner monologue) until you arrive at a response. Format your response using Markdown, and use LaTeX for any mathematical equations. Write both your thoughts and the response in the same language as the input.\n\nYour thinking process must follow the template below:[THINK]Your thoughts or/and draft, like working through an exercise on scratch paper. Be as casual and as long as you want until you are confident to generate the response to the user.[/THINK]Here, provide a self-contained response.",
       "system_prompt_basis": "Exact default reasoning prompt extracted from the downloaded official GGUF template; applied before the unchanged harness system instructions.",
       "upstream_think_parameter": "omitted",
-      "backend_json_grammar": "final_response_validator_only",
+      "backend_json_grammar": "native",
       "template_sha256": "39f03c383413f531fd302c06c7e982ad98c83f0657a8339ae25478ccb81fdcda",
       "parameters_sha256": "14c1ed1fd4e8322b9d26d89241dff0f3f317f5100149bb47679aacd34abc0b53",
       "renderer": null,

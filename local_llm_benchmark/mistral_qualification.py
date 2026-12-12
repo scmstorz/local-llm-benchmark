@@ -21,7 +21,7 @@ from . import core_qualification_followup as mini
 from .calibration_run import LocalClient,once,save
 from .comprehensive_qualification_monitor import StatusMonitor
 from .qwen_core_calibration_recovery import processes,registered_services
-from .mistral_profile import MistralBinding,MistralGateway,MistralSession,condition,validate_deployment,normalize_events
+from .mistral_profile import CONDITION,MistralBinding,MistralGateway,MistralSession,condition,validate_deployment,normalize_events
 from .comprehensive_runtime import SixProfileBackend
 from .flint_qualification import cli_identity
 from .runner import utc_now
@@ -98,7 +98,7 @@ def prepare(directory:Path,*,alias:str,intake:Path):
     sources=set((ROOT/'local_llm_benchmark').glob('*.py'))|set((ROOT/'tests').glob('test_mistral*.py'))
     sources.update([REGISTRY,PROMPT,mini.SCHEMA,ROOT/'docs/mistral-technical-qualification-v0.1.md',prior,Path(tokenizer['manifest']),intake/'owner-profile-selection.json',intake/'owner-scope.json',directory/'profiles.json',directory/'metadata-before.json',directory/'tokenizer-binding.json'])
     source_defaults=ROOT/'results/agentic-dry-runs/offline-writing-workflow-v0.1/live-preparation-20261125T063844Z/upstream-source/api/types.go';sources.add(source_defaults)
-    plan={'schema_version':'mistral-technical-qualification-v1','prepared_at':utc_now(),'model':p['model'],'alias':alias,
+    plan={'schema_version':'mistral-technical-qualification-v3','binding_condition_id':CONDITION,'prepared_at':utc_now(),'model':p['model'],'alias':alias,
       'owner_scope':'Both models requested; owner approved these technical starting profiles. No large172-position execution authorization.',
       'trial_seconds':3600,'maximum_model_requests':15,'aggregate_token_cap':None,'automatic_retries':False,'trials':trials,
       'resource_gate':priorplan['resource_gate'],'tokenizer':tokenizer,'identities':identities,
@@ -106,7 +106,8 @@ def prepare(directory:Path,*,alias:str,intake:Path):
       'sleep_policy':'Owned caffeinate and independent sleep-inclusive whole-trial deadline.',
       'python':sys.executable,'python_version':sys.version,'source_sha256':{str(p):sha(p) for p in sorted(sources)},
       'framing_condition':'Raw native events saved in real time; one bounded response buffered for exact outer [THINK] split before client event replay. No generated/reconstructed thoughts.',
-      'json_condition':'Small forwards native JSON schema. Tagged Ministral omits incompatible native grammar; visible Mini schema/action validator unchanged. This is a declared model/harness condition, not native strict JSON qualification.',
+      'json_condition':'Both profiles forward the exact native JSON schema. Exact publisher reasoning prompt and original Mini prompt/action validator retained. Ministral must produce nonempty actual thinking and replay it in the second request. New v0.3 condition; previous no-grammar format failures retained, no response repair.',
+      'native_json_basis':'Pinned Ollama v0.40.17 llm/llama_server.go forwards response_format on the native Jinja chat path and has reasoning-aware schema support. Actual model reasoning preservation must be demonstrated by these probes, not inferred from source.',
       'technical_output_exception':'One parity token intentionally may end length; never a quality judgment.',
       'failure_policy':'Stop at first failed boundary; preserve raw outcome; no retry or parameter fallback.',
       'limitations':'Small nonce probes; not full-window memory stress, text quality, arbitrary tools, complete-suite or vision qualification.'}
@@ -117,7 +118,7 @@ def prepare(directory:Path,*,alias:str,intake:Path):
 def verify(directory:Path,digest:str):
     if sha(directory/'plan.json')!=digest:raise ValueError('Mistral plan changed')
     p=read(directory/'plan.json')
-    if (p['schema_version']!='mistral-technical-qualification-v1' or p['python_version']!=sys.version
+    if (p['schema_version']!='mistral-technical-qualification-v3' or p.get('binding_condition_id')!=CONDITION or p['python_version']!=sys.version
         or p['trial_seconds']!=3600 or p['maximum_model_requests']!=15 or p['aggregate_token_cap'] is not None
         or p['automatic_retries'] is not False or [(t['kind'],t['maximum_model_requests']) for t in p['trials']]!=KINDS):
         raise ValueError('Mistral qualification scope changed')

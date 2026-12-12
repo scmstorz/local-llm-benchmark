@@ -80,8 +80,32 @@ class MistralTests(unittest.TestCase):
             schema = {"type": "object", "required": ["action"]}
             native, audit = b.prepare({"model": b.profile["model"], "messages": [{"role": "user", "content": "read"}],
                                       "stream": True, "format": schema}, api="native")
-            self.assertEqual("format" in native, alias == "small32")
-            self.assertEqual(audit["client_format_recorded_but_not_forwarded"], alias != "small32")
+            self.assertEqual(native["format"], schema)
+            self.assertFalse(audit["client_format_recorded_but_not_forwarded"])
+
+    def test_native_reasoning_schema_preserves_publisher_prompt_and_strict_parser(self):
+        b = self.binding("ministral_reasoning")
+        schema = {"type": "object", "required": ["action"], "properties": {"action": {"const": "read_file"}}}
+        payload = {"model": b.profile["model"], "messages": [{"role": "system", "content": "Original Mini prompt."},
+                   {"role": "user", "content": "Read."}], "format": schema}
+        before = copy.deepcopy(payload)
+        native, _ = b.prepare(payload, api="native")
+        prefix = native["messages"][0]["content"]
+        self.assertEqual(payload, before)
+        self.assertTrue(prefix.startswith(b.profile["system_prompt_prefix"]))
+        self.assertTrue(prefix.endswith("\n\nOriginal Mini prompt."))
+        self.assertIn("[THINK]", prefix)
+        self.assertIn("[/THINK]", prefix)
+        self.assertEqual(native["format"], schema)
+        self.assertEqual(q.mini.parse_mini_agent_action('```json\n{"action":"read_file","path":"probe.txt"}\n```')["status"], "invalid")
+        ordinary, _ = b.prepare({k: v for k, v in payload.items() if k != "format"}, api="native")
+        self.assertTrue(ordinary["messages"][0]["content"].startswith(b.profile["system_prompt_prefix"]))
+
+    def test_unknown_reasoning_json_contract_fails_closed(self):
+        b = self.binding("ministral_reasoning")
+        for value in [False, {}, "xml", None]:
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "JSON format"):
+                b.prepare({"model": b.profile["model"], "messages": [{"role": "user", "content": "Read."}], "format": value}, api="native")
 
     def test_ambiguous_replay_and_strict_tool_promises_fail_closed(self):
         b = self.binding("ministral_reasoning")
@@ -205,7 +229,7 @@ class MistralTests(unittest.TestCase):
         source.write_text("fixed")
         blob = self.root / "blob"
         blob.write_bytes(b"bounded metadata")
-        plan = {"schema_version": "mistral-technical-qualification-v1", "python_version": sys.version, "trial_seconds": 3600,
+        plan = {"schema_version": "mistral-technical-qualification-v3", "binding_condition_id": p.CONDITION, "python_version": sys.version, "trial_seconds": 3600,
                 "maximum_model_requests": 15, "aggregate_token_cap": None, "automatic_retries": False,
                 "trials": [{"kind": k, "maximum_model_requests": n} for k, n in q.KINDS],
                 "source_sha256": {str(source): q.sha(source)}, "tokenizer": {"model_blob": str(blob), "model_bytes": blob.stat().st_size,

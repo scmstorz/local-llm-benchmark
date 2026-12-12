@@ -16,7 +16,7 @@ from .core_profile_gateway import CoreProfileGateway
 from .external_cli_native import _keys
 from .ripple_profile import _messages
 ROOT=Path(__file__).resolve().parents[1]
-CONDITION='mistral-explicit-profile-v0.1'
+CONDITION='mistral-explicit-profile-v0.3'
 MODELS={'small32':'mistral-small3.2:24b-instruct-2506-q8_0',
         'ministral_reasoning':'hf.co/mistralai/Ministral-3-14B-Reasoning-2512-GGUF:Q8_0'}
 
@@ -39,7 +39,7 @@ def profile(registry:Path)->dict:
     prefix=p.get('system_prompt_prefix')
     if not isinstance(prefix,str) or (alias=='small32' and prefix) or (alias=='ministral_reasoning' and not all(s in prefix for s in ['[THINK]','[/THINK]'])):
         raise ValueError('Missing or unexpected publisher reasoning prompt')
-    grammar='native' if alias=='small32' else 'final_response_validator_only'
+    grammar='native'
     if p.get('backend_json_grammar')!=grammar:raise ValueError('Unqualified JSON/reasoning mode')
     expected_sampler={'temperature':0.15 if alias=='small32' else 1.0,'top_p':0.9,'top_k':40,'min_p':0.0,'repeat_penalty':1.0,'presence_penalty':0.0}
     if json.dumps(p.get('sampling'),sort_keys=True)!=json.dumps(expected_sampler,sort_keys=True):raise ValueError('Owner-selected starting sampler changed')
@@ -172,6 +172,8 @@ class MistralBinding:
                    "options": {**self.profile["sampling"], "seed": limits["seed"],
                                "num_ctx": limits["num_ctx"], "num_predict": limits["num_predict"]}}
         if native and "format" in payload and self.profile["backend_json_grammar"]=="native":
+            value=payload['format']
+            if value!='json' and not (isinstance(value,dict) and value):raise ValueError('Unsupported final-response JSON format')
             request["format"] = copy.deepcopy(payload["format"])
         if "tools" in payload:
             if not isinstance(payload["tools"], list):

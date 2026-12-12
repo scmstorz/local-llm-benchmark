@@ -21,8 +21,10 @@ Behauptung über optimale oder zusätzlich vom Hersteller empfohlene Werte.
 
 Beide installierten Artefakte melden keinen nativen Thinking-Schalter. Es wird
 kein erfundener `think`-Wert gesendet. Small bleibt ein Instruct-Modell.
-Ministral erhält vor den unveränderten Harness-Systemanweisungen die genaue
+Ministral erhält vor den unveränderten Harness-Systemanweisungen die
 Reasoning-Anweisung aus seinem offiziellen heruntergeladenen GGUF-Template.
+Dieser Herstellerprompt bleibt in der aktuellen Anbindungsbedingung vollständig
+erhalten, auch bei JSON-Anfragen.
 
 Ministrals tatsächlich ausgegebene äußere `[THINK]`-Markierung wird von der
 Endantwort getrennt. Nur echte Modellzeichen werden dem Thinking-Kanal
@@ -36,14 +38,30 @@ Vorhandenes Thinking wird beim nächsten Aufruf mit den richtigen Mistral-Tokens
 im Antwortinhalt wiedergegeben, weil dieses Template ein natives `thinking`-
 Feld nicht selbst rendert. Keine fremden oder fehlenden Inhalte werden ergänzt.
 
-Small verwendet das native JSON-Schema für Mini. Bei Ministral würde eine
-reine JSON-Grammatik die äußere Reasoning-Markierung verhindern. Dort wird die
-Grammatik deshalb ausdrücklich nicht an Ollama weitergegeben; Minis sichtbare
-Anweisungen, Schema und nachgelagerter Aktionsvalidator bleiben unverändert.
-Die Qualifikation beansprucht keinen nativen strikten JSON-Modus für Ministral.
-Die Anfrage-, Ausgabe- und Verlaufsänderungen werden in den Wire-Belegen
-gespeichert und dürfen später nicht als identischer historischer Mini-Modus
-ausgegeben werden.
+Beide Profile reichen das native JSON-Schema für Mini unverändert weiter.
+Die neue Anbindungsbedingung `mistral-explicit-profile-v0.3` prüft ausdrücklich,
+ob Ministrals nativer Jinja-/llama-server-Pfad das Schema zusammen mit echtem
+Reasoning einhält. Nichtleeres Thinking und dessen exakte Wiederverwendung
+beim Folgeaufruf sind zwingende Prüfpunkte. Ein JSON-Erfolg ohne das verlangte
+Thinking reicht nicht aus. Minis ursprüngliche Anweisungen und der strikte
+Aktionsparser bleiben unverändert; Codeblöcke werden nicht entfernt.
+
+Die frühere Annahme, JSON müsse Ministrals Reasoning zwangsläufig verhindern,
+war nicht durch eine technische Probe belegt. Der gepinnte
+[Ollama-Quellcode](https://github.com/ollama/ollama/blob/v0.40.17/llm/llama_server.go)
+enthält sowohl die native Schemaweitergabe als auch Reasoning-Unterstützung;
+das tatsächliche Verhalten dieses Modells wird trotzdem separat geprüft.
+
+In v0.1 wurde das native Schema für Ministral ausgelassen: Der Herstellerprompt verlangte
+Markdown, Mini dagegen ausschließlich ein JSON-Objekt. Ministral lieferte eine
+korrekte Leseaktion in einem verbotenen Markdown-Codeblock; der unveränderte
+Parser lehnte sie ab. Ein gesonderter v0.2-Versuch ersetzte den allgemeinen
+Markdown-Satz durch eine JSON-Anweisung, ebenfalls ohne native Grammatik.
+Auch dort erschien ein verbotener Codeblock. Diese beiden Formatfehler bleiben
+eingefroren erhalten; die Promptkorrektur wird nicht als erfolgreicher Fix
+ausgegeben. v0.3 verwendet wieder den vollständigen Herstellerprompt und
+erhält eigene v3-Pläne, neue Prüfwerte und eigene Ergebnisse. Modellparameter,
+Kontext, Zeitbudget und Qualitätsverifier ändern sich dadurch nicht.
 
 ## Prüfablauf und Betrieb
 
