@@ -37,6 +37,7 @@ PUBLIC_PREFIXES = (
 
 PUBLIC_DOCS = {
     "docs/mistral-technical-qualification-v0.1.md",
+    "docs/mistral-suite-v0.1.md",
     "docs/mini-reasoning-history-v0.1.md",
     "docs/comprehensive-evaluation-v0.1.md",
     "docs/comprehensive-comparison-v0.1.md",

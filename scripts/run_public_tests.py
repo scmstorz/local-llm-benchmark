@@ -65,6 +65,8 @@ PUBLIC_TEST_MODULES = (
     "tests.test_model_catalog",
     "tests.test_model_lifecycle",
     "tests.test_mistral_qualification",
+    "tests.test_mistral_suite",
+    "tests.test_mistral_suite_lifecycles",
     "tests.test_multi_format_canonical",
     "tests.test_multi_format_confirmation",
     "tests.test_multi_format_confirmation_quality_audit",
