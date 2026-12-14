@@ -14,7 +14,7 @@ The public snapshot is built from an explicit allowlist:
 - model catalog, lifecycle policy, and cohort manifests;
 - harness capability inventories and isolation profiles;
 - the exactly pinned Pi integration;
-- curated public-safe Markdown and JSON reports;
+- curated Markdown and JSON reports and the self-contained comparison dashboard;
 - methodological documentation;
 - root packaging and repository documentation; and
 - the public-snapshot exporter itself.
@@ -35,11 +35,35 @@ The following remain local even if they are tracked in the research history:
 - the chronological research diary and mutable project status notes; and
 - editor, environment, dependency, cache, and build artifacts.
 
-The exporter applies one explicit field projection to the curated profiled-core
-assessment JSON: opaque judge candidate IDs are removed from its cell records.
-Numeric results and run IDs are retained. The frozen local research report is
-unchanged; other artifacts, including all frozen task fixtures, are copied
-byte-for-byte. Unexpected remaining candidate identifiers reject that export.
+The profiled-core assessment export removes opaque judge candidate IDs from
+cell records while keeping numeric results and run IDs. The Flint and Mistral
+assessments use compact JSON to meet the public file size limit. The export
+leaves the frozen research files and all task fixtures unchanged.
+
+The Mistral and Ripple JSON files store repeated defaults in `by_case_defaults`.
+To read a case, merge the defaults first, then the case's own fields. Each
+`seed_results` array is complete. For Mistral only empty `reading_means`
+objects are omitted. The digest in the Mistral report refers to the original
+indented file. To reproduce it, restore the fields in the order of a case
+with reading scores and serialize with Python's `json` module.
+
+```python
+import hashlib
+import json
+from pathlib import Path
+
+path = Path("reports/comprehensive-comparison-with-mistral-v0.1.json")
+data = json.loads(path.read_bytes())
+defaults = data.pop("by_case_defaults", {})
+fields = next(row for row in data["by_case"] if row.get("reading_means"))
+for row in data["by_case"]:
+    if "reading_means" not in row:
+        restored = {**defaults, **row}
+        row.clear()
+        row.update((key, restored[key]) for key in fields)
+original = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+print(hashlib.sha256(original.encode()).hexdigest())
+```
 
 Project-authored reference dossiers are public where they summarize and cite
 sources without reproducing them. All log-incident fixtures are synthetic.

@@ -10,7 +10,30 @@ machine. It currently covers German-language summarization, difficult
 knowledge explanations, source-grounded professional writing, direct coding,
 agentic coding, read-only log incident analysis and multi-format document decisions.
 
-The task inventory is now **provisionally closed at 23 cases in six families**.
+## Latest comparison · 14 December 2026
+
+**[Zehn lokale Modellprofile im Vergleich (Deutsch)](reports/comprehensive-comparison-with-ripple-v0.1.md)**
+· [Offline dashboard](reports/comprehensive-comparison-with-ripple-v0.1.html)
+· [Results by task and seed](reports/comprehensive-comparison-with-ripple-v0.1.json)
+· [Evaluation method](docs/comprehensive-evaluation-v0.1.md)
+
+Download the HTML file and open it locally to filter by task and workflow
+or highlight a model.
+The ten profiles cover the same 25 tasks and 43 task/workflow combinations,
+each with two seeds. Of 860 attempts, 817 finished normally. The comparison
+includes the [two Mistral profiles](reports/comprehensive-comparison-with-mistral-v0.1.md)
+and [Ripple](docs/ripple-suite-v0.1.md). Earlier results are carried forward.
+
+Qwen 3.8 xhigh led on knowledge and summarization. Gemma 4 produced four
+usable German practical texts in four attempts. Inkling 2 Mini max passed
+29 of 30 coding attempts. Ripple passed two of six coding attempts directly
+and six of six each with Pi and Vibe. The writing judgments come from Codex
+reviewers with model labels hidden. These are small development samples,
+and runtime versions and model settings varied across rounds.
+
+## Earlier studies and core suite
+
+The original core suite covers **23 cases in six families**.
 The [core-suite workflow](docs/core-suite-v0.1.md) joins the existing runners
 through one offline task/system catalog, arbitrary-deployment command planning
 and a coverage view. There are 35 applicable task/system combinations per
@@ -29,8 +52,8 @@ is faster on knowledge and summaries. Coding success, transport failures,
 censored attempts and source grounding remain separate. This single-seed
 development comparison does not establish a universal model or harness winner.
 
-The [systematic six-model comparison](reports/comprehensive-comparison-assessment-v0.1.md)
-is now complete: Qwen, Gemma, Inkling, Bolt, Lightning and Ornith each cover the
+In the [systematic six-model comparison](reports/comprehensive-comparison-assessment-v0.1.md),
+Qwen, Gemma, Inkling, Bolt, Lightning and Ornith each cover the
 same 25 tasks and applicable systems with two repetitions (516 positions).
 The common review froze 204 text judgments, 510 pair comparisons and 124
 structured-output source audits before analytical unmasking. Qwen xhigh leads

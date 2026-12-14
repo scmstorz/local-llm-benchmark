@@ -19,6 +19,7 @@ from .external_cli_native import _keys, _text
 
 ROOT = Path(__file__).resolve().parents[1]
 CONDITION = "ripple-model-managed-profile-v0.1"
+OLLAMA_VERSIONS = ("0.40.17", "0.40.22")
 
 
 def profile(registry: Path) -> dict:
@@ -29,7 +30,7 @@ def profile(registry: Path) -> dict:
     if (p.get("model") != "ripple-preview:65b"
             or not isinstance(p.get("profile_id"), str) or not p["profile_id"]
             or not re.fullmatch(r"[a-f0-9]{64}", p.get("model_digest", ""))
-            or p.get("ollama_version") != "0.40.17"
+            or p.get("ollama_version") not in OLLAMA_VERSIONS
             or p.get("reasoning_control") != "model_managed_no_switch"
             or "think" in p or p.get("history_policy") != "preserve_supplied"
             or p.get("renderer") != "ripple" or p.get("parser") != "ripple"):

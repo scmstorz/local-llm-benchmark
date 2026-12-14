@@ -23,7 +23,12 @@ from . import core_qualification_followup as mini
 from .calibration_run import LocalClient, once, save
 from .comprehensive_qualification_monitor import StatusMonitor
 from .qwen_core_calibration_recovery import processes, registered_services
-from .ripple_profile import RippleBinding, RippleGateway, RippleSession, condition, validate_deployment
+from .ripple_profile import (OLLAMA_VERSIONS, RippleBinding, RippleGateway, RippleSession,
+                             condition, validate_deployment)
+from .flint_qualification import cli_identity
+from .flint_mini_history_qualification import mini_probe as history_probe
+from .mini_reasoning_history import stamp
+from .comprehensive_study_executor import owner_pause_signals
 from .runner import utc_now
 from .workflow_context import ArtifactTokenizer, ContextAdmission
 
@@ -44,7 +49,7 @@ def host_memory():
     return {"pressure_level": int(value), "swap_usage": swap}
 
 
-def prepare(directory: Path):
+def prepare(directory: Path, *, ollama_version="0.40.17"):
     directory = directory.resolve()
     if not directory.is_relative_to(ROOT / "results/agentic-studies/ripple-qualification-v0.1") or (directory / "plan.json").exists():
         raise ValueError("A fresh Ripple preparation is required")
@@ -55,15 +60,19 @@ def prepare(directory: Path):
     metadata = {"runtime": client.version(), "models": client.list_models(),
                 "running": client.list_running_models(), "show": client.show_model(MODEL)}
     tag = next(m for m in metadata["models"]["models"] if m["name"] == MODEL)
-    p = {"profile_id": "ripple65b-model-managed-ollama04017-technical-defaults-v1", "model": MODEL,
-         "model_digest": tag["digest"], "ollama_version": "0.40.17",
+    if ollama_version not in OLLAMA_VERSIONS or metadata["runtime"].get("version") != ollama_version:
+        raise ValueError("Selected Ripple runtime differs from installed Ollama")
+    if tag["digest"] != auth.get("model_digest", tag["digest"]):
+        raise ValueError("Selected Ripple weights changed")
+    p = {"profile_id": f"ripple65b-model-managed-ollama{ollama_version.replace('.', '')}-technical-defaults-v1", "model": MODEL,
+         "model_digest": tag["digest"], "ollama_version": ollama_version,
          "reasoning_control": "model_managed_no_switch", "history_policy": "preserve_supplied",
          "renderer": "ripple", "parser": "ripple", "maximum_context_tokens": 1048576,
          "sampling": {"temperature": .8, "top_p": .9, "top_k": 40, "min_p": 0.,
                       "repeat_penalty": 1., "presence_penalty": 0.},
          "status": "technical_starting_defaults_not_owner_selected_performance_profile",
-         "sampling_basis": "Pinned Ollama0.40.17 DefaultOptions; installed model packages no sampler overrides. Ricursive card supplies no general sampling prescription.",
-         "reasoning_basis": "Pinned Ripple renderer Thinking() returns nil and ignores ThinkValue; parser recognizes model-emitted reasoning."}
+         "sampling_basis": "Explicit sampling of the previously qualified Ripple profile on Ollama 0.40.17.",
+         "reasoning_basis": "Omit native think control and preserve any reasoning actually emitted by the model."}
     once(directory / "profiles.json", {"schema_version": "ripple-starting-profile-v1", "profiles": [p]})
     once(directory / "metadata-before.json", metadata)
     manifest = Path.home() / ".ollama/models/manifests/registry.ollama.ai/library/ripple-preview/65b"
@@ -79,10 +88,7 @@ def prepare(directory: Path):
     sys.path.insert(0, runtime)
     counter = ArtifactTokenizer(tokenizer, token["sha256"])
     once(directory / "tokenizer-binding.json", {**token, "offline_smoke_count": counter("Ripple tokenization probe.")})
-    identities = {h: base.runtime_identity(ROOT, h, condition="v0.3") for h in ("mirror", "vibe")}
-    from .pi_v03_adapter import load_pi_v03_harness
-    pi = load_pi_v03_harness(ROOT)
-    identities["pi"] = {"binary": str(pi["binary"].resolve()), "version": pi["observed_version"], "node_version": pi["node_version"]}
+    identities = {h: cli_identity(h) for h in ("mirror", "vibe", "pi")}
     once(directory / "cli-identities.json", identities)
     trials = []
     for kind, maximum in [("parity", 1), ("mini_json", 2), ("pi", 4), ("mirror", 4), ("vibe", 4)]:
@@ -97,7 +103,8 @@ def prepare(directory: Path):
                     directory / "profiles.json", directory / "metadata-before.json", directory / "tokenizer-binding.json", directory / "cli-identities.json"])
     sources.update(path for path in (directory / "upstream-source").rglob("*") if path.is_file())
     sources.update(path for path in Path(runtime).rglob("*") if path.is_file() and "__pycache__" not in path.parts)
-    plan = {"schema_version": "ripple-technical-qualification-v1", "prepared_at": utc_now(),
+    plan = {"schema_version": "ripple-technical-qualification-v2", "prepared_at": utc_now(),
+            "runtime": metadata["runtime"], "mini_history_policy": stamp(), "executor_module": MODULE,
             "owner_scope": "Ripple first: technical preparation and bounded probes; no performance profile or full86-position comparison selected.",
             "trial_seconds": 3600, "maximum_model_requests": 15, "aggregate_token_cap": None,
             "automatic_retries": False, "failure_policy": "Stop after first failed boundary, preserve all results, no fallback or repeated trial.",
@@ -116,13 +123,35 @@ def prepare(directory: Path):
 def verify(directory: Path, digest: str):
     if sha(directory / "plan.json") != digest:raise ValueError("Ripple plan changed")
     plan = read(directory / "plan.json")
-    if (plan["schema_version"] != "ripple-technical-qualification-v1" or plan["python_version"] != sys.version
+    if (plan["schema_version"] not in ("ripple-technical-qualification-v1","ripple-technical-qualification-v2") or plan["python_version"] != sys.version
             or plan["trial_seconds"] != 3600 or plan["maximum_model_requests"] != 15
             or [(t["kind"], t["maximum_model_requests"]) for t in plan["trials"]] != [("parity",1),("mini_json",2),("pi",4),("mirror",4),("vibe",4)]):
         raise ValueError("Ripple qualification scope changed")
     for name, expected in plan["source_sha256"].items():
         if sha(Path(name)) != expected:raise ValueError("Ripple source changed: "+name)
+    if plan["schema_version"] == "ripple-technical-qualification-v2":
+        if (plan["runtime"].get("version") not in OLLAMA_VERSIONS or plan["mini_history_policy"] != stamp()
+                or plan["executor_module"] != MODULE or plan["automatic_retries"] is not False):
+            raise ValueError("Ripple runtime or history policy changed")
+        for i, t in enumerate(plan["trials"], 1):
+            expected = condition(directory / "profiles.json", output=1 if i == 1 else CONTEXT-1)
+            if (t["trial_id"] != f"r{i:02d}" or t["model"] != MODEL or t["condition"] != expected
+                    or expected["candidate"]["ollama_version"] != plan["runtime"]["version"]):
+                raise ValueError("Ripple probe binding changed")
     return plan
+
+
+def mini_probe(*args):
+    """Same read/finish as the previous successful Ripple qualification."""
+    result = history_probe(*args)
+    checks = result["checks"]
+    emitted = checks.pop("nonempty_first_response_thinking")
+    replayed = checks.pop("exact_thinking_replay_in_second_client_request")
+    checks["exact_reasoning_replay_when_model_emits_reasoning"] = not emitted or replayed
+    result["first_response_thinking_present"] = emitted
+    result["qualified"] = all(checks.values())
+    result["qualification_scope"] = "Read/finish with exact replay of any model-emitted reasoning."
+    return result
 
 
 @contextmanager
@@ -162,6 +191,8 @@ def configured_tools():
 def worker(directory: Path, digest: str, trial_id: str):
     plan = verify(directory, digest)
     trial = next(t for t in plan["trials"] if t["trial_id"] == trial_id)
+    if trial["kind"] in ("pi", "mirror", "vibe") and cli_identity(trial["kind"]) != plan["identities"][trial["kind"]]:
+        raise ValueError("Ripple CLI identity changed")
     output = directory / "trials" / trial_id
     deadline = float(os.environ["LOCAL_LLM_WORKFLOW_DEADLINE_MONOTONIC"])
     binding = RippleBinding(trial["condition"], registry_path=directory / "profiles.json")
@@ -179,7 +210,7 @@ def worker(directory: Path, digest: str, trial_id: str):
                 result.update(qualified=reply.get("done") is True and reply.get("eval_count") == 1,
                               checks={"one_intentionally_limited_output_token": reply.get("eval_count") == 1})
             elif trial["kind"] == "mini_json":
-                result.update(mini.mini_probe(output, MODEL, trial["nonce"], gateway.origin))
+                result.update(mini_probe(output, MODEL, trial["nonce"], gateway.origin))
             else:
                 result.update(base.cli_probe(output, trial, binding, gateway, plan))
         if not result["qualified"]:raise ValueError("Technical acceptance conditions failed")
@@ -195,9 +226,16 @@ def worker(directory: Path, digest: str, trial_id: str):
 
 
 def execute(directory: Path, digest: str):
+    with owner_pause_signals():
+        return _execute(directory, digest)
+
+
+def _execute(directory: Path, digest: str):
     plan = verify(directory, digest)
     if subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True):
         raise ValueError("Commit the reviewed technical integration before live probes")
+    if plan["schema_version"] != "ripple-technical-qualification-v2":
+        raise ValueError("Historical Ripple probes are read-only")
     client = LocalClient(15)
     progress = {"status":"running", "plan_sha256":digest, "trials":[], "benchmark_task_generations":0}
     once(directory / "execution-started.json", {"at":utc_now(), "scope":"authorized technical Ripple probes only", "plan_sha256":digest,
@@ -206,12 +244,15 @@ def execute(directory: Path, digest: str):
     try:
         for trial in plan["trials"]:
             verify(directory, digest)
+            if (directory / "pause-after-trial.json").exists():
+                raise KeyboardInterrupt("owner_requested_pause_between_technical_trials")
             progress["active_trial"] = {"trial_id":trial["trial_id"],"kind":trial["kind"],"stage":"resource_gate"}
+            save(directory / "progress.json", progress)
             output = directory / "trials" / trial["trial_id"]
             output.mkdir(parents=True, exist_ok=False)
             once(output / "trial-starting.json", {"at":utc_now(), "kind":trial["kind"]})
             try:
-                gate = base.run_resource_gate({"resource_gate":plan["resource_gate"],"runtime":{"version":"0.40.17"},
+                gate = base.run_resource_gate({"resource_gate":plan["resource_gate"],"runtime":plan["runtime"],
                         "deployment":{"name":MODEL,"digest":trial["condition"]["candidate"]["model_digest"]}}, client=client, process_reader=processes)
             except Exception as exc:
                 once(output / "resource-gate-failure.json", {"type":type(exc).__name__,"message":str(exc),"evidence":getattr(exc,"evidence",None)})
@@ -232,6 +273,7 @@ def execute(directory: Path, digest: str):
                     handle.write(json.dumps({"at":utc_now(),"elapsed_seconds":elapsed,"memory":mem,"activity":observed})+"\n")
             watch = None
             progress["active_trial"]["stage"] = "bounded_worker"
+            save(directory / "progress.json", progress)
             try:
                 with base.tree_watchdog():
                     watch = base.workflow_watchdog.run_bounded([plan["python"],"-B","-m",MODULE,"worker",
@@ -251,14 +293,22 @@ def execute(directory: Path, digest: str):
             progress["trials"].append(result)
             save(directory / "progress.json", progress)
             if not result["qualified"] or not result["backend_empty"] or not result["watchdog_passed"]:
-                raise ValueError("first_failed_technical_boundary; no retry")
-        progress.pop("active_trial",None)
+                cause = (watch or {}).get("monitor_error") or result.get("error") or {
+                    "status":result["status"], "backend_empty":result["backend_empty"],
+                    "watchdog_passed":result["watchdog_passed"], "checks":result.get("checks")}
+                raise ValueError("first_failed_technical_boundary: " + json.dumps(cause))
+            progress.pop("active_trial", None)
         progress["status"] = "complete"
+    except KeyboardInterrupt as exc:
+        progress.update(status="stopped", stopped_at=utc_now(), error={"type":"OwnerPause","message":str(exc)})
     except Exception as exc:
         progress.update(status="stopped", stopped_at=utc_now(), error={"type":type(exc).__name__,"message":str(exc)})
     finally:
         awake.terminate(); awake.wait(timeout=5)
         save(directory / "progress.json", progress)
+        once(directory / "stop-reason.json", {"status":progress["status"], "at":utc_now(),
+            "underlying_error":progress.get("error"), "active_trial":progress.get("active_trial"),
+            "completed_trials":len(progress["trials"]), "automatic_retry":False})
         once(directory / "execution-frozen.json", {"at":utc_now(),"plan_sha256":digest,
             "artifacts_sha256":{str(p.relative_to(directory)):sha(p) for p in sorted(directory.rglob('*')) if p.is_file() and p.name!='execution-frozen.json'}})
     return progress
@@ -270,8 +320,9 @@ def main(argv=None):
     parser.add_argument("--directory",type=Path,required=True)
     parser.add_argument("--plan-sha256")
     parser.add_argument("--trial")
+    parser.add_argument("--ollama-version", choices=OLLAMA_VERSIONS, default="0.40.17")
     args = parser.parse_args(argv)
-    if args.command == "prepare":value=prepare(args.directory)
+    if args.command == "prepare":value=prepare(args.directory, ollama_version=args.ollama_version)
     elif args.command == "worker":return worker(args.directory,args.plan_sha256,args.trial)
     else:value=execute(args.directory,args.plan_sha256)
     print(json.dumps(value,indent=2))

@@ -36,6 +36,7 @@ PUBLIC_PREFIXES = (
 )
 
 PUBLIC_DOCS = {
+    "docs/ripple-suite-v0.1.md",
     "docs/mistral-technical-qualification-v0.1.md",
     "docs/mistral-suite-v0.1.md",
     "docs/mini-reasoning-history-v0.1.md",
@@ -91,16 +92,34 @@ PRIVATE_RUNTIME_PREFIXES = (
 )
 
 
+ASSESSMENT_SCHEMAS = {
+    "reports/comprehensive-comparison-with-flint-v0.1.json": "common-seven-model-assessment-with-flint-v0.1",
+    "reports/comprehensive-comparison-with-mistral-v0.1.json": "common-nine-model-assessment-with-mistral-v0.1",
+    "reports/comprehensive-comparison-with-ripple-v0.1.json": "common-ten-model-assessment-with-ripple-v0.1",
+}
+
+
 def public_report_payload(relative: str, payload: bytes) -> bytes:
     """Create narrow public copies; never mutate frozen research reports."""
-    if relative == "reports/comprehensive-comparison-with-flint-v0.1.json":
+    if relative in ASSESSMENT_SCHEMAS:
         value = json.loads(payload)
-        if value.get("schema_version") != "common-seven-model-assessment-with-flint-v0.1":
-            raise ValueError("Unreviewed seven-profile assessment schema")
-        # Preserve every value while fitting the existing public file limit.
-        compact = (json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
-        if re.search(rb'"(?:candidate_id|run_id|completion_path)"|candidate-[a-z0-9-]+|/Users/|results/agentic-studies/', compact):
-            raise ValueError("Private material in seven-profile public assessment")
+        if value.get("schema_version") != ASSESSMENT_SCHEMAS[relative]:
+            raise ValueError("Unreviewed public assessment schema")
+        if (relative == "reports/comprehensive-comparison-with-mistral-v0.1.json"
+                and "by_case_defaults" not in value):
+            # Use Ripple's sparse representation for one repeated empty field.
+            for case in value["by_case"]:
+                if case["reading_means"] == {}:
+                    del case["reading_means"]
+            value["by_case_defaults"] = {"reading_means": {}}
+        encoded = json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        compact = (encoded + "\n").encode("utf-8")
+        if re.search(
+            rb'"(?:candidate_id|run_id|completion_path|answer_quote|raw_response|owner_instruction)"'
+            rb'|candidate-[a-z0-9-]+|/Users/|results/agentic-studies/',
+            compact,
+        ):
+            raise ValueError("Private material in public assessment")
         return compact
     if relative != "reports/core-profile-comparison-assessment-v0.1.json":
         return payload
@@ -171,8 +190,7 @@ def main() -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         if source.is_symlink():
             target.symlink_to(source.readlink())
-        elif relative in {"reports/core-profile-comparison-assessment-v0.1.json",
-                          "reports/comprehensive-comparison-with-flint-v0.1.json"}:
+        elif relative in ASSESSMENT_SCHEMAS or relative == "reports/core-profile-comparison-assessment-v0.1.json":
             target.write_bytes(public_report_payload(relative, source.read_bytes()))
             shutil.copystat(source, target)
         else:

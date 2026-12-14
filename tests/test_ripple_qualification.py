@@ -12,6 +12,31 @@ from local_llm_benchmark import ripple_qualification as q
 
 
 class RippleQualificationTests(unittest.TestCase):
+    def test_mini_preserves_actual_reasoning_and_all_tool_checks(self):
+        for emitted, replayed, read, expected in [
+                (True, True, True, True), (True, False, True, False),
+                (False, False, True, True), (False, False, False, False)]:
+            checks = {"nonempty_first_response_thinking": emitted,
+                      "exact_thinking_replay_in_second_client_request": replayed,
+                      "one_real_file_read": read}
+            with patch.object(q, "history_probe", return_value={"checks": checks}):
+                result = q.mini_probe()
+            self.assertIs(result["qualified"], expected)
+            self.assertIs(result["first_response_thinking_present"], emitted)
+
+    def test_cli_identity_drift_fails_before_backend(self):
+        plan = {"trials": [{"trial_id": "r03", "kind": "pi"}], "identities": {"pi": {"version": "old"}}}
+        with patch.object(q, "verify", return_value=plan), patch.object(q, "cli_identity", return_value={"version":"new"}):
+            with self.assertRaisesRegex(ValueError, "CLI identity"):
+                q.worker(Path("/unused"), "unused", "r03")
+
+    def test_historical_probe_is_not_executable(self):
+        with patch.object(q, "verify", return_value={"schema_version": "ripple-technical-qualification-v1"}), \
+                patch.object(q.subprocess, "check_output", return_value=""), patch.object(q, "LocalClient") as client:
+            with self.assertRaisesRegex(ValueError, "read-only"):
+                q.execute(Path("/unused"), "unused")
+            client.assert_not_called()
+
     def test_scoped_mini_prompt_and_session_are_restored_after_exception(self):
         old_session, old_cli, old_payload = q.base.ProfileSession, q.base.configure_cli, q.mini._request_payload
         with self.assertRaisesRegex(RuntimeError, "test-stop"):

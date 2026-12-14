@@ -1,7 +1,8 @@
 from __future__ import annotations
 
-import subprocess
+import hashlib
 import json
+import subprocess
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,6 +19,39 @@ from scripts.run_public_tests import PUBLIC_TEST_MODULES, REPO_ROOT
 
 
 class PublicSnapshotPolicyTests(unittest.TestCase):
+    def test_nine_profile_export_reproduces_the_frozen_report(self) -> None:
+        relative = "reports/comprehensive-comparison-with-mistral-v0.1.json"
+        payload = public_report_payload(relative, (REPO_ROOT / relative).read_bytes())
+        self.assertEqual(public_report_payload(relative, payload), payload)
+        value = json.loads(payload)
+        defaults = value.pop("by_case_defaults")
+        self.assertEqual(defaults, {"reading_means": {}})
+        cases = value["by_case"]
+        keys = list(next(row for row in cases if row.get("reading_means")))
+        for index, row in enumerate(cases):
+            self.assertEqual(len(row["seed_results"]), 2)
+            full = {**defaults, **row}
+            self.assertEqual(full.keys(), set(keys))
+            cases[index] = {key: full[key] for key in keys}
+        original = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+        self.assertEqual(
+            hashlib.sha256(original).hexdigest(),
+            "e8197592ca2b9f22578d5c7c215c3c5a2ceca5ce3c54a367728e23048b5fb56a",
+        )
+
+    def test_new_assessment_exports_reject_private_fields_and_unknown_schemas(self) -> None:
+        for profile in ("mistral", "ripple"):
+            relative = f"reports/comprehensive-comparison-with-{profile}-v0.1.json"
+            original = (REPO_ROOT / relative).read_bytes()
+            if profile == "ripple":
+                self.assertEqual(public_report_payload(relative, original), original)
+            with self.assertRaisesRegex(ValueError, "schema"):
+                public_report_payload(relative, b"{}")
+            value = json.loads(original)
+            value["by_case"][0]["seed_results"][0]["owner_instruction"] = "fixture"
+            with self.assertRaisesRegex(ValueError, "Private material"):
+                public_report_payload(relative, json.dumps(value).encode())
+
     def test_seven_profile_public_copy_compacts_without_changing_values_or_source(self) -> None:
         value = {"schema_version": "common-seven-model-assessment-with-flint-v0.1",
                  "family_model": [{"model": "model", "quality_mean": 73.4}],
@@ -59,6 +93,7 @@ class PublicSnapshotPolicyTests(unittest.TestCase):
         self.assertTrue(is_public("tasks/general-knowledge/README.md"))
         self.assertTrue(is_public("reports/overview.md"))
         self.assertTrue(is_public("docs/benchmark-design.md"))
+        self.assertTrue(is_public("docs/ripple-suite-v0.1.md"))
         self.assertTrue(is_public("docs/model-profile-controls-v0.1.md"))
         self.assertTrue(is_public("docs/multi-format-document-analysis-v0.1.md"))
         self.assertTrue(is_public("docs/multi-format-transfer-v0.2.md"))

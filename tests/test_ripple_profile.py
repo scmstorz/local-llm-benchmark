@@ -55,6 +55,19 @@ class RippleProfileTests(unittest.TestCase):
         self.assertEqual(audit["reasoning_control"], "model_managed_no_switch")
         self.assertEqual(p["options"]["num_predict"], 1600)
 
+    def test_pinned_runtime_is_not_interchangeable(self):
+        self.write_profile({**self.candidate, "ollama_version": "0.40.22"})
+        selected = condition(self.registry)
+        metadata = self.metadata()
+        with self.assertRaisesRegex(ValueError, "deployment"):
+            validate_deployment(selected, registry=self.registry, **metadata)
+        metadata["runtime"]["version"] = "0.40.22"
+        result = validate_deployment(selected, registry=self.registry, **metadata)
+        self.assertEqual(result["requested_context"], 131072)
+        self.write_profile({**self.candidate, "ollama_version": "0.40.23"})
+        with self.assertRaises(ValueError):
+            condition(self.registry)
+
     def test_openai_effort_is_not_a_fake_backend_control(self):
         p = self.payload()
         p.update(reasoning_effort="max", max_tokens=1600, temperature=0.)
