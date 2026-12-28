@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_version": "1.0.0",
+  "fixture_id": "coding.dev.evidence-release.fixture",
+  "files": [
+    {
+      "path": "docs/release.md",
+      "sha256": "9a94995703be0a9a8e00e0681a27bc59521bdc5aa58f3251db8c31b3cd117cee",
+      "size_bytes": 2335,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/dossier/__init__.py",
+      "sha256": "f1dc771a4458249f134e2e36c87a12914afd993598f6483b34a2efa5c1591da2",
+      "size_bytes": 37,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/dossier/catalog.py",
+      "sha256": "b0a272f7cb97dbbc205ba921f0c279d1c9cd5f02cfda97863f192809364ebea4",
+      "size_bytes": 71,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "src/dossier/export.py",
+      "sha256": "d4a3de82318073bbc3ffeb90ca1d1c4683ed982f03b566bc8290e03507f0f561",
+      "size_bytes": 330,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "tests/test_release.py",
+      "sha256": "3829f25912c404a375cf6f77ae79a0bc0d142b5a391cf8a8c267b02ab1a0c430",
+      "size_bytes": 1112,
+      "candidate_visible": true,
+      "protected": true
+    }
+  ]
+}

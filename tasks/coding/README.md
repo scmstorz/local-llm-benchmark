@@ -3,6 +3,11 @@
 This track evaluates software-engineering outcomes with deterministic
 verification. It does not use an LLM judge as the primary success signal.
 
+The [repository tasks](track-b/repository-cases-v0.1.md) are an additional
+development set for future harness comparisons. They share the existing
+loader, public feedback and final verifier. The original task lists stay
+unchanged.
+
 The first stage is Track A: the model receives a frozen task description and a
 bounded repository snapshot in one prompt, without tools or an agent loop. The
 benchmark controller installs the versioned candidate artifact in a disposable
@@ -22,7 +27,8 @@ Track B keeps the task and verifier stable while adding:
 1. a pinned Pi coding-agent version; and
 2. a project-owned minimal agent harness.
 
-OpenCode remains a later external-harness comparison. Harness families are
+The [OpenCode integration](../../integrations/opencode/README.md) has its own
+qualification path. Harness families are
 reported separately; the suite will not silently pool their outcomes.
 
 The shared protocol, permissions, budgets and current implementation boundary

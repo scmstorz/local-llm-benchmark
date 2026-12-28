@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_version": "1.0.0",
+  "fixture_id": "coding.dev.agenda-recovery.fixture",
+  "files": [
+    {
+      "path": "docs/calendar.md",
+      "sha256": "3b70f31e26c8b1d1a4e362f4d7e0a0c36b6c46396dc1b619b047a0633451c19c",
+      "size_bytes": 1974,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/agenda/__init__.py",
+      "sha256": "ec56dc9d52ae635f083af8dba8b19f16c95dde44633a21f837ba6063ca609b0f",
+      "size_bytes": 27,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/agenda/clock.py",
+      "sha256": "164f4caff8854d2f54f2278626f49c6fa54b9f96d0248e2fdcc25fc6c7a3671f",
+      "size_bytes": 227,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "src/agenda/expand.py",
+      "sha256": "e914e10bf79a70f94bacfa2cad2f1fdc0c0b346c3ae1b56527f4705891e308d1",
+      "size_bytes": 445,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "tests/test_agenda.py",
+      "sha256": "6bbf354b1f62cb4c92c0cc57725f587bd4908e4276a43dc5027c49f79d2af331",
+      "size_bytes": 992,
+      "candidate_visible": true,
+      "protected": true
+    }
+  ]
+}

@@ -66,6 +66,12 @@ private research Git ancestry. Its dedicated commit-existence test runs only
 in the private research tree; it is an explicit environment skip in a public
 snapshot, including when that snapshot is itself a Git clone.
 
+The original Mini and Pi Track B v0.3 qualification records pin four files
+that changed with the repository tools. Their exact public versions from
+`8643ed4` are retained as text fixtures under `tests/fixtures/track-b-v0.3/`.
+Tests check the original hashes and load the old Mini plan in an isolated
+directory. The live loader still rejects that plan with the newer adapter.
+
 It finishes by printing the changed paths and diff summary. It performs no
 remote write.
 

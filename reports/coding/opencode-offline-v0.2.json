@@ -1,0 +1,183 @@
+{
+  "stage": "offline",
+  "at": "2026-12-26T17:01:15.185702Z",
+  "passed": true,
+  "model_requests": 0,
+  "version": "1.19.0",
+  "installation": {
+    "package-lock.json": "23c3ad2448ab816a76a7186318a393c56ca294d47f368132b38c8c9dc77d74b7",
+    "node_modules/opencode-darwin-arm64/bin/opencode": "476151a6c8b56e084d223d71a9312479e3b95547f8d8649b3489577059f9c5b4"
+  },
+  "tool_policy": "opencode-tool-feedback-v2",
+  "cases": [
+    {
+      "case_path": "tasks/coding/dev/bulletin-merge/case.json",
+      "timeout_probe": false,
+      "loop_probe": false,
+      "checks": {
+        "os_boundary": true,
+        "protected_files": true,
+        "baseline_rejected": true,
+        "offline_never_scored": true,
+        "cleanup": true,
+        "complete_and_attributed": true,
+        "expected_tools": true,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "public_feedback": true,
+        "restricted_operations": true,
+        "recovery": true,
+        "feedback": true,
+        "profile": true,
+        "token_accounting": true
+      },
+      "passed": true,
+      "model_requests": 0,
+      "http_requests": 9,
+      "receipt_sha256": "bda7613e4d373a8908eed9479f07c312f63f28df4ebfa67da1e3b6ec55b484fb",
+      "verification_sha256": "a8bb8cf691ff167e85a09a5e8234c8f2d9e0026367a86af7ed5b85d60f131a70"
+    },
+    {
+      "case_path": "tasks/coding/dev/stockroom-replay/case.json",
+      "timeout_probe": false,
+      "loop_probe": false,
+      "checks": {
+        "os_boundary": true,
+        "protected_files": true,
+        "baseline_rejected": true,
+        "offline_never_scored": true,
+        "cleanup": true,
+        "complete_and_attributed": true,
+        "expected_tools": true,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "public_feedback": true,
+        "restricted_operations": true,
+        "recovery": true,
+        "feedback": true,
+        "profile": true,
+        "token_accounting": true
+      },
+      "passed": true,
+      "model_requests": 0,
+      "http_requests": 9,
+      "receipt_sha256": "2ca9a3ad5399917a6396d44ea980bd97e5a9ff9b8b1ed59cb77942fce66faf59",
+      "verification_sha256": "275e122b1072a735fc9bbd2f0b92afa7f4a796df80b0b056993d7834b670d38c"
+    },
+    {
+      "case_path": "tasks/coding/dev/brief-publication/case.json",
+      "timeout_probe": false,
+      "loop_probe": false,
+      "checks": {
+        "os_boundary": true,
+        "protected_files": true,
+        "baseline_rejected": true,
+        "offline_never_scored": true,
+        "cleanup": true,
+        "complete_and_attributed": true,
+        "expected_tools": true,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "public_feedback": true,
+        "restricted_operations": true,
+        "recovery": true,
+        "feedback": true,
+        "profile": true,
+        "token_accounting": true
+      },
+      "passed": true,
+      "model_requests": 0,
+      "http_requests": 9,
+      "receipt_sha256": "2fd6b497cc581d77f010ce2f0221092ef76070866d9fc6eae9c477f3d207901d",
+      "verification_sha256": "3803488e1e3bb424e42f4b2313ece7e035a97aa21961df681619596a4119f85f"
+    },
+    {
+      "case_path": "tasks/coding/dev/pagination-cycle-guard/case-whole-file-v1.2.json",
+      "timeout_probe": false,
+      "loop_probe": false,
+      "checks": {
+        "os_boundary": true,
+        "protected_files": true,
+        "baseline_rejected": true,
+        "offline_never_scored": true,
+        "cleanup": true,
+        "complete_and_attributed": true,
+        "expected_tools": true,
+        "read": true,
+        "edit": true,
+        "write": true,
+        "public_feedback": true,
+        "restricted_operations": true,
+        "recovery": true,
+        "feedback": true,
+        "profile": true,
+        "token_accounting": true
+      },
+      "passed": true,
+      "model_requests": 0,
+      "http_requests": 9,
+      "receipt_sha256": "a2ed2618f0081fda80c9faef901aa4827ed9453569800aa07e4524edb09709cf",
+      "verification_sha256": "0492c89f71e0d14c9ceb4b4878f27d60b1d9fe085710e5860110254cfadbb1c0"
+    },
+    {
+      "case_path": "tasks/coding/dev/pagination-cycle-guard/case-whole-file-v1.2.json",
+      "timeout_probe": true,
+      "loop_probe": false,
+      "checks": {
+        "os_boundary": true,
+        "protected_files": true,
+        "baseline_rejected": true,
+        "offline_never_scored": true,
+        "cleanup": true,
+        "timely_stop": true
+      },
+      "passed": true,
+      "model_requests": 0,
+      "http_requests": 1,
+      "receipt_sha256": "95294768701dde77db41c204635bc44699442baf2e13c14d972177eb348b1171",
+      "verification_sha256": "21231e3a87806c0a1ee8814f679b06e35e0e66c74ef916e7bc209f394f4e5d61"
+    },
+    {
+      "case_path": "tasks/coding/dev/pagination-cycle-guard/case-whole-file-v1.2.json",
+      "timeout_probe": false,
+      "loop_probe": true,
+      "checks": {
+        "os_boundary": true,
+        "protected_files": true,
+        "baseline_rejected": true,
+        "offline_never_scored": true,
+        "cleanup": true,
+        "loop_stopped": true,
+        "bounded": true,
+        "delivered": true
+      },
+      "passed": true,
+      "model_requests": 0,
+      "http_requests": 5,
+      "receipt_sha256": "c89a0ac97b8b962a3df32302290335ca7bcace74044490a35c071ceb469e5ba9",
+      "verification_sha256": "5491550847c2d78aa6fd257876fe232df69b1e364cbbc75676edb0c9cc6cf56b"
+    }
+  ],
+  "pack_sha256": "9615ac75799fe147d0e698b5f3011b3016f9d082267bbf2af43c7a05761e6e54",
+  "source_sha256": {
+    "opencode.py": "1bc1f43489b4d5b7d5d3154a0e879ba18ddf24cde4826ed80ae998d9f0a0b1a2",
+    "opencode_config.py": "f96bf6de04dd12bd80f0d1222b6c956aa76f151f3058ec278f18339813de408a",
+    "opencode_sandbox.py": "d16a561b4fa1672f56ad5e092b930a9a7eb319f0d6326846f333e0b0341c805b",
+    "opencode_tools.py": "9c6690c13ac44924b00c800c83a2ba22ebc4b189c0a9814af630612847de4069",
+    "opencode_qualification.py": "6d24d37f39904ddf7ae730026ae56944e2317ce637c4b2a82892c004218ac5e6",
+    "core_profile_gateway.py": "61ef0aab57e704834253bfa5cdb4ed200320a6a7bd5b4b6e840cf3c686c67386",
+    "core_profile.py": "576b1d5ca7df6c673c21dc2ce747be7e9512e01c5de390c5cb0a3c7fad5476ea",
+    "core_profiled_native.py": "3eb44bdaf86f4d0c1d2f52ccf2d0df7e65340cc5ec0a99f1a0d4913cecb47f81",
+    "core_comparison_cells.py": "145ace51410a0c50cd4ee3adf4a6290d5c0c8c61db17d5e8d8bf8e519b930311",
+    "coding.py": "0996db95185a53756e24fd56eff311a58f4d4409619f7492f2c7709e8a19cb70"
+  },
+  "help_sha256": {
+    "help": "b594ad32674bf8008017157833ab87316170523ed23dbd10c37ae9931d2ba178",
+    "run": "d62299ebc267afdf5bab2c07fbfe1a6625cc8769cb7073b3bad975e9531c5732",
+    "debug": "31f44ac3c7677fbc3a558e8507b4af554b49d2285bc2626e2d8419145c22d071"
+  },
+  "measured_admission": false
+}

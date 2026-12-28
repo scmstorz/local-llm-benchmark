@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "coding-repository-cases-v0.2",
+  "status": "offline_development_cases",
+  "measured_admission": false,
+  "task_subset": [
+    {
+      "case_id": "coding.dev.review-merge",
+      "case_path": "tasks/coding/dev/review-merge/case.json",
+      "sha256": {
+        "tasks/coding/dev/review-merge/TASK.md": "6f347e917aadef2af1970b7789bb719b1c4cdfc62cbb1741e1daf93fbdff2242",
+        "tasks/coding/dev/review-merge/benchmark-card.json": "5a390eb0030124fe9accfbf1ca98610966d1648b52bcd8d902030d1437e50e8f",
+        "tasks/coding/dev/review-merge/case.json": "7aa9ba80ee1316e2b22c8edaf7a13d7504c2f21f4011ff4851946dc446ece1f9",
+        "tasks/coding/dev/review-merge/fixture-manifest.json": "2c95924afc530f25a2f6c0ed77c252fbc3beb3a9d53ed842ac303eb19d5d7f32",
+        "tasks/coding/dev/review-merge/reference/src/review/merge.py": "956c9ed710f205afc8dcc1f6b67c30b60392d2f972c99775a84648b625b2f0ff",
+        "tasks/coding/dev/review-merge/reference/src/review/positions.py": "0c176f7924fd765e3f7c9909e92a46b1e7d181577edfcd22a9ab74e564cac702",
+        "tasks/coding/dev/review-merge/verifier/hidden_tests.py": "0c9fce6517c39db1291baa687e542faf070bf0630969709b8ed742232b1a484b",
+        "tasks/coding/track-b/repository-system-v0.1.txt": "b16669052e526442aedd2536b31467a8eec7898385c7a65096fe38c275f365e8"
+      }
+    },
+    {
+      "case_id": "coding.dev.agenda-recovery",
+      "case_path": "tasks/coding/dev/agenda-recovery/case.json",
+      "sha256": {
+        "tasks/coding/dev/agenda-recovery/TASK.md": "46b733c2a78477eb76359821daa14e68e9a1bc3834074b35fa67317aafb28781",
+        "tasks/coding/dev/agenda-recovery/benchmark-card.json": "2fd4374fc65db4f8340b134d9aeacb722fba49fe614f4b13b8a7d5dcf287bcdb",
+        "tasks/coding/dev/agenda-recovery/case.json": "e19bd1b0e4cb9e8c8da525d8c276503fea8992c6148fd6b22ef4bfc8e4bbfe92",
+        "tasks/coding/dev/agenda-recovery/fixture-manifest.json": "64ecb65bab93d04c3ea993351996cdbf0850be6be540054e880395732f648aa0",
+        "tasks/coding/dev/agenda-recovery/reference/src/agenda/clock.py": "0802b3476f9ae7edadcbec43bb94b75e4476688083a857eb04e2dd8bee18fb5a",
+        "tasks/coding/dev/agenda-recovery/reference/src/agenda/expand.py": "bbdf25812a914614c2a9057b4e6a34316d9c363b3579e9b85148d3122be3613e",
+        "tasks/coding/dev/agenda-recovery/verifier/hidden_tests.py": "1564a79789771b24c7595dd7b70ac74478cafefab90f2e2589d116e3c16ded34",
+        "tasks/coding/track-b/repository-system-v0.1.txt": "b16669052e526442aedd2536b31467a8eec7898385c7a65096fe38c275f365e8"
+      }
+    },
+    {
+      "case_id": "coding.dev.evidence-release",
+      "case_path": "tasks/coding/dev/evidence-release/case.json",
+      "sha256": {
+        "tasks/coding/dev/evidence-release/TASK.md": "1f6ec8a4b50b5ec9c1536919229fff670f6433b91594f76c5d9247ddbf41034f",
+        "tasks/coding/dev/evidence-release/benchmark-card.json": "abf0669950d1da93d3a37bdba5c1da038bff3e63e6bdfbeab5ad67768e6601c9",
+        "tasks/coding/dev/evidence-release/case.json": "30a0663c8117a36f2f501671dba707655235a85ac702afd28de2666986028f5f",
+        "tasks/coding/dev/evidence-release/fixture-manifest.json": "08dc653f261d6dae454abae105701c593e1c7c6d7943311acbbc5dfbe98e627d",
+        "tasks/coding/dev/evidence-release/reference/src/dossier/catalog.py": "2bd00f8879743c2d2dafa607175f9000a8d8436cc31c11091a9c1e455a64d4fb",
+        "tasks/coding/dev/evidence-release/reference/src/dossier/export.py": "2beb8a89611357d3924088bb250885ec5b9281474a978a8e9c8603edd75eecae",
+        "tasks/coding/dev/evidence-release/verifier/hidden_tests.py": "d1c19fef64e72129ace9c281a8ea3efdc288d1ecacd2090926c0badb788809f6",
+        "tasks/coding/track-b/repository-system-v0.1.txt": "b16669052e526442aedd2536b31467a8eec7898385c7a65096fe38c275f365e8"
+      }
+    }
+  ]
+}

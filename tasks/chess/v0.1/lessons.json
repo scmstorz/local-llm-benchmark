@@ -1,0 +1,342 @@
+[
+  {
+    "id": "N1",
+    "title": "Der verlockende Schlag",
+    "steps": [
+      {
+        "path": "",
+        "mark": "g4",
+        "context": "Der schwarze Springer auf d4 sieht aus wie ein Geschenk. Bevor du ihn mit deinem Springer nimmst, schau vom schwarzen Läufer auf g4 in Richtung deiner Dame.",
+        "question": "Welche Figur steht im Weg?",
+        "target": "f3",
+        "hint": "Geh vom Läufer auf g4 ein Feld schräg nach links unten.",
+        "answer": "Dein Springer schützt die Dame.",
+        "why": "Auf f3 unterbricht er die Diagonale nach d1. Lass uns ausprobieren, was passiert, wenn er den schwarzen Springer nimmt.",
+        "arrows": [
+          "g4f3"
+        ],
+        "wrong": {
+          "d1": "Dort steht deine Dame. Welche Figur steht zwischen ihr und dem Läufer?",
+          "d4": "Das ist der Springer, den du nehmen könntest. Was würde dein eigener Springer dabei freigeben?"
+        }
+      },
+      {
+        "path": "Nxd4",
+        "mark": "g4",
+        "context": "Der weiße Springer hat auf d4 geschlagen. Du bist eine Figur vorn. Jetzt ist Schwarz dran.",
+        "question": "Was kann der Läufer auf g4 jetzt schlagen?",
+        "target": "d1",
+        "hint": "Folge der Diagonale über die beiden leeren Felder f3 und e2.",
+        "answer": "Die Dame ist weg.",
+        "why": "Der Läufer kommt bis d1. Du hast einen Springer bekommen und dafür die Dame verloren. Gehen wir einen Zug zurück.",
+        "show": "Nxd4 Bxd1",
+        "arrows": [
+          "g4d1"
+        ],
+        "wrong": {
+          "f3": "Das Feld ist jetzt frei. Folge der Diagonale weiter.",
+          "e2": "Auch e2 ist frei. Schau noch ein Feld weiter."
+        }
+      },
+      {
+        "path": "",
+        "mark": "f1",
+        "context": "Zurück vor dem Schlag. Dein Springer hält noch die Diagonale zu. Der weiße Läufer auf f1 kann ihm diese Aufgabe abnehmen.",
+        "question": "Wohin stellst du den Läufer?",
+        "target": "e2",
+        "hint": "Suche das freie Feld zwischen deinem Springer und deiner Dame.",
+        "answer": "Auf e2 steht eine zweite Figur im Weg.",
+        "why": "Dein Springer muss die Dame jetzt nicht mehr allein abschirmen. Aber zuerst darf Schwarz antworten. Was wäre, wenn du den Läufer schon früher entwickelt hättest?",
+        "show": "Be2",
+        "arrows": [
+          "e2e2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "N2",
+    "title": "Fast dieselbe Stellung",
+    "steps": [
+      {
+        "path": "",
+        "mark": "g4",
+        "context": "Wieder lockt der Springer auf d4. Diesmal hast du im fünften Zug den Läufer entwickelt. Stell dir vor, dein Springer zieht von f3 nach d4.",
+        "question": "Wo endet der Weg des schwarzen Läufers diesmal?",
+        "target": "e2",
+        "hint": "Folge der Linie von g4 nach d1 und überspringe gedanklich das bald freie f3.",
+        "answer": "Der Läufer kommt nur bis e2.",
+        "why": "Wir haben auf d4 geschlagen. Der Weg zur Dame bleibt versperrt. Schwarz könnte jetzt deinen Läufer nehmen. Rechne diesen Tausch zu Ende.",
+        "show": "Nxd4",
+        "arrows": [
+          "g4e2"
+        ],
+        "wrong": {
+          "d1": "Schau ein Feld vor der Dame nach. Dort steht diesmal eine weiße Figur.",
+          "f3": "Stimmt für den Moment. Stell dir jetzt vor, der Springer zieht nach d4."
+        }
+      },
+      {
+        "path": "Nxd4 Bxe2",
+        "mark": "e2",
+        "context": "Schwarz hat deinen Läufer auf e2 genommen. Auch deine Dame könnte zurückschlagen. Wir möchten sie auf d1 lassen.",
+        "question": "Welcher weiße Springer kann zurücknehmen?",
+        "target": "d4",
+        "hint": "Von welchem Springer aus erreichst du e2 mit einem Sprung?",
+        "answer": "Der Springer kommt zurück.",
+        "why": "Die Läufer sind getauscht und du hast einen Springer mehr. Der Läufer auf e2 hat den Unterschied gemacht. Frag dich vor jedem Schlag kurz, was deine Figur auf ihrem bisherigen Feld geschützt hat.",
+        "show": "Nxd4 Bxe2 Nxe2",
+        "arrows": [
+          "d4e2"
+        ],
+        "wrong": {
+          "d1": "Auch die Dame kann zurücknehmen. Finde den Springer, der es ebenfalls schafft.",
+          "e1": "Der König könnte den Läufer nehmen. Hier suchen wir den Springer."
+        }
+      }
+    ]
+  },
+  {
+    "id": "R",
+    "title": "Auf welcher Seite ist der König sicherer?",
+    "steps": [
+      {
+        "path": "O-O",
+        "mark": "c7",
+        "context": "Stell dir vor, du hast kurz rochiert. Dein König steht auf g1. Folge der schwarzen Dame auf c7 schräg nach rechts unten.",
+        "question": "Welchen Bauern neben deinem König sieht die Dame?",
+        "target": "h2",
+        "hint": "Von c7 geht es über d6, e5, f4 und g3 bis zum Rand.",
+        "answer": "Die Dame zielt auf h2.",
+        "why": "Direkt daneben steht dein König. Auch der Schutz durch deinen g-Bauern fehlt. Er ist schon bis g4 vorgerückt und bietet Schwarz ein Angriffsziel.",
+        "arrows": [
+          "c7h2"
+        ]
+      },
+      {
+        "path": "O-O",
+        "mark": "h6",
+        "context": "Der schwarze h-Bauer steht noch auf h6. Schwarz will deinen Bauern auf g4 angreifen.",
+        "question": "Auf welches Feld muss der h-Bauer vorrücken?",
+        "target": "h5",
+        "hint": "Schwarze Bauern ziehen nach unten und greifen schräg nach unten an.",
+        "answer": "Jetzt greift der Bauer g4 an.",
+        "why": "Nach einem Abtausch können sich hier Linien öffnen. Dein König steht gleich daneben. Probieren wir die andere Rochade aus.",
+        "show": "O-O h5",
+        "arrows": [
+          "h5g4"
+        ]
+      },
+      {
+        "path": "",
+        "mark": "e1",
+        "context": "Zurück vor der Rochade. Die schwarze Dame sieht h2 noch immer. Schwarz kann den Bauern auf g4 auch nach der anderen Rochade angreifen.",
+        "question": "Auf welches Feld soll dein König rochieren?",
+        "target": "c1",
+        "hint": "Wähle die Seite, auf der dein König weiter von h2 wegsteht.",
+        "answer": "Auf c1 steht der König abseits.",
+        "why": "Schwarz hat wieder den h-Bauern vorgeschoben. Der Angriff richtet sich gegen dieselben Bauern, aber dein König steht weit weg. Darum ist die lange Rochade hier besser.",
+        "show": "O-O-O h5",
+        "arrows": [
+          "c7h2",
+          "h5g4"
+        ],
+        "wrong": {
+          "g1": "Dort stünde er wieder direkt neben h2. Welche andere Rochade ist möglich?",
+          "a1": "Hier steht der Turm. Auf welchem Feld landet der König bei der langen Rochade?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "A1",
+    "title": "Ein Feld für den Springer",
+    "steps": [
+      {
+        "path": "",
+        "mark": "b1",
+        "context": "Dein Springer auf b1 soll eines Tages nach c4. Von dort würde er die Dame auf d6 und den Bauern auf e5 angreifen.",
+        "question": "Über welches Randfeld könnte er nach c4 gelangen?",
+        "target": "a3",
+        "hint": "Der Springer kann zwei Reihen nach vorn und eine Linie nach links springen.",
+        "answer": "Über a3 geht es in zwei Sprüngen.",
+        "why": "Die Pfeile zeigen einen Plan. Auch der Weg über d2 wäre möglich. Für den ersten Sprung nach a3 brauchst du den a-Bauern gar nicht zu bewegen.",
+        "arrows": [
+          "b1a3",
+          "a3c4"
+        ],
+        "wrong": {
+          "d2": "Auch über d2 geht es. Finde jetzt den Weg am linken Brettrand.",
+          "c4": "Das ist das Ziel. Welches Feld am Rand nimmt der Springer auf dem Weg dorthin?"
+        }
+      },
+      {
+        "path": "",
+        "mark": "b7",
+        "context": "Stell dir den Springer schon auf c4 vor. Schwarz möchte ihn mit dem b-Bauern vertreiben.",
+        "question": "Von wo aus würde der Bauer c4 angreifen?",
+        "target": "b5",
+        "hint": "Von b7 aus kann der Bauer bei seinem ersten Zug zwei Felder ziehen.",
+        "answer": "Ein Bauer auf b5 greift c4 an.",
+        "why": "Dein Springer ist noch auf b1. Du kannst also schon jetzt überlegen, was du gegen diesen Vorstoß tun könntest.",
+        "arrows": [
+          "b7b5",
+          "b5c4"
+        ]
+      },
+      {
+        "path": "",
+        "mark": "a2",
+        "context": "Der weiße Bauer auf a2 kann helfen. Er soll so stehen, dass er auf b5 schlagen könnte.",
+        "question": "Wie weit ziehst du ihn vor?",
+        "target": "a4",
+        "hint": "Weiße Bauern schlagen schräg nach oben. Suche ein Feld schräg unter b5.",
+        "answer": "Jetzt kontrollierst du b5.",
+        "why": "Schwarz darf den b-Bauern immer noch vorziehen. Aber dein a-Bauer könnte ihn dann schlagen. So kann a4 den Springerplan unterstützen. Auch die direkte Entwicklung über d2 ist hier gut spielbar.",
+        "show": "a4",
+        "arrows": [
+          "a4b5"
+        ],
+        "wrong": {
+          "a3": "Von a3 aus würde dein Bauer b4 angreifen. Geht es noch ein Feld weiter?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "A2",
+    "title": "Zwei Ideen verbinden",
+    "steps": [
+      {
+        "path": "a4 b5",
+        "mark": "b5",
+        "context": "Du hast a4 gespielt. Schwarz antwortet sofort mit b5 und greift deinen a-Bauern an. Der schwarze Bauer hat noch ein zweites Ziel.",
+        "question": "Welche weiße Figur greift der Bauer außer dem a-Bauern an?",
+        "target": "c4",
+        "hint": "Schwarze Bauern schlagen schräg nach unten. Schau rechts vom a-Bauern.",
+        "answer": "Der Läufer auf c4 ist angegriffen.",
+        "why": "Mit dem Bauern auf a4 kannst du den Angreifer auf b5 schlagen. Gehen wir zurück und geben Schwarz eine andere Antwort.",
+        "arrows": [
+          "b5c4",
+          "a4b5"
+        ],
+        "wrong": {
+          "a4": "Genau, der Bauer ist angegriffen. Welche Figur ist das zweite Ziel?"
+        }
+      },
+      {
+        "path": "a4 a6",
+        "mark": "c2",
+        "context": "Diesmal antwortet Schwarz mit a6. Dein zweiter Plan ist, später den Bauern von d3 nach d4 zu ziehen. Der c-Bauer soll ihn dort decken.",
+        "question": "Auf welches Feld ziehst du den c-Bauern?",
+        "target": "c3",
+        "hint": "Suche auf der c-Linie das Feld, von dem dein Bauer d4 deckt.",
+        "answer": "Jetzt stehen deine Bauern auf a4 und c3.",
+        "why": "Präge dir ihre Felder ein. Wir gehen gleich zurück und spielen zuerst c3. Schwarz antwortet wieder mit a6.",
+        "show": "a4 a6 c3",
+        "arrows": [
+          "c3d4"
+        ]
+      },
+      {
+        "path": "c3 a6",
+        "mark": "a2",
+        "context": "Jetzt kam zuerst c3. Der a-Bauer steht noch zu Hause. Stell genau die Stellung vom letzten Brett her.",
+        "question": "Wohin ziehst du den a-Bauern?",
+        "target": "a4",
+        "hint": "Er soll wieder b5 kontrollieren.",
+        "answer": "Beide Wege führen hier zum selben Brett.",
+        "why": "Alle Figuren stehen gleich, und in beiden Fällen ist Schwarz am Zug. Das nennt man Zugumstellung. Gegen diese Antwort kannst du beide Ideen verbinden. Spielt Schwarz anders, musst du neu überlegen.",
+        "show": "c3 a6 a4",
+        "arrows": [
+          "a4b5",
+          "c3d4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "A3",
+    "title": "Was leistet der Zug a4?",
+    "steps": [
+      {
+        "path": "h3 b5",
+        "mark": "c4",
+        "context": "Brauchst du a4, um deinen Läufer auf c4 zu schützen? Probieren wir es zuerst mit h3. Schwarz greift den Läufer sofort mit einem Bauern an.",
+        "question": "Wo kann der Läufer den Angreifer selbst schlagen?",
+        "target": "b5",
+        "hint": "Der Bauer steht schräg vor dem Läufer. Schwarz hat ihn noch nicht mit dem a-Bauern gedeckt.",
+        "answer": "Der Läufer nimmt den Bauern.",
+        "why": "Gegen das sofortige b5 ging es also auch ohne a4. Warum solltest du den a-Bauern überhaupt ziehen? Gib Schwarz einen Zug zur Vorbereitung.",
+        "wrong": {
+          "f7": "Auf f7 kann der Läufer auch nehmen. Welcher Bauer greift ihn gerade an?"
+        },
+        "show": "h3 b5 Bxb5",
+        "arrows": [
+          "c4b5"
+        ]
+      },
+      {
+        "path": "h3 a6 Re1 b5",
+        "mark": "b5",
+        "context": "Wir probieren wieder h3. Diesmal hat Schwarz erst a6 gespielt. Wir haben den Turm nach e1 gezogen, dann kam b5.",
+        "question": "Welcher schwarze Bauer deckt jetzt b5?",
+        "target": "a6",
+        "hint": "Ein schwarzer Bauer greift schräg nach unten an. Schau eine Reihe über b5.",
+        "answer": "Der Bauer auf a6 macht den Unterschied.",
+        "why": "Schlägt dein Läufer auf b5, kann der Bauer von a6 ihn nehmen. Hier wäre der Rückzug nach b3 besser. Wie könntest du den Läufer auf c4 halten?",
+        "arrows": [
+          "a6b5",
+          "b5c4"
+        ]
+      },
+      {
+        "path": "a4 a6 Re1 b5",
+        "mark": "b5",
+        "context": "Gleiche Idee von Schwarz. Diesmal hast du am Anfang a4 statt h3 gespielt. Dein Läufer wird wieder angegriffen.",
+        "question": "Welcher weiße Bauer kann jetzt auf b5 schlagen?",
+        "target": "a4",
+        "hint": "Schau links unter b5. Welche Figur ist dort neu?",
+        "answer": "Der a-Bauer übernimmt.",
+        "why": "Dein Läufer bleibt auf c4. Was wäre, wenn Schwarz jetzt seinerseits mit dem Bauern von a6 zurückschlägt?",
+        "show": "a4 a6 Re1 b5 axb5",
+        "arrows": [
+          "a6b5"
+        ],
+        "wrong": {
+          "c4": "Mit dem Läufer würdest du wieder in den gedeckten Bauern schlagen. Diesmal hast du einen Bauern dafür.",
+          "c3": "Auch der Springer erreicht b5. Welcher Bauer kann die Aufgabe übernehmen?"
+        }
+      },
+      {
+        "path": "a4 a6 Re1 b5 axb5 axb5",
+        "mark": "a1",
+        "context": "Schwarz hat zurückgeschlagen. Beide a-Bauern haben die Linie verlassen. Schau von deinem Turm auf a1 gerade nach oben.",
+        "question": "Was kann dein Turm jetzt schlagen?",
+        "target": "a8",
+        "hint": "Folge der freien a-Linie bis zum anderen Ende des Brettes.",
+        "answer": "Der Turm erreicht a8.",
+        "why": "Du hast den Turm genommen. Schwarz kann anschließend deinen Läufer auf c4 schlagen. Aber musste Schwarz dir den Turm überhaupt überlassen?",
+        "show": "a4 a6 Re1 b5 axb5 axb5 Rxa8",
+        "arrows": [
+          "a1a8"
+        ]
+      },
+      {
+        "path": "a4 a6 Re1 b5 axb5",
+        "mark": "a8",
+        "context": "Gehen wir einen Zug zurück. Schwarz kann auf das Zurückschlagen verzichten. Denk jetzt für Schwarz. Die a-Linie soll geschlossen bleiben.",
+        "question": "Welchen Bauern sollte Schwarz stehen lassen?",
+        "target": "a6",
+        "hint": "Welcher Bauer versperrt dem Turm auf a1 noch den Weg?",
+        "answer": "Schwarz kann den Turm retten.",
+        "why": "Der Bauer auf a6 versperrt deinem Turm den Weg. Der Springer auf a5 greift deinen Läufer erneut an. Was bleibt von deiner Idee? Dank a4 konntest du den gedeckten b-Bauern nehmen. Einen Turmgewinn erzwingst du damit nicht.",
+        "show": "a4 a6 Re1 b5 axb5 Na5",
+        "arrows": [
+          "a6a6",
+          "a5c4"
+        ]
+      }
+    ]
+  }
+]

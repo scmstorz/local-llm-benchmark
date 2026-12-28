@@ -12,6 +12,9 @@ from urllib.parse import unquote
 
 
 FORBIDDEN_PATHS = {
+    "INTERNAL_LEARNING_CASE_STUDY.md",
+    "docs/chess-coach-studienjournal.md",
+    "docs/practical-text-review-v0.2.md",
     "PROJECT_STATUS.md",
     "SESSION_HANDOFF.md",
     "tasks/studies/practical-model-profiles-v0.1.draft.json",
@@ -20,6 +23,10 @@ FORBIDDEN_PATHS = {
     "docs/case-study-writing-agent-brief.md",
 }
 FORBIDDEN_PREFIXES = (
+    "tmp/",
+    "tasks/refusal/",
+    "local_llm_benchmark/refusal_",
+    "tests/test_refusal_",
     ".git/",
     "data/private/",
     "docs/case-study-assets/",

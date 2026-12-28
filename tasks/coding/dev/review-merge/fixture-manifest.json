@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_version": "1.0.0",
+  "fixture_id": "coding.dev.review-merge.fixture",
+  "files": [
+    {
+      "path": "docs/review.md",
+      "sha256": "ba4a2283b505ad7e9999b404ae327440211d07c3e075b46ccf7bd984f16ae038",
+      "size_bytes": 1710,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/review/__init__.py",
+      "sha256": "27c112853dfe2a2876ed6486e338c627b223135d51ca61d694355018446ec7f3",
+      "size_bytes": 25,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/review/merge.py",
+      "sha256": "f0f914d82c7151a4189fcbcfaa56a02abcfe7a576e7a0056e2886ae874fe9bf1",
+      "size_bytes": 367,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "src/review/positions.py",
+      "sha256": "7591d1e42739f1f8e80e889b577b7c4c9d20079f927228a1f4cf682c17f0d7f7",
+      "size_bytes": 121,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "tests/test_review.py",
+      "sha256": "e278df0b6b8af5776db42d0231aa2d8dd9b85dd56b747c25811693a414aa541b",
+      "size_bytes": 803,
+      "candidate_visible": true,
+      "protected": true
+    }
+  ]
+}

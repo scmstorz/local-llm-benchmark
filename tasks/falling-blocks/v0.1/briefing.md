@@ -1,0 +1,1 @@
+Baue ein eigenständiges, sofort spielbares Browser-Puzzle mit fallenden Blöcken. Man soll die Figuren verschieben, drehen und ablegen, um volle Reihen abzuräumen. Das vertraute Spielgefühl und eine gelungene eigene Idee sind mir wichtig. Gib deinem Spiel einen eigenen Namen, eine eigene Gestaltung und eigene Figuren oder Regeln. Überrasche mich. Ich werde es selbst spielen.

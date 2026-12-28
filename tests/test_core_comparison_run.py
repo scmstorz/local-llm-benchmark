@@ -134,6 +134,7 @@ class CandidateSandboxTests(unittest.TestCase):
             directory=Path(d);workspace=directory/'workspace';workspace.mkdir();(workspace/'src').mkdir()
             with cells.coding_containment(directory/'sandbox',case):
                 snippets=["from pathlib import Path;Path('allowed.txt').write_text('x')",
+                    *[f"import os; os.listdir({p!r})" for p in ("/Library", "/usr", "/opt", "/Users", "/Volumes", "/private/tmp")],
                     'from pathlib import Path;Path('+repr(str(directory/'sandbox/hidden_tests_v1_2.py'))+").read_text()",
                     'from pathlib import Path;Path('+repr(str(run.ROOT/'SESSION_HANDOFF.md'))+").read_text()",
                     "import socket;socket.create_connection(('1.1.1.1',443),.2)"]

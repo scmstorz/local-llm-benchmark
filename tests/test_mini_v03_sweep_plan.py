@@ -1,9 +1,11 @@
 import json
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from local_llm_benchmark.mini_v03_sweep import load_mini_v03_sweep_plan
-from local_llm_benchmark.runner import sha256_file
+from local_llm_benchmark.runner import RunnerError, sha256_file
+from tests.track_b_history import qualified_file
 
 
 PLAN_PATH = Path("tasks/coding/track-b/mini-capability-sweep-v0.3.json")
@@ -12,7 +14,15 @@ PI_PLAN_PATH = Path("tasks/coding/track-b/pi-capability-sweep-v0.3.json")
 
 class MiniV03SweepPlanTests(unittest.TestCase):
     def test_plan_is_full_five_by_three_capability_screen(self) -> None:
-        loaded = load_mini_v03_sweep_plan(Path.cwd().resolve(), PLAN_PATH)
+        original = json.loads(PLAN_PATH.read_bytes())
+        with TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            for name in [str(PLAN_PATH)] + [a["path"] for a in original["frozen_inputs"]["artifacts"]]:
+                target = (root / name).resolve()
+                self.assertTrue(target.is_relative_to(root))
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(qualified_file(name).read_bytes())
+            loaded = load_mini_v03_sweep_plan(root, PLAN_PATH)
         plan = loaded["plan"]
 
         self.assertEqual(plan["status"], "frozen_before_execution")
@@ -22,6 +32,10 @@ class MiniV03SweepPlanTests(unittest.TestCase):
         self.assertEqual(plan["comparison_rules"]["runs_per_configuration"], 1)
         self.assertEqual(plan["comparison_rules"]["automatic_retries"], 0)
         self.assertFalse(plan["comparison_rules"]["performance_distribution_claims"])
+
+    def test_new_adapter_is_rejected_by_the_original_plan(self) -> None:
+        with self.assertRaisesRegex(RunnerError, "frozen artifact drift: local_llm_benchmark/mini_v03_adapter"):
+            load_mini_v03_sweep_plan(Path.cwd().resolve(), PLAN_PATH)
 
     def test_plan_matches_pi_cell_order_but_not_harness_identity(self) -> None:
         mini = json.loads(PLAN_PATH.read_text(encoding="utf-8"))
@@ -51,7 +65,7 @@ class MiniV03SweepPlanTests(unittest.TestCase):
 
         self.assertGreaterEqual(len(plan["frozen_inputs"]["artifacts"]), 30)
         for artifact in plan["frozen_inputs"]["artifacts"]:
-            path = Path(artifact["path"])
+            path = qualified_file(artifact["path"])
             self.assertTrue(path.is_file(), artifact["path"])
             self.assertEqual(sha256_file(path), artifact["sha256"], artifact["path"])
 

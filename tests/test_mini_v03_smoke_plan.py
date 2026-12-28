@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from local_llm_benchmark.runner import sha256_file
+from tests.track_b_history import qualified_file
 
 
 PLAN_PATH = Path(
@@ -66,12 +67,12 @@ class MiniV03SmokePlanTests(unittest.TestCase):
             plan["comparison_rules"]["result_excluded_from_measured_aggregates"]
         )
 
-    def test_successor_freezes_current_artifacts(self) -> None:
+    def test_successor_freezes_qualified_artifacts(self) -> None:
         plan = json.loads(SUCCESSOR_PATH.read_text(encoding="utf-8"))
 
         self.assertGreaterEqual(len(plan["frozen_inputs"]["artifacts"]), 24)
         for artifact in plan["frozen_inputs"]["artifacts"]:
-            path = Path(artifact["path"])
+            path = qualified_file(artifact["path"])
             self.assertTrue(path.is_file(), artifact["path"])
             self.assertEqual(sha256_file(path), artifact["sha256"], artifact["path"])
 

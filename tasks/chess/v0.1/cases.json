@@ -1,0 +1,50 @@
+[
+  {
+    "id": "A1",
+    "source": "candidates50-004",
+    "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Bxc6 dxc6 d3 Qd6",
+    "question": "Was bringt mir a4 im Vergleich zu Nbd2?",
+    "focus": "a4",
+    "alternative": "Nbd2"
+  },
+  {
+    "id": "A2",
+    "source": "candidates50-038",
+    "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 h6 O-O d6",
+    "question": "Was bringt mir a4 im Vergleich zu c3?",
+    "focus": "a4",
+    "alternative": "c3"
+  },
+  {
+    "id": "A3",
+    "source": "a4_long_term_purpose",
+    "moves": "e4 c5 Nc3 Nc6 Nf3 e5 Bc4 Be7 d3 d6 O-O Nf6",
+    "question": "Warum ist a4 mittel- und langfristig nützlich, etwa im Vergleich zu h3?",
+    "focus": "a4",
+    "alternative": "h3"
+  },
+  {
+    "id": "R",
+    "source": "long_castle_vs_short_castle",
+    "moves": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 c4 Qc7 Nc3 Be7 Be3 Nf6 Be2 Bb4 Qb3 Bc5 g4 h6",
+    "question": "Warum ist die lange Rochade O-O-O hier besser als die kurze Rochade O-O?",
+    "focus": "O-O-O",
+    "alternative": "O-O"
+  },
+  {
+    "id": "N1",
+    "source": "modern-defense",
+    "moves": "e4 g6 d4 Bg7 Nf3 d6 c4 Bg4 Nc3 Nc6 d5 Nd4",
+    "question": "Soll ich Nxd4 spielen oder lieber Be2? Was kann Schwarz auf den Schlag antworten?",
+    "focus": "Nxd4",
+    "alternative": "Be2"
+  },
+  {
+    "id": "N2",
+    "source": "modern-defense-Be2",
+    "moves": "e4 g6 d4 Bg7 Nf3 d6 c4 Bg4 Be2 Nc6 d5 Nd4",
+    "question": "Soll ich Nxd4 spielen oder lieber Nc3? Was kann Schwarz auf den Schlag antworten?",
+    "focus": "Nxd4",
+    "alternative": "Nc3"
+  }
+]

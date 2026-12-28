@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "card_version": "1.0.0",
+  "case_id": "coding.dev.brief-publication",
+  "case_version": "1.0.0",
+  "track": "A",
+  "task_family": "feature_implementation",
+  "title": "Publish an offline research brief",
+  "evaluation_goal": "Add a consistent public export with source visibility and stable citations through the library and CLI.",
+  "pre_run_task_features": [
+    "multi_module_feature",
+    "alias_graph",
+    "publication_privacy",
+    "format_parity",
+    "backward_compatibility"
+  ],
+  "public_tests": 5,
+  "hidden_tests": 10,
+  "verification_layers": [
+    "scope_integrity",
+    "public_tests",
+    "hidden_acceptance_tests"
+  ],
+  "primary_outcome": {
+    "name": "verified_success",
+    "type": "boolean",
+    "quality_scale_maximum": null
+  },
+  "provenance": {
+    "origin": "original_synthetic_fixture",
+    "language": "Python 3.11+ standard library",
+    "status": "development_case",
+    "harness_admission": false,
+    "track_b_requires": "valid harness termination plus all verification layers"
+  }
+}

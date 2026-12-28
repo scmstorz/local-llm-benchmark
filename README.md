@@ -10,7 +10,54 @@ machine. It currently covers German-language summarization, difficult
 knowledge explanations, source-grounded professional writing, direct coding,
 agentic coding, read-only log incident analysis and multi-format document decisions.
 
-## Latest comparison · 14 December 2026
+The [blind browser game comparison](tasks/falling-blocks/v0.1/README.md)
+gives five local coding models up to one hour each with Mistral Vibe.
+The player rates each original falling-block game before revealing its author.
+
+The [chess coaching pilot](reports/chess-harness-pilot-v0.1.md) explores how
+to explain a move using engine analysis and guided questions. A
+[follow-up with twelve new positions](reports/chess-transfer-pilot-v0.1.md)
+tests how far the first set of explanation rules transfers.
+
+## Five coding harnesses · 27 December 2026
+
+[Comparison in German](reports/coding/coding-harness-comparison-v0.4.md)
+· [All 120 attempts](reports/coding/coding-harness-comparison-v0.4.json)
+· [Three repository tasks](tasks/coding/track-b/repository-cases-v0.1.md)
+
+Muse Glimmer passed 30/30 attempts. Pi led with 21/24 full passes across
+the four models. OpenCode passed 20/24 and was faster in 18 of the 20
+matched trials both passed. The report separates code correctness from
+transport failures and examines the tool interface problems seen with Flint.
+
+The [follow-up diagnostics](reports/coding/repository-diagnostics-v0.5.md)
+cover the gateway handoff, OpenCode denials and Flint's Mini and Vibe failures.
+The [next three coding tasks](tasks/coding/track-b/repository-cases-v0.2.md)
+have passed offline checks across all five harnesses. Results from the
+ongoing comparison are excluded from this release.
+
+## Cascade 3 and the two Qwen profiles · 26 December 2026
+
+[Comparison in German](reports/cascade-3-vs-qwen-v0.1.md)
+· [Results by task and seed](reports/cascade-3-vs-qwen-v0.1.json)
+· [Cascade profile](docs/cascade-3-suite-v0.1.md)
+
+Cascade completed 80 of 86 attempts normally. It passed all six coding
+attempts with Mini. In 34 paired text comparisons, the reviewer preferred
+the archived Qwen 3.8 answer every time. The report separates task results,
+waiting time and factual errors. The earlier ten-profile dashboard is unchanged.
+
+## Muse Glimmer and Qwen · December 2026
+
+The [Qwen 4 and Qwen 3.8 comparison](reports/qwen4-vs-qwen38-v0.1.md)
+and [Muse Glimmer comparison](reports/muse-glimmer-1.5-vs-qwen-v0.1.md)
+cover 86 attempts per profile. Qwen 3.8 scored higher than Muse on 25 of
+34 texts. In direct comparisons reviewers preferred Muse on 28 of 34.
+The [summary follow-up](reports/summary-review-v0.1.md) reuses the same
+twelve summaries to examine the disagreement. The [verification audit](reports/automatic-evaluation-audit-v0.1.md)
+examines how automated evidence checks affected earlier scores.
+
+## Ten-profile comparison · 14 December 2026
 
 **[Zehn lokale Modellprofile im Vergleich (Deutsch)](reports/comprehensive-comparison-with-ripple-v0.1.md)**
 · [Offline dashboard](reports/comprehensive-comparison-with-ripple-v0.1.html)
@@ -450,6 +497,11 @@ See [model onboarding](models/README.md) for cohort manifests, challenger
 bundles, lifecycle states, and retirement policy.
 
 ## Deterministic coding benchmarks
+
+The [three new repository tasks](tasks/coding/track-b/repository-cases-v0.1.md)
+cover a Git merge, a stock import interrupted by a service failure and a
+public export for a research tool. Their offline checks are complete.
+They are separate from the historical 86-attempt suite.
 
 Validate a fixture and confirm that its intentionally incomplete baseline is
 red:

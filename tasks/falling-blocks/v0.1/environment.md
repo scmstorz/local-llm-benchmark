@@ -1,0 +1,6 @@
+Du hast höchstens 60 Minuten einschließlich aller Tests. Arbeite direkt im anfangs leeren Arbeitsordner. Liefere dort index.html und alle benötigten Dateien als offline spielbare statische Website für einen Desktopbrowser mit Tastatur. Keine externen Abhängigkeiten, Marken, übernommenen Assets, Autoren- oder Modellnamen. Deine Tests bleiben außerhalb der Website. Beende die Arbeit, sobald du zufrieden bist, mit einem kurzen Testbericht.
+
+Du kannst Dateien anlegen und ändern, in der Shell Python oder Node verwenden und im echten Chromium testen. Über bash ausführbar:
+game-check
+game-check '[{"click":"button"},{"key":"ArrowLeft"},{"key":"Space"},{"wait":500},{"js":"document.title"}]'
+Jeder Aufruf lädt deine aktuelle index.html neu. Optional als erstes Element {"viewport":[1280,800]}. Aktionen sind click (CSS-Selektor oder [x,y]), key, down, up, wait (ms) und js (JavaScript im Spiel). Ausgabe mit sichtbarem Text, Canvasmaßen, Fehlern, Bildvorschau und PNG-Pfad. Für längere Tests geht game-check auch mit einer JSON-Datei als Argument. Python- oder Node-Skripte kannst du in $TMPDIR ablegen. Die Shell hat keinen externen Internetzugang. Du entscheidest selbst, wie du entwickelst und testest.

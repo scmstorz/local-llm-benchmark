@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spieltest · Fallblöcke</title>
+<style>
+:root{color-scheme:light;--ink:#17202e;--cream:#f6f5ef;--blue:#3542ce;--light:#eef0ff;--line:#d6d7d4;--sub:#565e68;--green:#00694e;--dark:#161e32}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+button,a.play,select{font:inherit;font-weight:600;cursor:pointer;min-height:42px}
+button,a.play{padding:.65rem 1rem;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;background:white;border:1px solid #c9cbd1;color:var(--ink);text-decoration:none;font-size:.92rem;line-height:1.2}
+button:hover,a.play:hover{background:#e8e9ee}
+button.solid,a.play{background:var(--blue);color:white;border-color:transparent}
+button.solid:hover,a.play:hover{background:#1925a4}
+button:disabled{opacity:.5;cursor:default}
+button.flat{border:0;background:transparent;color:var(--sub)}
+button.flat:hover{background:#e9e9ea}
+:focus-visible{outline:3px solid #ec8a30;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1210px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar{min-height:68px}
+.wordmark{display:flex;align-items:center;gap:12px;font-size:1.04rem;font-weight:800;letter-spacing:-.03em}
+.brand{width:32px;height:32px}
+.small,.label{font:600 .72rem/1.35 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.095em}
+.small{color:var(--sub)}
+#saved{font-size:.84rem;color:var(--green)}
+#saved.warn{color:#aa3516}
+.actions{display:flex;gap:12px;align-items:center}
+header button{min-height:36px;font-size:.84rem;padding:.5rem .76rem}
+.hero{margin:28px 0 23px;position:relative;background:var(--dark);color:white;overflow:hidden;border-radius:20px;isolation:isolate;padding:34px 38px}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#6474a9 1px,transparent 1.25px);background-size:22px 22px;opacity:.38;mask-image:linear-gradient(90deg,transparent 35%,#000 85%);z-index:-1}
+.hero svg{position:absolute;height:100%;right:2%;top:0;width:38%;z-index:-1}
+.hero .label{color:#9edfd0}
+h1{font-size:clamp(2rem,4vw,3.55rem);line-height:1.06;font-weight:750;letter-spacing:-.05em;margin:12px 0}
+.hero p{max-width:60%;font-size:1.03rem;color:#dce1ef}
+.hero button{min-height:0;border:none;color:white;background:none;padding:0;text-decoration:underline;text-underline-offset:4px;margin-top:12px;font-size:.87rem}
+.hero button:hover{color:#f8cb63}
+h2{font-size:1.46rem;line-height:1.15;letter-spacing:-.035em}
+.progress{display:flex;align-items:center;gap:14px;font-size:.88rem;color:var(--sub)}
+#steps{display:flex;gap:5px}
+#steps i{height:8px;width:24px;border-radius:3px;background:#d9dadb}
+#steps i.done{background:var(--green)}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:17px}
+.card{padding:10px;border:1px solid var(--line);border-radius:16px;background:white;min-width:0;box-shadow:0 2px 2px #151c2d05}
+.thumb{aspect-ratio:1360/860;display:block;position:relative;border-radius:9px;overflow:hidden;background:var(--dark);text-decoration:none}
+.thumb img{width:100%;height:100%;display:block;object-fit:contain}
+.thumb .overlay{position:absolute;inset:0;background:#0a102d8f;color:white;opacity:0;display:grid;place-items:center;transition:opacity .15s}
+.thumb:hover .overlay,.thumb:focus-visible .overlay{opacity:1}
+.overlay b{background:#fff;color:var(--ink);padding:.6rem 1rem;border-radius:30px}
+.no{height:100%;display:grid;place-items:center;color:white}
+.thumb.absent{background:#edf0f3;border:1px dashed #adb6c2}
+.absent .no{color:var(--sub);align-content:center;gap:14px}
+.absent .no:before{content:"";width:20px;height:20px;border:2px solid #8794a2;border-radius:4px;box-shadow:-28px 0 #bac3ce,0 -28px #bac3ce,28px 0 #bac3ce;margin-top:28px}
+.buttons p{grid-column:1/-1;align-self:center;line-height:42px}
+.card .content{padding:15px 7px 7px}
+h3{font-size:1.21rem;line-height:1.2;letter-spacing:-.025em}
+.badge{color:var(--sub);font-size:.77rem;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.badge:before{content:"";width:8px;height:8px;border-radius:100%;background:#c9cdd5}
+.badge.ready{color:var(--green)}
+.badge.ready:before{background:#13805c}
+.badge.part:before{background:#dc8d0d}
+.card .buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.meta{margin-top:8px;font-size:.85rem;word-break:break-word}
+details{padding:.82rem 0;border-bottom:1px solid var(--line)}
+summary{font-weight:650;cursor:pointer}
+.aside{padding:24px;background:#e6e8fe;border-radius:16px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.aside h3{margin:8px 0 12px;font-size:1.5rem}
+.aside p{color:#363e66;font-size:.94rem}
+.aside .label{color:var(--blue)}
+#compare{margin:35px 0 20px}
+#compare>p{margin-top:.5rem;color:var(--sub)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:white;margin:16px 0}
+table{width:100%;border-collapse:collapse;min-width:620px}
+td,th{text-align:center;padding:11px 6px;border-bottom:1px solid #e6e6e6;font-variant-numeric:tabular-nums;width:12%}
+td:first-child,th:first-child{text-align:left;padding-left:18px;width:40%}
+thead{background:#edede9}
+th{font-size:.89rem}
+tbody th{font-weight:550}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.chip{display:inline-block;font-size:.88rem;font-weight:700;border-radius:7px;min-width:32px;line-height:28px}
+.c0{background:#fae3da;color:#802c16}.c1{background:#f9edcf;color:#7a4918}.c2{background:#e2ecfe;color:#213e89}.c3{background:#d7f0e2;color:#035538}
+.reviewpanel{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:white}
+.reviewpanel p{font-size:.9rem;color:var(--sub);margin:7px 0 15px}
+#hint.pending,#pending{color:#87410c;font-weight:600}
+#pending{font-size:.9rem}
+#rating .attention{background:#ffefcf;box-shadow:0 0 0 6px #ffefcf;border-radius:6px}
+label{font-weight:630;display:block}
+textarea,select{margin-top:8px;display:block;border:1px solid #c8cbd1;border-radius:8px;background:white;color:var(--ink);padding:11px 12px;width:100%;font:inherit}
+textarea{resize:vertical;min-height:65px}
+footer{padding:15px 0 42px;color:var(--sub);font-size:.87rem}
+dialog{padding:0;border-radius:19px;border:1px solid var(--line);width:min(700px,94%);max-height:92dvh;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#1016279c;backdrop-filter:blur(4px)}
+.top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;background:#fff;z-index:2;padding:16px 25px}
+.top{top:0;border-bottom:1px solid #e3e3e1}
+.bottom{bottom:0;border-top:1px solid var(--line)}
+.top button.flat{font-size:1.4rem;line-height:1;padding:6px 12px}
+.inner{padding:18px 25px 22px}
+#intro p{font-size:1.12rem;line-height:1.62}
+.subtle{font-size:.87rem;color:var(--sub)}
+.scale{padding:12px 14px;border-radius:10px;background:var(--light);color:#333d74;font-size:.89rem}
+.criteria{padding:16px 0 10px;border-bottom:1px solid #e6e6e6}
+.criterion{display:flex;justify-content:space-between;gap:18px;align-items:center}
+.criterion strong{font-size:1rem}
+.criterion p{font-size:.88rem;color:var(--sub);margin-top:3px}
+.buttons4{display:flex;gap:6px}
+.buttons4 button{min-width:42px;height:42px;padding:0 10px}
+button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.description{color:#2c3c9f;font-size:.85rem;margin:10px 0 0;min-height:1.45em}
+.choice{padding:17px 0;flex-wrap:wrap}
+.first{display:inline-block;margin-top:14px;font-size:.88rem;color:#3542ad;text-underline-offset:3px}
+.roundnote{margin-top:14px;color:var(--sub);font-size:.87rem}
+#follow{border-top:1px solid var(--line);margin:14px 0;padding-top:12px}
+#follow p{font-size:.93rem;margin:5px 0 12px;color:#444d5e}
+#follow .buttons4{flex-wrap:wrap;margin:7px 0 0}
+.skip{display:flex;align-items:center;gap:7px;font-size:.9rem;color:var(--sub);font-weight:500;margin:14px 0 0}
+.skip input{width:17px;height:17px;accent-color:var(--blue)}
+#decision p{padding:15px 0 0}
+@media(max-width:980px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:27px}.hero p{max-width:65%}}
+@media(max-width:650px){.hero{margin:18px 0;padding:24px 20px}.hero p{max-width:100%;font-size:.93rem}.hero svg{display:none}.reviewpanel,#cards{grid-template-columns:1fr}.wordmark{font-size:.95rem;gap:7px}.brand{width:26px}.bar{min-height:60px}.actions{gap:4px;flex-direction:column-reverse;align-items:flex-end}.actions button{min-height:24px;padding:4px 8px}#saved{font-size:.68rem}#steps i{width:11px}.progress{gap:6px;font-size:.73rem}h2{font-size:1.22rem}.criterion{align-items:flex-start;flex-direction:column;gap:10px}.inner,.top,.bottom{padding:14px 16px}.bottom .subtle{font-size:.8rem}#cards{gap:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="wordmark"><svg class="brand" viewBox="0 0 32 32" aria-hidden="true"><path fill="#3542ce" d="M1 1h14v14H1zm0 16h14v14H1zm16 0h14v14H17z"/><path fill="#ef864a" d="M20 0h9v3h3v9h-3v3h-9v-3h-3V3h3z"/></svg>Spieltest <span class="small" id="blind">Blind</span></div>
+<div class="actions"><span id="saved" role="status">Laden …</span><button id="export" disabled>Urteile exportieren ↓</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<svg viewBox="0 0 454 265" aria-hidden="true">
+<defs><g id="unit"><rect x="1" y="6" width="43" height="43" rx="6" fill="#060b17"/><rect x="1" y="1" width="43" height="43" rx="6" fill="currentColor"/><path d="M7 16V9Q7 7 9 7H36" stroke="#fff" opacity=".4" stroke-width="4" fill="none"/></g>
+<path id="glint" fill="#ffe996" d="M0 -14h5v9h9v6H5v9h-6V1h-9v-6h9v-9z"/></defs>
+<g color="#879aff" transform="translate(95 197) rotate(-13)"><use href="#unit"/><use href="#unit" x="48"/><use href="#unit" x="96"/><use href="#unit" x="144"/><use href="#unit" x="96" y="-48"/></g>
+<g color="#59d3ba" transform="translate(298 115) rotate(13)"><use href="#unit"/><use href="#unit" y="48"/><use href="#unit" x="48" y="48"/><use href="#unit" x="96" y="48"/><use href="#unit" x="96"/></g>
+<g color="#ff9d67" transform="translate(165 0) rotate(11)"><use href="#unit"/><use href="#unit" x="48"/><use href="#unit" x="48" y="48"/></g>
+<use href="#glint" x="107" y="109"/><use href="#glint" x="368" y="57"/><use href="#glint" x="272" y="240"/>
+</svg>
+<div class="label">Fallblöcke · 01</div>
+<h1>Fünf Modelle, ein Auftrag.</h1>
+<p>Öffne jedes Spiel in einem eigenen Tab. Komm nach der Runde hierher zurück und halte deinen Eindruck fest.</p>
+<button id="brief">Originalauftrag lesen</button>
+</section>
+<section>
+<div class="row"><h2>Deine Spielauswahl</h2><div class="progress"><div id="steps"></div><span id="count"></span></div></div>
+<div id="cards"></div>
+</section>
+<section id="compare"><h2>Dein Vergleich</h2>
+<p>Jede Zeile steht für sich. Welches Spiel du wieder spielen würdest, entscheidest du selbst.</p>
+<div class="tablewrap"><table id="matrix"></table></div>
+<div class="reviewpanel"><div><label for="favorite">Welches Spiel ist dein Favorit?</label><select id="favorite"><option value="">Noch offen</option></select>
+<p id="hint" role="status">Bewerte alle abgegebenen Spiele und wähle deinen Favoriten. Auch ein Gleichstand ist möglich.</p>
+<button id="next" aria-describedby="hint" hidden></button>
+<button class="solid" id="reveal" aria-describedby="hint" disabled>Modelle aufdecken</button></div>
+<div><label for="overall">Was macht für dich den Unterschied? <span class="subtle">Optional</span></label>
+<textarea id="overall" maxlength="4000" rows="5" placeholder="Warum würdest du genau dieses Spiel noch einmal öffnen?"></textarea></div></div>
+</section>
+<footer>Die Urteile werden lokal im Studienordner gespeichert. Der Export enthält vor der Auflösung keine Modellnamen.</footer>
+</main>
+<dialog id="intro"><div class="top"><h2>Der Auftrag</h2><button class="flat" data-close aria-label="Schließen">×</button></div><div class="inner"><p id="prompt"></p></div></dialog>
+<dialog id="decision"><div class="inner"><h2>Wer hat welches Spiel gebaut?</h2>
+<p>Deine Blindurteile werden jetzt festgeschrieben. Danach siehst du die Modellnamen und die Laufzeiten. Die Spiele bleiben spielbar.</p></div>
+<div class="bottom"><button data-close>Zurück</button><button id="confirm" class="solid">Auflösen</button></div></dialog>
+<dialog id="rating">
+<div class="top"><h2 id="title"></h2><button class="flat" data-close aria-label="Schließen">×</button></div>
+<div class="inner">
+<div class="scale">0 · verfehlt &nbsp; 1 · teilweise &nbsp; 2 · gelungen &nbsp; 3 · besonders gut</div>
+<label class="skip"><input type="checkbox" id="skip">Nicht spielbar, keine Einzelnoten vergeben</label>
+<div id="scores"></div>
+<div id="follow" hidden></div>
+<label for="note">Dein Eindruck <span class="subtle">Optional</span></label>
+<textarea id="note" rows="3" maxlength="4000" placeholder="Was war besonders gelungen? Wo hat es gehakt?"></textarea>
+</div>
+<div class="bottom"><div><div id="pending" role="status"></div><span id="ratingStatus" role="status" class="subtle"></span></div><button id="done" class="solid" data-close>Fertig</button></div>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,cls='',text='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+const buttons=(parent,items,value,change,describe)=>{
+ const box=el('div','buttons4');
+ for(const [k,txt] of items){
+  const b=el('button','',txt);b.setAttribute('aria-pressed',String(k===value));
+  if(describe){b.title=describe(k);b.setAttribute('aria-label',txt+' · '+b.title)}
+  b.disabled=!!state.revealed;
+  b.onclick=()=>{change(k);for(let x of box.children)x.setAttribute('aria-pressed',String(b===x))};
+  box.append(b)
+ }
+ parent.append(box);return box
+};
+let state, sheet, slots, current, dirty=false, sending=null, issue=false;
+const again=[['yes','Ja'],['maybe','Vielleicht'],['no','Nein']];
+const addressed=[['yes','Ja'],['part','Teilweise'],['no','Nein'],['unclear','Unklar']];
+function gaps(v){
+ if(v.unplayable)return [];
+ const fields=state.criteria.filter(c=>!Number.isInteger(v.scores[c.key]));
+ if(!v.again)fields.push({key:'again',title:'Noch eine Runde?'});
+ return fields
+}
+const complete=v=>!gaps(v).length;
+const count=()=>slots.filter(k=>complete(sheet.votes[k])).length;
+const changed=v=>Object.keys(v.scores).length||v.again||v.note||v.addressed;
+const valid=()=>count()===slots.length-state.missing.length&&sheet.favorite&&!state.missing.includes(sheet.favorite)&&!sheet.votes[sheet.favorite]?.unplayable;
+function feedback(text,warn=false){
+ $('saved').textContent=text;$('saved').classList.toggle('warn',warn);
+ if(current)$('ratingStatus').textContent=text
+}
+async function send(path){
+ const reply=await fetch(path,{method:"POST",headers:{"X-Review":state.token,"Content-Type":"application/json"},
+     body:JSON.stringify({revision:state.revision,sheet})});
+ if(!reply.ok)throw Error(reply.status===409?'Neuerer Stand vorhanden. Seite neu laden.':'Speichern fehlgeschlagen.');
+ const r=await reply.json(); state.revision=r.revision;
+ if(r.revealed)state.revealed=r.revealed;
+}
+function persist(){
+ if(state.revealed)return;
+ dirty=true;
+ feedback('Speichert …');
+ if(!sending)sending=(async()=>{
+  while(dirty){dirty=false;await send('/save')}
+  issue=false;feedback('Lokal gespeichert')
+ })().catch(e=>{issue=true;feedback(e.message||'Verbindung fehlgeschlagen',true)}).finally(()=>{sending=null;refresh()});
+}
+function updated(){
+ if(sheet.votes[sheet.favorite]?.unplayable){sheet.favorite='';$('favorite').value=''}
+ refresh();persist()
+}
+function ratingProgress(){
+ if(!current)return;
+ const open=gaps(sheet.votes[current]);
+ $('pending').textContent=open.length===1?'Noch offen · „'+open[0].title+'“':open.length?open.length+' Angaben fehlen noch':'';
+ $('done').textContent=open.length?'Später ergänzen':'Fertig';
+ for(const field of $('scores').querySelectorAll('.attention')){
+  if(!open.some(c=>c.key===field.dataset.field))field.classList.remove('attention')
+ }
+}
+function nextStep(){
+ const open=slots.filter(k=>state.urls[k]&&!complete(sheet.votes[k]));
+ const hint=$('hint'),next=$('next'),ready=valid();
+ next.hidden=!!state.revealed||!!ready||issue;
+ $('reveal').disabled=!!sending||issue||!ready;
+ $('reveal').hidden=!!state.revealed||!ready||issue;
+ hint.classList.toggle('pending',!state.revealed&&(issue||(!ready&&(!!sheet.favorite||count()>0))));
+ if(state.revealed)return;
+ if(issue){hint.textContent=$('saved').textContent;return}
+ if(open.length){
+  const k=open[0],fields=gaps(sheet.votes[k]);
+  hint.textContent=open.length>1?'Noch offen sind die Spiele '+open.join(', ')+'.':
+    fields.length===1?'Bei Spiel '+k+' fehlt noch die Angabe „'+fields[0].title+'“.':
+    'Bei Spiel '+k+' fehlen noch '+fields.length+' Angaben.';
+  next.textContent='Spiel '+k+' ergänzen';
+  next.onclick=()=>rate(k,true)
+ }else if(!ready){
+  hint.textContent='Wähle noch einen Favoriten, einen Gleichstand oder „Keines überzeugt mich“.';
+  next.textContent='Zur Auswahl';
+  next.onclick=()=>$('favorite').focus()
+ }else hint.textContent=sending?'Deine letzten Angaben werden gespeichert …':'Alles ausgefüllt. Du kannst jetzt die Modelle aufdecken.'
+}
+function refresh(){
+ const n=count();
+ $('count').textContent=n+' von '+(slots.length-state.missing.length)+' bewertet';
+ $('steps').replaceChildren(...slots.filter(k=>state.urls[k]).map(k=>el('i',complete(sheet.votes[k])?'done':'')));
+ for(const k of slots){
+  const v=sheet.votes[k];
+  const badge=$('badge'+k);
+  badge.textContent=!state.urls[k]?'Keine Abgabe':v.unplayable?'Nicht spielbar':complete(v)?'Bewertet':changed(v)?'Begonnen':'Offen';
+  badge.className='badge '+(complete(v)?'ready':changed(v)?'part':'');
+  $('score'+k).textContent=state.revealed?'Urteil lesen':changed(v)||complete(v)?'Bearbeiten':'Bewerten';
+  if(state.revealed){
+   const info=state.revealed[k],minutes=Math.floor(info.seconds/60);
+   const statuses={delivered:'Abgegeben',guard:'Schutzstopp',limit:'Zeitlimit',technical:'Technischer Abbruch',missing:'Keine Abgabe',unchanged:'Unverändert'};
+   $('meta'+k).textContent=info.model+' · '+(statuses[info.status]||info.status)+' · '+minutes+' min '+String(info.seconds%60).padStart(2,'0')+' s · '+info.checks+' Browsertests';
+   if(state.followup&&info.mode==='revision'&&state.urls[k]&&!info.changed&&info.status!=='unchanged')$('meta'+k).textContent+=' · Datei unverändert';
+   $('meta'+k).hidden=false
+  }
+  $('favorite').querySelector('[value="'+k+'"]').disabled=!state.urls[k]||v.unplayable
+ }
+ const row=(heading,fn)=>{
+   let r=el('tr');r.append(el('th','',heading));for(const k of slots){
+    const val=fn(k,sheet.votes[k]),td=el('td');
+    if(typeof val==='number')td.append(el('span','chip c'+val,val));
+    else td.textContent=val??'–';
+    r.append(td)
+   }return r
+ };
+ const head=el('thead'),body=el('tbody');
+ head.append(row('Kriterium',k=>'Spiel '+k+(sheet.favorite===k?' ★':'')));
+ for(const c of state.criteria)body.append(row(c.title,(_,v)=>v.unplayable?'–':v.scores[c.key]));
+ body.append(row('Noch eine Runde?',(k,v)=>!state.urls[k]?'Keine Abgabe':v.unplayable?'Ausfall':again.find(x=>x[0]===v.again)?.[1]));
+ if(state.followup)body.append(row('Feedback umgesetzt?',(k,v)=>!state.before[k]?'Entfällt':addressed.find(x=>x[0]===v.addressed)?.[1]));
+ $('matrix').replaceChildren(head,body);
+ ratingProgress();nextStep();
+ if(state.revealed){
+   $('hint').textContent='Deine Urteile sind festgeschrieben. Die Modelle stehen bei den Spielen.';
+   $('blind').textContent='Aufgelöst';
+   $('favorite').disabled=$('overall').disabled=true
+ }
+}
+function cards(){
+ for(const k of slots){
+  const card=el('article','card');
+  function link(cls,label){
+    let a=el('a',cls,label);a.href=state.urls[k];a.target='_blank';a.rel='noopener noreferrer';
+    a.setAttribute('aria-label','Spiel '+k+' in neuem Tab öffnen');return a
+  }
+  const preview=state.urls[k]?link('thumb',''):el('div','thumb absent');
+  if(state.urls[k]){
+   const img=el('img');
+   img.alt='Vorschau Spiel '+k;
+   img.onerror=()=>img.replaceWith(el('div','no','Keine Vorschau verfügbar'));
+   img.src='/'+k+'.png';
+   const overlay=el('div','overlay');overlay.append(el('b','','Spielen ↗'));
+   preview.append(img,overlay);
+  }else preview.append(el('div','no','Keine Spieldatei vorhanden'));
+  const content=el('div','content'),r=el('div','row'),badge=el('span','badge');badge.id='badge'+k;
+  r.append(el('h3','','Spiel '+k),badge);
+  const meta=el('div','meta');meta.id='meta'+k;meta.hidden=true;
+  const actions=el('div','buttons'),button=el('button');button.id='score'+k;
+  button.onclick=()=>rate(k);actions.append(button);
+  if(state.urls[k])actions.prepend(link('play',state.followup&&state.before[k]?'Neu spielen ↗':'Spielen ↗'));
+  else{button.hidden=true;actions.append(el('p','subtle','Hier ist keine Bewertung nötig.'))}
+  content.append(r,meta,actions);
+  if(state.followup){
+   if(state.before[k]){
+    const first=link('first','Erste Fassung öffnen ↗');first.href=state.before[k];
+    first.setAttribute('aria-label','Erste Fassung von Spiel '+k+' in neuem Tab öffnen');content.append(first)
+   }else content.append(el('p','roundnote','Sonderfall · In Runde 1 gab es keine Abgabe.'))
+  }
+  card.append(preview,content);$('cards').append(card)
+ }
+ const aside=el('aside','aside'),intro=el('div');
+ intro.append(el('span','label','Dein Urteil'),el('h3','','Vertraut und trotzdem neu?'),
+ el('p','','Achte zuerst auf das Spielgefühl. Bewerte danach getrennt, wie treu die Mechanik dem Vorbild bleibt und ob neue Ideen das Spiel wirklich verbessern.'));
+ const b=el('button','','Zum Vergleich ↓');b.onclick=()=>$('compare').scrollIntoView();
+ if(state.followup){
+  intro.querySelector('h3').textContent='Was hat sich verändert?';
+  intro.querySelector('p').textContent='Spiele zuerst die neue Fassung. Du kannst die alte daneben öffnen. Beim Bewerten siehst du deinen ursprünglichen Kommentar. Hat die Änderung beim Spielen geholfen?'
+ }
+ aside.append(intro,b);$('cards').append(aside);
+}
+function rate(k,focusGap=false){
+ current=k;const v=sheet.votes[k],locked=!!state.revealed;
+ $('title').textContent='Spiel '+k+(locked?' · Dein Urteil':' bewerten');
+ $('note').value=v.note;$('skip').checked=v.unplayable;$('scores').hidden=v.unplayable;
+ $('skip').disabled=$('note').disabled=locked;
+ $('ratingStatus').textContent=locked?'Urteil abgeschlossen':$('saved').textContent;
+ const follow=$('follow'),previous=state.previous?.[k];
+ follow.replaceChildren();follow.hidden=!previous;
+ if(previous){
+  follow.append(el('strong','','Dein Kommentar aus Runde 1'),el('p','',previous.note),
+    el('strong','','Wurde dein Feedback umgesetzt? '),el('span','subtle','Optional'));
+  buttons(follow,addressed,v.addressed,n=>{v.addressed=n;updated()});
+ }
+ $('scores').replaceChildren();
+ for(const c of state.criteria){
+  const group=el('section','criteria'),r=el('div','criterion'),title=el('div');
+  group.dataset.field=c.key;
+  title.append(el('strong','',c.title),el('p','',c.question));r.append(title);
+  const explanation=el('p','description');
+  const describe=i=>c.anchors[i]||'';
+  const update=()=>explanation.textContent=describe(v.scores[c.key])||'Wähle eine Stufe.';
+  const box=buttons(r,[0,1,2,3].map(n=>[n,String(n)]),v.scores[c.key],n=>{v.scores[c.key]=n;update();updated()},describe);
+  [...box.children].forEach((b,n)=>{
+   b.onmouseenter=b.onfocus=()=>explanation.textContent=describe(n);
+   b.onblur=b.onmouseleave=update
+  });
+  group.append(r,explanation);$('scores').append(group);update();
+ }
+ const r=el('div','criterion choice');r.dataset.field='again';r.append(el('strong','','Noch eine Runde?'));
+ buttons(r,again,v.again,n=>{v.again=n;updated()});
+ $('scores').append(r);
+ ratingProgress();
+ $('rating').showModal();$('rating').scrollTop=0;
+ if(focusGap&&!locked){
+  const missing=gaps(v)[0];
+  const target=[...$('scores').children].find(field=>field.dataset.field===missing?.key);
+  if(target){
+   target.classList.add('attention');
+   target.tabIndex=-1;
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'center'})
+  }
+ }
+}
+$('skip').onchange=e=>{sheet.votes[current].unplayable=e.target.checked;$('scores').hidden=e.target.checked;updated()};
+$('note').oninput=e=>{sheet.votes[current].note=e.target.value;updated()};
+$('favorite').onchange=e=>{sheet.favorite=e.target.value;updated()};
+$('overall').oninput=e=>{sheet.overall=e.target.value;updated()};
+$('brief').onclick=()=>$('intro').showModal();
+$('rating').onclose=()=>{current=null};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('reveal').onclick=()=>$('decision').showModal();
+$('confirm').onclick=async()=>{
+ $('confirm').disabled=true;
+ try{
+  if(sending)await sending;
+  if(!valid()||issue)throw Error('Bitte erst alle Urteile speichern.');
+  await send('/reveal');$('decision').close();refresh();feedback('Urteile gesichert');
+  $('cards').scrollIntoView()
+ }catch(e){$('decision').close();feedback(e.message,true)}
+ finally{$('confirm').disabled=false}
+};
+$('export').onclick=()=>{
+ const link=el('a');const content={sheet,missing:state.missing,criteria:state.criteria,models:state.revealed};
+ if(state.followup)content.previous=state.previous;
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
+ link.download=(state.followup?'Spieltest-Runde-2':'Spieltest')+(state.revealed?'-mit-Modellen.json':'.json');link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+addEventListener('beforeunload',e=>{if(sending||issue){e.preventDefault();e.returnValue=''}});
+async function load(){
+ state=await (await fetch('/state')).json();sheet=state.sheet;slots=Object.keys(sheet.votes).sort();
+ if(state.followup){
+  document.title='Spieltest · Zweite Runde';
+  $('blind').textContent='Runde 2';
+  document.querySelector('.hero .label').textContent='Fallblöcke · 02';
+  document.querySelector('h1').textContent='Die zweite Runde';
+  document.querySelector('.hero p').textContent='Dein Feedback, 30 Minuten pro Modell. Die Buchstaben bleiben gleich. Bewerte nur die aktuelle Fassung.';
+  document.querySelector('#decision p').textContent='Deine Urteile zur zweiten Runde werden gespeichert und gesperrt. Danach siehst du die Modelle, Laufzeiten und den Status der Abgaben.';
+ }
+ $('prompt').textContent=state.prompt;
+ for(const k of slots)$('favorite').add(new Option('Spiel '+k,k));
+ $('favorite').add(new Option('Gleichstand','tie'));$('favorite').add(new Option('Keines überzeugt mich','none'));
+ $('favorite').value=sheet.favorite;$('overall').value=sheet.overall;
+ cards();refresh();feedback(state.revealed?'Urteile gesichert':'Lokale Speicherung aktiv');$('export').disabled=false
+ if(location.hash==='#offen'&&!$('next').hidden)$('next').click()
+}
+load().catch(()=>feedback('Spieltest bitte über Spieltest.command öffnen.',true));
+</script>
+</body></html>

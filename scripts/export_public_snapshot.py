@@ -36,6 +36,13 @@ PUBLIC_PREFIXES = (
 )
 
 PUBLIC_DOCS = {
+    "docs/cascade-3-suite-v0.1.md",
+    "docs/cascade-3-vibe-probe-v0.1.md",
+    "docs/chess-coach-research-20261223.bib",
+    "docs/chess-coach-research-20261223.md",
+    "docs/muse-glimmer-1.5-suite-v0.1.md",
+    "docs/qwen4-suite-v0.1.md",
+    "docs/text-use-review-v0.1.md",
     "docs/ripple-suite-v0.1.md",
     "docs/mistral-technical-qualification-v0.1.md",
     "docs/mistral-suite-v0.1.md",
@@ -82,8 +89,13 @@ PRIVATE_EXACT_PATHS = {
     "tasks/studies/practical-profile-calibration-v0.1.draft.json",
 }
 
-# Research drafts contain literal owner decisions and private run bindings.
-PRIVATE_RESEARCH_PREFIXES = ("tasks/workflow-drafts/",)
+# Keep owner-bound drafts and the sensitive prompt study in the research tree.
+PRIVATE_RESEARCH_PREFIXES = (
+    "tasks/workflow-drafts/",
+    "tasks/refusal/",
+    "local_llm_benchmark/refusal_",
+    "tests/test_refusal_",
+)
 
 PRIVATE_RUNTIME_PREFIXES = (
     "integrations/.python/",

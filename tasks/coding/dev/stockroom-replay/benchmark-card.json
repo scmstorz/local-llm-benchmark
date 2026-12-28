@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "card_version": "1.0.0",
+  "case_id": "coding.dev.stockroom-replay",
+  "case_version": "1.0.0",
+  "track": "A",
+  "task_family": "bug_fixing",
+  "title": "Repair stock import replay",
+  "evaluation_goal": "Identify independent state, delivery and pagination faults under a service contract with lost acknowledgements.",
+  "pre_run_task_features": [
+    "incident_diagnosis",
+    "durable_checkpoint_migration",
+    "replay_after_partial_failure",
+    "shared_namespaces"
+  ],
+  "public_tests": 5,
+  "hidden_tests": 12,
+  "verification_layers": [
+    "scope_integrity",
+    "public_tests",
+    "hidden_acceptance_tests"
+  ],
+  "primary_outcome": {
+    "name": "verified_success",
+    "type": "boolean",
+    "quality_scale_maximum": null
+  },
+  "provenance": {
+    "origin": "original_synthetic_fixture",
+    "language": "Python 3.11+ standard library",
+    "status": "development_case",
+    "harness_admission": false,
+    "track_b_requires": "valid harness termination plus all verification layers"
+  }
+}

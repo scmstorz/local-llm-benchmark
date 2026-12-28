@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from local_llm_benchmark.runner import sha256_file
+from tests.track_b_history import qualified_file
 
 
 QUALIFICATION_PATH = Path(
@@ -25,7 +26,7 @@ class MiniV03QualificationTests(unittest.TestCase):
             qualification["qualification_evidence"]["live_ollama_requests"], 0
         )
         for artifact in qualification["artifacts"]:
-            path = Path(artifact["path"])
+            path = qualified_file(artifact["path"])
             self.assertTrue(path.is_file(), artifact["path"])
             self.assertEqual(sha256_file(path), artifact["sha256"], artifact["path"])
 

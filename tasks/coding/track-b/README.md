@@ -4,6 +4,10 @@ Track B evaluates the same coding tasks inside agent systems. It changes the
 harness from Track A while keeping the task fixture and strongest available
 deterministic verifier fixed.
 
+The [repository task extension](repository-cases-v0.1.md) has three new
+offline-verified cases. Its [case registry](repository-cases-v0.1.json) is
+separate from the qualified v0.3 subsets below.
+
 Two harness families are developed and reported separately:
 
 1. `mini-v0.3`, a project-owned time-first loop with a schema-constrained JSON
@@ -14,7 +18,9 @@ Two harness families are developed and reported separately:
 `mini-v0.2` and `pi-v0.2` remain immutable historical harnesses. Their adapters,
 protocols and results are not rewritten by v0.3.
 
-OpenCode is a third candidate, not a third qualified family. Its
+The separate [OpenCode 1.19.0 integration](../../../integrations/opencode/README.md)
+has [offline qualification results](../../../reports/coding/opencode-offline-v0.1.json).
+The following describes the earlier plan for OpenCode 1.18.26. Its
 [`v0.1 qualification card`](opencode-qualification-card-v0.1.json) pins the
 candidate package metadata and defines five gates: package/CLI locking,
 isolated no-inference configuration, event and hidden-model-call attribution,

@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from local_llm_benchmark.runner import sha256_file
+from tests.track_b_history import qualified_file
 
 
 QUALIFICATION_PATH = Path(
@@ -35,7 +36,7 @@ class PiV03QualificationTests(unittest.TestCase):
             all(case["passed"] for case in record["seatbelt_evidence"]["cases"])
         )
         for artifact in record["frozen_artifact_hashes"]:
-            path = repo_root / artifact["path"]
+            path = qualified_file(artifact["path"])
             self.assertTrue(path.is_file(), artifact["path"])
             self.assertEqual(
                 sha256_file(path), artifact["sha256"], artifact["path"]

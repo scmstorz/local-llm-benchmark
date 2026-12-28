@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "card_version": "1.0.0",
+  "case_id": "coding.dev.evidence-release",
+  "case_version": "1.0.0",
+  "track": "A",
+  "task_family": "feature_implementation",
+  "title": "Publish a grounded dossier",
+  "evaluation_goal": "Resolve versioned notes and publish deterministic, grounded proofs despite aliases, cycles and withdrawals.",
+  "pre_run_task_features": [
+    "temporal_selection",
+    "fixed_point",
+    "cyclic_aliases",
+    "proof_traversal"
+  ],
+  "public_tests": 4,
+  "hidden_tests": 10,
+  "verification_layers": [
+    "scope_integrity",
+    "public_tests",
+    "hidden_acceptance_tests"
+  ],
+  "primary_outcome": {
+    "name": "verified_success",
+    "type": "boolean",
+    "quality_scale_maximum": null
+  },
+  "provenance": {
+    "origin": "original_synthetic_fixture",
+    "language": "Python 3.11+ standard library",
+    "status": "development_case",
+    "harness_admission": false,
+    "track_b_requires": "valid harness termination plus all verification layers"
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "study": "chess-queen-pilot-v0.1",
+  "date": "2026-12-23",
+  "model": "princeton-nlp/queen_pawn-8",
+  "port": "fmhall/queen",
+  "profile": {
+    "port": "8bbc889c210f07e91d48563a0fea89446101cad9",
+    "release": "5027687fac08b64b2403b13aca5b198e68294fe9",
+    "backend": "mlx",
+    "seed": 20260823,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_tokens": 2048
+  },
+  "prompt_templates": {
+    "standard": "Analyze the position carefully and find the best move for player.",
+    "A": "What would White achieve by playing a4 here? Explain the purpose of this move to a beginner using concrete features of this position.",
+    "R": "Should White castle queenside (O-O-O) or kingside (O-O) here? Compare both moves and explain the key difference to a beginner using concrete features of this position.",
+    "N": "Should White play Nxd4, capturing the knight on d4 with the knight from f3? Explain why or why not to a beginner, including Black's concrete reply."
+  },
+  "plan_sha256": "28bd6ad92ee9eb27af5322b38141c0c2aa8b357c4679928e63ff14dc1500218c",
+  "control": {
+    "engine": "Stockfish 18",
+    "side": "white",
+    "unit": "centipawn",
+    "threads": 1,
+    "hash_mb": 64,
+    "unrestricted_nodes": 1500000,
+    "forced_nodes_each": 900000,
+    "chess": "1.11.2"
+  },
+  "cases": {
+    "A1": {
+      "question_type": "A",
+      "source": "candidates50-004",
+      "game_id": 1,
+      "seed": 498079895,
+      "unrestricted": "Nbd2",
+      "forced_cp": {
+        "a4": 23,
+        "Nbd2": 24
+      },
+      "standard": {
+        "move": "Nbd2",
+        "legal_main_line_plies": 5,
+        "legal_candidates": 3,
+        "tokens": 597,
+        "generation_seconds": 11.185,
+        "process_seconds": 18.729
+      },
+      "why": {
+        "move": "Nbd2",
+        "legal_main_line_plies": 7,
+        "legal_candidates": 3,
+        "tokens": 653,
+        "generation_seconds": 11.264,
+        "process_seconds": 17.352
+      }
+    },
+    "A2": {
+      "question_type": "A",
+      "source": "candidates50-038",
+      "game_id": 2,
+      "seed": 302110897,
+      "unrestricted": "c3",
+      "forced_cp": {
+        "a4": 43,
+        "c3": 39
+      },
+      "standard": {
+        "move": "c3",
+        "legal_main_line_plies": 9,
+        "legal_candidates": 3,
+        "tokens": 680,
+        "generation_seconds": 11.702,
+        "process_seconds": 17.999
+      },
+      "why": {
+        "move": "a4",
+        "legal_main_line_plies": 8,
+        "legal_candidates": 3,
+        "tokens": 689,
+        "generation_seconds": 11.81,
+        "process_seconds": 18.003
+      }
+    },
+    "A3": {
+      "question_type": "A",
+      "source": "a4_long_term_purpose",
+      "game_id": 3,
+      "seed": 2006704898,
+      "unrestricted": "a4",
+      "forced_cp": {
+        "a4": 32,
+        "h3": 25
+      },
+      "standard": {
+        "move": "h3",
+        "legal_main_line_plies": 8,
+        "legal_candidates": 3,
+        "tokens": 613,
+        "generation_seconds": 10.522,
+        "process_seconds": 16.867
+      },
+      "why": {
+        "move": "a4",
+        "legal_main_line_plies": 9,
+        "legal_candidates": 3,
+        "tokens": 764,
+        "generation_seconds": 13.139,
+        "process_seconds": 19.551
+      }
+    },
+    "R": {
+      "question_type": "R",
+      "source": "long_castle_vs_short_castle",
+      "game_id": 4,
+      "seed": 707075788,
+      "unrestricted": "O-O-O",
+      "forced_cp": {
+        "O-O-O": 95,
+        "O-O": -74
+      },
+      "standard": {
+        "move": "O-O-O",
+        "legal_main_line_plies": 6,
+        "legal_candidates": 3,
+        "tokens": 855,
+        "generation_seconds": 14.668,
+        "process_seconds": 20.979
+      },
+      "why": {
+        "move": "O-O-O",
+        "legal_main_line_plies": 6,
+        "legal_candidates": 3,
+        "tokens": 783,
+        "generation_seconds": 13.455,
+        "process_seconds": 19.767
+      }
+    },
+    "N1": {
+      "question_type": "N",
+      "source": "modern-defense",
+      "game_id": 5,
+      "seed": 1711183111,
+      "unrestricted": "Be3",
+      "forced_cp": {
+        "Be3": 37,
+        "Be2": 24,
+        "Nxd4": -461
+      },
+      "standard": {
+        "move": "Be2",
+        "legal_main_line_plies": 10,
+        "legal_candidates": 3,
+        "tokens": 687,
+        "generation_seconds": 11.792,
+        "process_seconds": 18.064
+      },
+      "why": {
+        "move": "Be2",
+        "legal_main_line_plies": 12,
+        "legal_candidates": 3,
+        "tokens": 700,
+        "generation_seconds": 12.061,
+        "process_seconds": 18.343
+      }
+    },
+    "N2": {
+      "question_type": "N",
+      "source": "modern-defense-Be2",
+      "game_id": 5,
+      "seed": 1711183111,
+      "unrestricted": "Nxd4",
+      "forced_cp": {
+        "Nxd4": 477
+      },
+      "standard": {
+        "move": "Nxd4",
+        "legal_main_line_plies": 12,
+        "legal_candidates": 3,
+        "tokens": 664,
+        "generation_seconds": 11.41,
+        "process_seconds": 17.792
+      },
+      "why": {
+        "move": "Nxd4",
+        "legal_main_line_plies": 11,
+        "legal_candidates": 3,
+        "tokens": 721,
+        "generation_seconds": 12.387,
+        "process_seconds": 18.732
+      }
+    }
+  },
+  "summary": {
+    "regular_finishes": 12,
+    "legal_main_line_plies": 103,
+    "legal_candidates": 36,
+    "matches": {
+      "standard": 4,
+      "why": 4
+    },
+    "median_generation_seconds": 11.801,
+    "median_process_seconds": 18.203
+  }
+}

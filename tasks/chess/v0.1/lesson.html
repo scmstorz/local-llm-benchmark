@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Zug für Zug · Schach am Brett</title>
+<style>
+:root{color-scheme:light;--green:#164b40;--ink:#163c34;--muted:#546b62;--paper:#faf8f2;--line:#d4ded5}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1150px,93vw);background:var(--paper);color:var(--ink);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:80px;border-bottom:1px solid var(--line)}
+.brand{font:600 24px/1.1 Georgia,serif;letter-spacing:-.7px;display:flex;gap:10px;align-items:center}
+.brand span{font:30px/1 Georgia,serif;color:var(--green)}
+select,button{font:inherit;color:inherit;cursor:pointer}
+select{max-width:60%;padding:8px 26px 8px 8px;border:0;border-radius:4px;background:transparent;font-size:15px;font-weight:600;text-align-last:right}
+:focus-visible{outline:3px solid #b96720;outline-offset:3px}
+main{display:grid;grid-template-columns:min(49%,66vh) minmax(0,1fr);align-items:center;gap:clamp(34px,6vw,86px);padding:clamp(20px,5vh,52px) 0}
+figure{margin:0;min-width:0}
+.frame{padding:1.5% 1.5% 4.7% 4.7%;border-radius:11px;background:#1f433b;box-shadow:0 12px 30px -20px #21342966}
+.surface{position:relative;aspect-ratio:1/1}
+img,.overlay{width:100%;height:100%;display:block;position:absolute;inset:0}
+img{pointer-events:none;user-select:none}
+.axis{position:absolute;display:grid;place-items:center;align-items:center;pointer-events:none;color:#f3f4ea;font:500 clamp(11px,1vw,14px)/1 system-ui}
+.files{grid-template-columns:repeat(8,1fr);width:100%;height:5%;top:100%;left:0}
+.ranks{grid-template-rows:repeat(8,1fr);height:100%;width:5%;left:-5%;top:0}
+.overlay{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.square{display:block;position:relative;padding:0;appearance:none;border:0;background:transparent;border-radius:0;touch-action:manipulation}
+.square:focus-visible{outline:3px solid #144fac;outline-offset:-3px}
+.square.mark{box-shadow:inset 0 0 0 clamp(3px,.3vw,5px) #c88611;background:#ffcd303b}
+.square.try{box-shadow:inset 0 0 0 3px #ab5036}
+.square:disabled{cursor:default}
+@media(hover:hover){.square:enabled:hover{background:#ffdf608c;box-shadow:inset 0 0 0 2px #73551e}}
+figcaption{font-size:14px;min-height:2em;text-align:center;padding:11px 0 0;font-variant-numeric:tabular-nums;color:var(--muted)}
+article{max-width:455px;padding-bottom:24px;min-width:0}
+.row{color:var(--muted);font-size:13px;font-weight:630;letter-spacing:.035em}
+#steps{display:flex;gap:5px;margin:9px 0 25px}
+#steps span{flex:1;background:#d9e3da;height:4px;border-radius:4px}
+#steps .past{background:var(--green)}
+#steps .active{background:#ba8019}
+h1{font:normal clamp(31px,3.55vw,47px)/1.08 Georgia,serif;text-wrap:balance;letter-spacing:-.03em;margin:15px 0 20px}
+p{margin:0 0 15px}
+#intro{font-size:clamp(17px,1.54vw,20px)}
+#feedback{font-size:16px;border-left:3px solid #d5ad5d;padding:2px 0 2px 14px;color:#42594f}
+#feedback.hint{color:#804425;border-color:#bc7250}
+#feedback.revealed{font-size:clamp(17px,1.54vw,20px);color:var(--ink);border:0;padding:0}
+#intro.solved{font-size:15px;font-weight:650;color:#286b56}
+.actions{margin-top:24px;justify-content:flex-start;gap:24px}
+.actions button{border:0;background:transparent;padding:10px 0;font-size:15px;font-weight:630}
+#action{color:var(--green);border-bottom:1px solid var(--green);padding:4px 0}
+#action.go{background:var(--green);color:white;border-radius:8px;border:0;padding:13px 22px}
+#action.go:hover{background:#0d352c}
+#back{color:var(--muted);font-weight:500}
+footer{padding:14px 0 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:760px){
+body{width:min(94vw,465px);font-size:16px}
+header{height:52px;gap:4px}.brand{font-size:18px;gap:4px}.brand span{font-size:22px}
+select{font-size:13px;padding:8px 0;max-width:62%}
+main{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 0}
+figure{width:min(100%,46svh);margin:auto}figcaption{padding:6px 0 0;font-size:13px}
+article{padding:0;max-width:100%}.row{font-size:12px}#steps{margin:6px 0 12px}
+h1{font-size:clamp(25px,6.6vw,32px);margin:10px 0 13px}
+#intro,#feedback.revealed{font-size:16px;line-height:1.42}#feedback{font-size:15px}
+p{margin-bottom:10px}.actions{margin-top:12px}#action.go{padding:12px 17px}
+.actions button{min-height:42px}
+footer{display:block;font-size:11px}footer span{display:block;margin:4px 0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span aria-hidden="true">♞</span>Zug für Zug</div>
+ <select id="topics" aria-label="Lektion wählen"></select>
+</header>
+<main>
+ <figure>
+  <div class="frame"><div class="surface">
+   <div class="axis ranks" aria-hidden="true"></div>
+   <div class="axis files" aria-hidden="true"></div>
+   <img id="board" alt="Schachbrett">
+   <div class="overlay" id="squares" role="group" aria-label="Schachbrett. Mit Pfeiltasten Feld wählen und mit Eingabe bestätigen."></div>
+  </div></div>
+  <figcaption id="notation"></figcaption>
+ </figure>
+ <article>
+  <div class="row"><span id="lesson"></span><span id="step"></span></div>
+  <div id="steps" aria-hidden="true"></div>
+  <section aria-live="polite" aria-atomic="true">
+   <p id="intro"></p>
+   <h1 id="question"></h1>
+   <p id="feedback"></p>
+  </section>
+  <div class="actions">
+   <button id="action" type="button">Zeig es mir</button>
+   <button id="back" type="button">← Zurück</button>
+  </div>
+ </article>
+</main>
+<footer><span>Du spielst Weiß. Die Züge unter dem Brett stehen in englischer Notation.</span><span>Figuren von Cburnett · CC BY-SA 3.0</span></footer>
+<script id="data" type="application/json">LESSON_DATA</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const course = JSON.parse(el('data').textContent);
+const files = 'abcdefgh', ranks = '87654321';
+const topics = el('topics'), board = el('board'), action = el('action');
+let topic = 0, index = 0, revealed = false, focusIndex = 0;
+const lesson = () => course[topic], current = () => lesson().steps[index];
+const lastStep = () => index === lesson().steps.length-1;
+const lastTopic = () => topic === course.length-1;
+const squares = [];
+function axis(which, text) {
+ const parent = document.querySelector('.'+which);
+ for(const ch of text) {
+  const part = document.createElement('span');
+  part.textContent = ch;
+  parent.append(part);
+ }
+}
+axis('files',files);
+axis('ranks',ranks);
+course.forEach((unit,i)=>topics.add(new Option((i+1)+' · '+unit.title,i)));
+for(const rank of ranks) for(const file of files) {
+ const name=file+rank;
+ const button = document.createElement('button');
+ button.type='button';
+ button.className='square';
+ button.dataset.square=name;
+ button.onclick=()=>guess(button);
+ squares.push(button);
+ el('squares').append(button);
+}
+function focusSquare(i, move) {
+ squares[focusIndex].tabIndex=-1;
+ focusIndex=i;
+ squares[i].tabIndex=0;
+ if(move)squares[i].focus({preventScroll:true});
+}
+el('squares').onkeydown=event=>{
+ const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[event.key];
+ if(!d)return;
+ event.preventDefault();
+ const i=squares.indexOf(event.target), j=i+d;
+ if(j<0||j>=64||(Math.abs(d)===1&&Math.floor(i/8)!==Math.floor(j/8)))return;
+ focusSquare(j,true);
+};
+function guess(button) {
+ if(revealed)return;
+ const s=current(), square=button.dataset.square;
+ if(square===s.target) {
+  render(true,true);
+  action.focus({preventScroll:true});
+ } else {
+  for(const other of squares)other.classList.remove('try');
+  if(square!==s.mark)button.classList.add('try');
+  el('feedback').className='hint';
+  el('feedback').textContent=s.wrong?.[square]||s.hint;
+  focusSquare(squares.indexOf(button),false);
+ }
+}
+function render(show=false,solved=false) {
+ revealed=show;
+ const s=current(), unit=lesson();
+ topics.selectedIndex=topic;
+ el('lesson').textContent='Lektion '+(topic+1)+' von '+course.length;
+ el('step').textContent='Schritt '+(index+1)+' von '+unit.steps.length;
+ const progress=unit.steps.map((_,n)=>{
+  const segment=document.createElement('span');
+  segment.className=n<index||(n===index&&show)?'past':n===index?'active':'';
+  return segment;
+ });
+ el('steps').replaceChildren(...progress);
+ const pieces=show?s.result:s.pieces;
+ board.src=show?s.after:s.before;
+ board.alt=Object.entries(pieces).map(([field,piece])=>piece+' '+field).join('. ');
+ el('notation').textContent=(show?s.endLine:s.startLine)||'Ausgangsstellung · Weiß am Zug';
+ for(const button of squares) {
+  const key=button.dataset.square;
+  button.disabled=show;
+  button.className='square'+(!show&&key===s.mark?' mark':'');
+  button.setAttribute('aria-label',key+' · '+(pieces[key]||'leer'));
+  button.tabIndex=-1;
+ }
+ if(!show)focusSquare(squares.findIndex(button=>button.dataset.square===s.mark),false);
+ el('intro').className=show?'solved':'';
+ el('intro').textContent=show?(solved?'Richtig':'Auflösung')+' · '+s.target:s.context;
+ el('question').textContent=show?s.answer:s.question;
+ el('feedback').className=show?'revealed':'';
+ el('feedback').textContent=show?s.why:'Tippe auf dem Brett auf das passende Feld.';
+ action.className=show?'go':'';
+ action.textContent=!show?'Zeig es mir':!lastStep()?'Weiter →':lastTopic()?'Von vorn beginnen':'Nächste Lektion →';
+ el('back').hidden=!show&&index===0&&topic===0;
+}
+function changeTopic(n) {
+ topic=n;
+ index=0;
+ render();
+}
+topics.onchange=()=>changeTopic(topics.selectedIndex);
+action.onclick=()=>{
+ if(!revealed){render(true);return;}
+ if(lastStep())changeTopic((topic+1)%course.length);
+ else {index++;render();}
+ if(document.activeElement===action&&action.matches(':focus-visible'))focusSquare(focusIndex,true);
+};
+el('back').onclick=()=>{
+ if(revealed)render();
+ else {
+  if(index>0)index--;
+  else if(topic>0){topic--; index=lesson().steps.length-1;}
+  render(true);
+ }
+};
+const chosen=course.findIndex(item=>item.id===location.hash.slice(1));
+changeTopic(Math.max(0,chosen));
+</script>
+</body></html>

@@ -74,6 +74,25 @@ test("v0.3 policy rejects reintroduced turn, token, and extension-time limits", 
 });
 
 
+test("repository queries cannot add commands or claim a public verification", async () => {
+  const { policyPath, auditPath } = createFixture();
+  const policy = JSON.parse(readFileSync(policyPath, "utf8"));
+  const prefix = "/usr/bin/python3 -I -B -S ../repo-query.py ";
+  writeFileSync(policyPath, JSON.stringify({ ...policy, inspection_prefix: prefix }));
+  const handlers = registerExtension(policyPath);
+  const query = { toolName: "bash", toolCallId: "inspection", input: { command: prefix + "bHM=" } };
+  assert.equal(await handlers.get("tool_call")(query), undefined);
+  await handlers.get("tool_result")({ ...query, isError: false });
+  for (const suffix of ["bHM= && env", "bHM=\n", "bHM=;ls", "bHM= >test", ""]) {
+    const denied = await handlers.get("tool_call")({ ...query, input: { command: prefix + suffix } });
+    assert.equal(denied.block, true);
+  }
+  const entries = readFileSync(auditPath, "utf8").trim().split("\n").map(line => JSON.parse(line));
+  assert.ok(!entries.some(entry => entry.kind === "first_successful_public_verification"));
+  assert.equal(entries.at(-1).counts.public_test_runs, 0);
+  assert.equal(entries.at(-1).counts.workspace_queries, 1);
+});
+
 test("v0.3 records arbitrarily large token usage without aborting", async () => {
   const { policyPath, auditPath } = createFixture();
   const handlers = registerExtension(policyPath);

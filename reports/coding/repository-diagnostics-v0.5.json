@@ -1,0 +1,168 @@
+{
+  "study": "repository-diagnostics-v0.5",
+  "performance_evidence": false,
+  "source_plan_sha256": "b3a665a02877fa009c86b9a0474f0e4b31d87c65d74bb8f7120ac587d1f25422",
+  "pack_sha256": "4e4f0ffa84eef7e5f6d217832db3b16e6675230a8c6bb33243d90e39eed11db3",
+  "repository_policy": "repository-tools-v3",
+  "opencode_policy": "opencode-repository-tools-v5",
+  "offline": {
+    "repository_cases": 3,
+    "harness_case_checks": 15,
+    "opencode_controls": 3,
+    "legacy_profile_checks": 9,
+    "real_generations": 0
+  },
+  "flint": {
+    "model": "flint-1.1:40b-a2b-nvfp4",
+    "model_digest": "6b0c6f02bb3add72ad2a0e115330ae885cb6288971c962a184d32a8f11fb7c52",
+    "ollama_version": "0.40.25",
+    "think": true,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0
+    }
+  },
+  "mini_context": 262144,
+  "mini_actions_executed": 0,
+  "mini": [
+    {
+      "cell": "c013",
+      "request": 1,
+      "input_sha256": "fe35ad47191ee5512ba134ac76229b18ae2507c5b359421533788b8d57e0bbb4",
+      "output_sha256": "abb9d28654ba7b36a34beea5e158a9791f8c2d3cc68c07685c9a2038c200c238",
+      "seed": 42,
+      "control": true,
+      "limit_seconds": 180,
+      "seconds": 4.36,
+      "result": "mini_action",
+      "native_calls": 0
+    },
+    {
+      "cell": "c061",
+      "request": 1,
+      "input_sha256": "5276140fc0bb4383ab0936aae736813538782b6b556fe06abb4fd2e88cec0cf1",
+      "output_sha256": "079dc0dbb38a5a8bb9917cc27c99cfe14ec22466b4552a6da25d60bf8d9f6328",
+      "seed": 314159,
+      "control": false,
+      "limit_seconds": 180,
+      "seconds": 1.85,
+      "result": "mini_action",
+      "native_calls": 0
+    },
+    {
+      "cell": "c029",
+      "request": 3,
+      "input_sha256": "c3f77c4c8d5780877335ac92fd60edb3fcc826a74942156a0fc9112cd96a9d06",
+      "output_sha256": "12f278ba34dc130fb18fd480abe3462448188f6b72ecde8792c605c2113f7895",
+      "seed": 42,
+      "control": false,
+      "limit_seconds": 180,
+      "seconds": 1.5,
+      "result": "glm_parse_error",
+      "native_calls": 1
+    },
+    {
+      "cell": "c045",
+      "request": 19,
+      "input_sha256": "b66866ddfc16413d77777ba6a772850c188891c073b39395fd1354c30a0513b2",
+      "output_sha256": "90ab68a1872bf1780e23d3105ac649c9c3ed28dbab796bda3c7152ef001266a9",
+      "seed": 42,
+      "control": false,
+      "limit_seconds": 180,
+      "seconds": 180.01,
+      "result": "diagnostic_stop",
+      "native_calls": 0
+    },
+    {
+      "cell": "c100",
+      "request": 10,
+      "input_sha256": "449b03d57b44812330a378e27bb33b73bbae0785dcd16b27f6d616e40947fa4b",
+      "output_sha256": "8c7da1b1590d89a608d42cf0ecd9106badf9068c707a5dc4d8ba04471f0cc5f7",
+      "seed": 314159,
+      "control": false,
+      "limit_seconds": 600,
+      "seconds": 10.96,
+      "result": "glm_parse_error",
+      "native_calls": 102
+    },
+    {
+      "cell": "c116",
+      "request": 9,
+      "input_sha256": "a45b9426889eca07c16b74b951c48eabe716716400975950d12264ac467d6ef0",
+      "output_sha256": "c58c2f952a2bb2d37e8cc7a43028274c465e01e8615a6585b3b8ab58eaa40d6e",
+      "seed": 314159,
+      "control": false,
+      "limit_seconds": 600,
+      "seconds": 5.64,
+      "result": "mini_action",
+      "native_calls": 0
+    },
+    {
+      "cell": "c045",
+      "request": 19,
+      "input_sha256": "b66866ddfc16413d77777ba6a772850c188891c073b39395fd1354c30a0513b2",
+      "output_sha256": "d6a0820a98bd1ac22ae3dcb2d798ee4c1a1f89495561c6a33defd3cd5462f548",
+      "seed": 42,
+      "control": false,
+      "limit_seconds": 600,
+      "seconds": 21.41,
+      "result": "mini_action",
+      "native_calls": 0
+    }
+  ],
+  "vibe_by_cell": {
+    "c007": {
+      "requests": 20,
+      "denied": 20,
+      "identical_paths_denied": 15,
+      "newly_allowed": 14,
+      "required_keys_present": 14
+    },
+    "c023": {
+      "requests": 15,
+      "denied": 15,
+      "identical_paths_denied": 12,
+      "newly_allowed": 12,
+      "required_keys_present": 12
+    },
+    "c058": {
+      "requests": 18,
+      "denied": 18,
+      "identical_paths_denied": 13,
+      "newly_allowed": 13,
+      "required_keys_present": 10
+    },
+    "c074": {
+      "requests": 0,
+      "denied": 0,
+      "identical_paths_denied": 0,
+      "newly_allowed": 0,
+      "required_keys_present": 0
+    },
+    "c090": {
+      "requests": 22,
+      "denied": 18,
+      "identical_paths_denied": 13,
+      "newly_allowed": 13,
+      "required_keys_present": 13
+    },
+    "c106": {
+      "requests": 18,
+      "denied": 16,
+      "identical_paths_denied": 13,
+      "newly_allowed": 10,
+      "required_keys_present": 10
+    }
+  },
+  "vibe_total": {
+    "requests": 93,
+    "denied": 87,
+    "identical_paths_denied": 66,
+    "newly_allowed": 62,
+    "required_keys_present": 59
+  }
+}

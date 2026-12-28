@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "coding.dev.agenda-recovery",
+  "case_version": "1.0.0",
+  "track": "A",
+  "task_family": "bug_fixing",
+  "task_path": "tasks/coding/dev/agenda-recovery/TASK.md",
+  "prompt": {
+    "version": "1.0.0",
+    "system_path": "tasks/coding/track-b/repository-system-v0.1.txt"
+  },
+  "fixture": {
+    "root": "tasks/coding/dev/agenda-recovery/fixture",
+    "manifest_path": "tasks/coding/dev/agenda-recovery/fixture-manifest.json",
+    "manifest_version": "1.0.0"
+  },
+  "candidate_context": {
+    "files": [
+      "docs/calendar.md",
+      "src/agenda/__init__.py",
+      "src/agenda/clock.py",
+      "src/agenda/expand.py",
+      "tests/test_agenda.py"
+    ],
+    "tools_allowed": false,
+    "browsing_allowed": false
+  },
+  "artifact_contract": {
+    "version": "1.1.0",
+    "format": "whole_file_envelope",
+    "opening_marker_template": "<<<FILE path=\"{relative_path}\">>>",
+    "closing_marker": "<<<END FILE>>>",
+    "canonical_final_newline": true,
+    "maximum_bytes": 65536,
+    "minimum_files": 1,
+    "maximum_files": 2,
+    "existing_files_only": true,
+    "allowed_path_globs": [
+      "src/agenda/clock.py",
+      "src/agenda/expand.py"
+    ],
+    "protected_path_globs": [
+      "docs/calendar.md",
+      "src/agenda/__init__.py",
+      "tests/test_agenda.py"
+    ]
+  },
+  "verification": {
+    "version": "1.0.0",
+    "public_test_command": [
+      "{python}",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "hidden_test_path": "tasks/coding/dev/agenda-recovery/verifier/hidden_tests.py",
+    "test_timeout_seconds": 30,
+    "baseline_expected": {
+      "public_tests_pass": false,
+      "hidden_tests_pass": false
+    }
+  },
+  "evaluation": {
+    "benchmark_card_path": "tasks/coding/dev/agenda-recovery/benchmark-card.json",
+    "benchmark_card_version": "1.0.0",
+    "primary_outcome": "verified_success"
+  },
+  "inference_defaults": {
+    "temperature": 0.0,
+    "seed": 42,
+    "think": false,
+    "num_ctx": 131072,
+    "num_predict": 32768,
+    "keep_alive": "5m",
+    "timeout_seconds": 3600
+  }
+}

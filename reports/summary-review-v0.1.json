@@ -1,0 +1,5696 @@
+{
+  "version": "summary-review-v0.1",
+  "themes": 3,
+  "candidates": 12,
+  "new_generations": 0,
+  "individual_reviews": 36,
+  "pair_reviews": 72,
+  "method": "3 repetitions per text, 3 per order and condition per pair. All counts in order M, Q, tie. Majority requires 4/6 per pair.",
+  "key": {
+    "M": "Muse Glimmer 1.5 xhigh",
+    "Q": "Qwen 3.8 xhigh",
+    "B": "open",
+    "C": "explicit original rubric"
+  },
+  "pairs": [
+    {
+      "pair": "MIT Sloan 1",
+      "source": "mit-sloan-ai-climate",
+      "seed": 42,
+      "old_M": 84,
+      "old_Q": 93,
+      "old_choice": "M",
+      "M": [
+        82.5,
+        85.5,
+        84
+      ],
+      "Q": [
+        77.5,
+        77.5,
+        79
+      ],
+      "median_M": 84,
+      "median_Q": 77.5,
+      "A": "M",
+      "blocks": [
+        3,
+        0,
+        0
+      ],
+      "B": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      },
+      "C": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "source": "mit-sloan-ai-climate",
+      "seed": 314159,
+      "old_M": 89,
+      "old_Q": 97,
+      "old_choice": "M",
+      "M": [
+        87,
+        89,
+        89
+      ],
+      "Q": [
+        86.5,
+        91.0,
+        91.0
+      ],
+      "median_M": 89,
+      "median_Q": 91.0,
+      "A": "Q",
+      "blocks": [
+        1,
+        2,
+        0
+      ],
+      "B": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      },
+      "C": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pair": "METR 1",
+      "source": "metr-long-software-tasks",
+      "seed": 42,
+      "old_M": 84.5,
+      "old_Q": 90.5,
+      "old_choice": "tie",
+      "M": [
+        87.5,
+        84.5,
+        81.5
+      ],
+      "Q": [
+        72.0,
+        71.5,
+        70.5
+      ],
+      "median_M": 84.5,
+      "median_Q": 71.5,
+      "A": "M",
+      "blocks": [
+        3,
+        0,
+        0
+      ],
+      "B": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      },
+      "C": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pair": "METR 2",
+      "source": "metr-long-software-tasks",
+      "seed": 314159,
+      "old_M": 92.5,
+      "old_Q": 95,
+      "old_choice": "M",
+      "M": [
+        87.5,
+        84.5,
+        89.5
+      ],
+      "Q": [
+        78.5,
+        79.0,
+        78.5
+      ],
+      "median_M": 87.5,
+      "median_Q": 78.5,
+      "A": "M",
+      "blocks": [
+        3,
+        0,
+        0
+      ],
+      "B": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      },
+      "C": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pair": "Agent Company 1",
+      "source": "the-agent-company",
+      "seed": 42,
+      "old_M": 82.5,
+      "old_Q": 91,
+      "old_choice": "M",
+      "M": [
+        81.5,
+        84.5,
+        80.5
+      ],
+      "Q": [
+        75.0,
+        78.5,
+        78.5
+      ],
+      "median_M": 81.5,
+      "median_Q": 78.5,
+      "A": "M",
+      "blocks": [
+        3,
+        0,
+        0
+      ],
+      "B": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      },
+      "C": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "pair": "Agent Company 2",
+      "source": "the-agent-company",
+      "seed": 314159,
+      "old_M": 79.0,
+      "old_Q": 93,
+      "old_choice": "M",
+      "M": [
+        83.0,
+        79.0,
+        80.0
+      ],
+      "Q": [
+        68.0,
+        68.5,
+        68.0
+      ],
+      "median_M": 80.0,
+      "median_Q": 68.0,
+      "A": "M",
+      "blocks": [
+        3,
+        0,
+        0
+      ],
+      "B": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      },
+      "C": {
+        "votes": [
+          6,
+          0,
+          0
+        ],
+        "majority": "M",
+        "M_first": [
+          3,
+          0,
+          0
+        ],
+        "Q_first": [
+          3,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "individual": [
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "score": 68.0,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 18.0,
+      "key_idea_coverage": 14.0,
+      "major": 0
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "score": 87.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 10,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 20.5,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "score": 87,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 25,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "score": 83.0,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 21.0,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "score": 78.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 23.0,
+      "key_idea_coverage": 11.5,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "score": 77.5,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 23.5,
+      "key_idea_coverage": 15,
+      "major": 1
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "score": 70.5,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 21.0,
+      "key_idea_coverage": 11.5,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "score": 79,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 25,
+      "key_idea_coverage": 15,
+      "major": 1
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "score": 68.0,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 18.0,
+      "key_idea_coverage": 14.0,
+      "major": 1
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "score": 81.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 20.5,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "score": 91.0,
+      "factual_accuracy": 20,
+      "epistemic_precision": 10,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 24.0,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "score": 78.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 20.5,
+      "key_idea_coverage": 14.0,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "score": 81.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 18.5,
+      "key_idea_coverage": 14.0,
+      "major": 0
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "score": 87.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 10,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 22.5,
+      "key_idea_coverage": 13.0,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "score": 86.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 22.5,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "score": 71.5,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 22.0,
+      "key_idea_coverage": 11.5,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "score": 77.5,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 23.5,
+      "key_idea_coverage": 15,
+      "major": 1
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "score": 79.0,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 20.0,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "score": 79.0,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 23.5,
+      "key_idea_coverage": 11.5,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "score": 78.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 20.5,
+      "key_idea_coverage": 14.0,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "score": 89,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 25,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "score": 91.0,
+      "factual_accuracy": 20,
+      "epistemic_precision": 10,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 24.0,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "score": 84.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 10,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 22.5,
+      "key_idea_coverage": 13.0,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "score": 84.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 20.5,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "score": 75.0,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 17.0,
+      "key_idea_coverage": 14.0,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "score": 82.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 23.5,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "score": 72.0,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 21.0,
+      "key_idea_coverage": 13.0,
+      "major": 0
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "score": 89.5,
+      "factual_accuracy": 25,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 22.5,
+      "key_idea_coverage": 13.0,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "score": 80.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 19.5,
+      "key_idea_coverage": 14.0,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "score": 89,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 25,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "score": 84,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 25,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "score": 78.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 23.0,
+      "key_idea_coverage": 11.5,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "score": 80.0,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 21.0,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "score": 85.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 23.5,
+      "key_idea_coverage": 15,
+      "major": 0
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "score": 68.5,
+      "factual_accuracy": 12,
+      "epistemic_precision": 7,
+      "prioritization": 7,
+      "structure_clarity": 7,
+      "compression": 3,
+      "key_fact_coverage": 18.5,
+      "key_idea_coverage": 14.0,
+      "major": 0
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "score": 84.5,
+      "factual_accuracy": 20,
+      "epistemic_precision": 7,
+      "prioritization": 10,
+      "structure_clarity": 7,
+      "compression": 5,
+      "key_fact_coverage": 20.5,
+      "key_idea_coverage": 15,
+      "major": 0
+    }
+  ],
+  "pairwise": [
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "first": "Q",
+      "choice": "M",
+      "letter": "B"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "first": "M",
+      "choice": "M",
+      "letter": "A"
+    }
+  ],
+  "issues": [
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "numeric_error",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 2",
+      "kind": "A",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": null
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "A",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": null
+    },
+    {
+      "pair": "METR 1",
+      "kind": "A",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": null
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "numeric_error",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "numeric_error",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "numeric_error",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 2,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 2",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "B",
+      "block": 3,
+      "model": "M",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "METR 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "Q"
+    },
+    {
+      "pair": "METR 2",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "Q"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "Agent Company 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "M",
+      "severity": "minor",
+      "type": "misattribution",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "other",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "major",
+      "type": "contradiction",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "certainty_inflation",
+      "first": "M"
+    },
+    {
+      "pair": "MIT Sloan 1",
+      "kind": "C",
+      "block": 1,
+      "model": "Q",
+      "severity": "minor",
+      "type": "unsupported_addition",
+      "first": "M"
+    }
+  ]
+}

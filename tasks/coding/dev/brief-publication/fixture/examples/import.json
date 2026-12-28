@@ -1,0 +1,13 @@
+{
+  "notes": [
+    {"text": "Draft only", "private": true, "cites": ["missing"]},
+    {"text": "First", "cites": ["old", "internal", "B", "A"]},
+    {"text": "Second", "cites": ["B", "A"]}
+  ],
+  "sources": {
+    "B": {"title": "Two"},
+    "internal": {"title": "Not for publication", "private": true},
+    "old": {"alias": "A"},
+    "A": {"title": "One"}
+  }
+}

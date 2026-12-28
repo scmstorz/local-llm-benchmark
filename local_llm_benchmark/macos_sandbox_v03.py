@@ -21,6 +21,7 @@ from .macos_sandbox import (
     validate_pi_seatbelt,
 )
 from .runner import RunnerError, sha256_file, utc_now, write_json
+from .repository_sandbox import DENIED_DIRS, runtime_reads
 
 
 SEATBELT_V03_PROFILE_VERSION = "pi-macos-seatbelt-v0.2"
@@ -154,11 +155,8 @@ def build_pi_v03_seatbelt_profile(
         "(allow process-fork)",
         "(allow signal (target same-sandbox))",
         "(allow process-info* (target same-sandbox))",
-        "(allow file-read*)",
-        f"(deny file-read* (subpath {_sbpl_string(home)}))",
-        f"(deny file-read* (subpath {_sbpl_string(resolved_repo)}))",
+        *runtime_reads(allowed_processes),
         _literal_rule("file-read-metadata", metadata_ancestors),
-        f"(allow file-read* (subpath {_sbpl_string(node_root)}))",
         f"(allow file-read* (subpath {_sbpl_string(integration_root)}))",
         f"(allow file-read* (subpath {_sbpl_string(resolved_run)}))",
         _literal_rule(
@@ -189,7 +187,7 @@ def build_pi_v03_seatbelt_profile(
         "node_root": str(node_root),
         "allowed_processes": [str(path) for path in allowed_processes],
         "public_test_executable": str(public_test_executable),
-        "readable_roots": [str(integration_root), str(node_root), str(resolved_run)],
+        "readable_roots": [str(integration_root), str(resolved_run)],
         "denied_read_roots": [str(home), str(resolved_repo)],
         "metadata_traversal_paths": sorted({str(path) for path in metadata_ancestors}),
         "writable_paths": [str(path.resolve()) for path in writable_paths],
@@ -257,6 +255,17 @@ def validate_pi_v03_seatbelt(run_dir: Path) -> dict[str, Any]:
     result["backend"] = SEATBELT_V03_PROFILE_VERSION
     result["validated_at"] = utc_now()
     result["checks"].append(runtime_check)
+    if "inspection_hashes" in json.loads((resolved_run / "pi-policy.json").read_text()):
+        check = run_seatbelt_command(
+            Path(metadata["profile_path"]),
+            [metadata["node_binary"], "-e",
+             'for (const p of process.argv.slice(1)) {try {require("fs").readdirSync(p); process.exit(1)}'
+             ' catch(e) {if (!["EPERM","EACCES"].includes(e.code)) process.exit(2)}}', *DENIED_DIRS],
+            cwd=Path(invocation["cwd"]), environment=pi_sandbox_environment(metadata, invocation),
+            timeout_seconds=10.0,
+        )
+        result["checks"].append({"check_id": "host_listings_denied", "passed": check.returncode == 0,
+                                 "observed_returncode": check.returncode, "expected_returncode": 0})
     result["passed"] = all(item["passed"] for item in result["checks"])
     result["candidate_code_executed"] = False
     acceptance_path = resolved_run / "pi-sandbox-acceptance.json"

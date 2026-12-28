@@ -25,6 +25,8 @@ The following remain local even if they are tracked in the research history:
 
 - copyrighted source articles and paper text;
 - personal writing inputs and non-public holdouts;
+- local notes, personal chess training logs and the sensitive refusal study,
+  including its prompts, review materials and dedicated code;
 - rendered prompts containing private inputs, raw responses, Ollama event
   streams, and agent trajectories;
 - candidate-to-model mappings and interactive judge bundles;

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_version": "1.0.0",
+  "fixture_id": "coding.dev.brief-publication.fixture",
+  "files": [
+    {
+      "path": "docs/editions.md",
+      "sha256": "6bbac2dd32875135ea492b51c4ff954dc500cd56bc3ced7e395f450986606ec7",
+      "size_bytes": 1799,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "docs/format.md",
+      "sha256": "459b70f252af5a6974381c669d66e4e8afd55064fc19618a2281c888941ce597",
+      "size_bytes": 1478,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "examples/import.json",
+      "sha256": "a7328b6dd11d7e858100f8bcd76dce6c6925e3f8350ffcc76237426f69c716d2",
+      "size_bytes": 362,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/brief/__init__.py",
+      "sha256": "f1a250054749ea7b969bb9fb437141ef1177e98ba5fdc7a0db8bb873ae1e1a89",
+      "size_bytes": 27,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/brief/__main__.py",
+      "sha256": "5d137fc087ce5eb7dc65de6d70a7832c69fee2ed7ae4509eb8e2cb3f8fc7e755",
+      "size_bytes": 106,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/brief/cli.py",
+      "sha256": "a1d2acf141d4f4a5d7abde16f7bedca5fcda8a7d7b2bc6a3584a2991b57eae4c",
+      "size_bytes": 327,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "src/brief/export.py",
+      "sha256": "6349ff4eb464a57cc4a5e65da86271cac60d4c99c3c215df7f4834b466c2be77",
+      "size_bytes": 82,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "src/brief/references.py",
+      "sha256": "130424d1134d9151b534080f2ba64fc76acc8ece95cac24402d861808205cb29",
+      "size_bytes": 128,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "src/brief/render.py",
+      "sha256": "9f1b258ba450505d2daea01a9814fc1ea2c962b54fe4981e7929c5b2490a3f24",
+      "size_bytes": 207,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "tests/test_brief.py",
+      "sha256": "e5aecf0f9807ef6afd4cb0c6ea0e5f2cea194fdb262d6e22d6733a6c5e338d12",
+      "size_bytes": 1511,
+      "candidate_visible": true,
+      "protected": true
+    }
+  ]
+}

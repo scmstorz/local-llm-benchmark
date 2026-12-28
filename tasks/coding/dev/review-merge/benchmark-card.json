@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "card_version": "1.0.0",
+  "case_id": "coding.dev.review-merge",
+  "case_version": "1.0.0",
+  "track": "A",
+  "task_family": "merge_resolution",
+  "title": "Restore a two-branch review merge",
+  "evaluation_goal": "Combine simultaneous edits while preserving UTF-16 boundaries and original highlights.",
+  "pre_run_task_features": [
+    "stable_edit_union",
+    "utf16_offsets",
+    "overlap_validation",
+    "cursor_affinity"
+  ],
+  "public_tests": 4,
+  "hidden_tests": 9,
+  "verification_layers": [
+    "scope_integrity",
+    "public_tests",
+    "hidden_acceptance_tests"
+  ],
+  "primary_outcome": {
+    "name": "verified_success",
+    "type": "boolean",
+    "quality_scale_maximum": null
+  },
+  "provenance": {
+    "origin": "original_synthetic_fixture",
+    "language": "Python 3.11+ standard library",
+    "status": "development_case",
+    "harness_admission": false,
+    "track_b_requires": "valid harness termination plus all verification layers"
+  }
+}

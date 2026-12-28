@@ -113,6 +113,7 @@ export default function benchmarkPolicyExtension(pi) {
     output_tokens: 0,
   };
   let firstSuccessfulPublicVerificationSeconds = null;
+  const inspectionCalls = new Set();
 
   function elapsedSeconds() {
     return (performance.now() - startedAt) / 1000;
@@ -156,11 +157,22 @@ export default function benchmarkPolicyExtension(pi) {
     }
 
     if (event.toolName === "bash") {
+      const prefix = policy.inspection_prefix;
+      const command = event.input.command;
+      if (prefix && typeof command === "string" && command.startsWith(prefix)
+          && /^[A-Za-z0-9_-]+={0,2}$/.test(command.slice(prefix.length))
+          && !command.includes("\n") && !command.includes("\r")) {
+        inspectionCalls.add(event.toolCallId);
+        counts.workspace_queries = (counts.workspace_queries ?? 0) + 1;
+        audit("tool_allowed", { tool_name: event.toolName, inspection: true, input: compactInput(event, null) });
+        return undefined;
+      }
       if (counts.public_test_runs >= policy.maximum_public_test_runs) {
         return blocked(event, "Emergency public-test safeguard exceeded.", null, true);
       }
       if (event.input.command !== policy.public_test_command) {
-        return blocked(event, "Only the exact frozen public-test command is allowed.");
+        return blocked(event, prefix ? "Use a listed workspace query or the exact public-test command."
+          : "Only the exact frozen public-test command is allowed.");
       }
       counts.public_test_runs += 1;
       audit("tool_allowed", { tool_name: event.toolName, input: compactInput(event, null) });
@@ -214,11 +226,13 @@ export default function benchmarkPolicyExtension(pi) {
   });
 
   pi.on("tool_result", async (event) => {
+    const inspection = inspectionCalls.delete(event.toolCallId);
     if (event.isError) {
       counts.failed_tool_calls += 1;
     }
     if (
       event.toolName === "bash"
+      && !inspection
       && !event.isError
       && firstSuccessfulPublicVerificationSeconds === null
     ) {

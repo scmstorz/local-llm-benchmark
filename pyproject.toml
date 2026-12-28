@@ -6,6 +6,9 @@ license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+chess = ["chess==1.11.2"]
+
 [project.scripts]
 local-llm-benchmark = "local_llm_benchmark.cli:main"
 

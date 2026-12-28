@@ -28,6 +28,8 @@ class CoreProfileGateway(AbstractContextManager):
         self.binding, self.directory, self.backend = binding, Path(directory), backend
         self.admission, self.deadline = admission, deadline
         self.requests, self.lock, self.inflight = [], threading.Lock(), threading.Lock()
+        self._entry = threading.Lock()
+        self._finishing = threading.Event()
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -54,7 +56,7 @@ class CoreProfileGateway(AbstractContextManager):
                 self.reply(200, values[self.path]) if self.path in values else self.reply(403, {"error": "Unbound endpoint"})
 
             def do_POST(self):
-                if not owner.inflight.acquire(blocking=False):
+                if not owner._claim():
                     self.reply(409, {"error": "Concurrent model requests are unsupported"})
                     return
                 entry, prefix, started_response = None, None, False
@@ -69,6 +71,7 @@ class CoreProfileGateway(AbstractContextManager):
                     if not isinstance(payload, dict) or payload.get("model") != owner.binding.profile["model"]:
                         raise ValueError("Unbound model")
                     if self.path == "/api/show":
+                        owner._finishing.set()
                         self.reply(200, owner.metadata["show"])
                         return
                     if self.path not in {"/api/chat", "/v1/chat/completions"}:
@@ -116,6 +119,7 @@ class CoreProfileGateway(AbstractContextManager):
                                 emit((json.dumps(event, ensure_ascii=False)+"\n").encode() if api == "native" else converted)
                             last = event
                         finished = converter.finish()
+                        owner._finishing.set()
                         # Only expose completion after the entire native stream
                         # has terminated without trailing events or errors.
                         if stream:
@@ -142,13 +146,33 @@ class CoreProfileGateway(AbstractContextManager):
                         except OSError:
                             pass
                 finally:
-                    owner.save()
-                    owner.inflight.release()
+                    try:
+                        owner.save()
+                    finally:
+                        owner.inflight.release()
 
         self.server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
         self.server.daemon_threads = True
         self.origin = f"http://127.0.0.1:{self.server.server_address[1]}"
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+
+    def _claim(self):
+        """One short handoff after validated generation, never queue active inference."""
+        if not self._entry.acquire(blocking=False):
+            return False
+        try:
+            if not self.inflight.acquire(blocking=False):
+                # The CLI may see the terminator while the previous thread is
+                # still flushing its evidence. Only one successor can wait.
+                remaining = min(2.0, self.deadline - time.monotonic())
+                if not self._finishing.is_set() or remaining <= 0:
+                    return False
+                if not self.inflight.acquire(timeout=remaining):
+                    return False
+            self._finishing.clear()
+            return True
+        finally:
+            self._entry.release()
 
     @staticmethod
     def validate_usage(event, request, context):

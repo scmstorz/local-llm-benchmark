@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "card_version": "1.0.0",
+  "case_id": "coding.dev.bulletin-merge",
+  "case_version": "1.0.0",
+  "track": "A",
+  "task_family": "merge_resolution",
+  "title": "Resolve the mailing-list merge",
+  "evaluation_goal": "Combine consent history with resumable address deduplication in a SQLite preview and a Python batch worker.",
+  "pre_run_task_features": [
+    "three_way_conflict",
+    "cross_branch_semantics",
+    "snapshot_queries",
+    "keyset_pagination"
+  ],
+  "public_tests": 4,
+  "hidden_tests": 9,
+  "verification_layers": [
+    "scope_integrity",
+    "public_tests",
+    "hidden_acceptance_tests"
+  ],
+  "primary_outcome": {
+    "name": "verified_success",
+    "type": "boolean",
+    "quality_scale_maximum": null
+  },
+  "provenance": {
+    "origin": "original_synthetic_fixture",
+    "language": "Python 3.11+ standard library",
+    "status": "development_case",
+    "harness_admission": false,
+    "track_b_requires": "valid harness termination plus all verification layers"
+  }
+}

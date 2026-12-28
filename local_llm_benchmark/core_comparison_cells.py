@@ -16,6 +16,7 @@ import sys
 import time
 
 from .calibration_run import once
+from .repository_sandbox import runtime_reads
 from .runner import RunnerError, load_json, sha256_file, git_commit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,19 +98,16 @@ def coding_containment(directory: Path, case_path: str):
             raise RunnerError('Unbound candidate/test executable')
         cwd = cwd.resolve()
         argv = [str(executable), *[str(copied) if item==str(hidden) else item for item in command[1:]]]
-        readable = {p.parents[1] for p in executables}
         # Permit runtime installations, not arbitrary homes or research data.
         metadata = set(cwd.parents) | set(copied.parents)
-        for p in [*readable,*executables]:metadata.update(p.parents)
+        for p in executables:metadata.update(p.parents)
         literal = lambda p:'(literal '+json.dumps(str(p))+')'
         lines=['(version 1)','(deny default)','(allow process-fork)',
             '(allow signal (target same-sandbox))','(allow process-info* (target same-sandbox))',
             '(allow process-exec '+' '.join(literal(p) for p in sorted(executables))+')',
-            '(allow file-read*)',
-            '(deny file-read* (subpath "/Users") (subpath "/private/tmp") (subpath "/private/var/folders"))',
+            *runtime_reads(executables),
             '(allow file-read-metadata '+' '.join(literal(p) for p in sorted(metadata))+')',
             '(allow file-read* (subpath '+json.dumps(str(cwd))+')'+(' '+literal(copied) if str(hidden) in command[1:] else '')+')',
-            *['(allow file-read* (subpath '+json.dumps(str(p))+'))' for p in sorted(readable)],
             '(allow file-write-data (literal "/dev/null"))','(allow sysctl-read)',
             '(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo") (global-name "com.apple.bsd.dirhelper"))']
         profile=directory/f'tests-{sequence:04d}.sb';profile.write_text('\n'.join(lines)+'\n')

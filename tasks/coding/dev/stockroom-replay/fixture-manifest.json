@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "manifest_version": "1.0.0",
+  "fixture_id": "coding.dev.stockroom-replay.fixture",
+  "files": [
+    {
+      "path": "docs/incident.md",
+      "sha256": "eb24303a3e58445c320fcf777c96ee1a36e0c60591683efc4b1b0accd65a9ff3",
+      "size_bytes": 882,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "docs/operations.md",
+      "sha256": "0adef288fe0a1e4572e3b619506f11f269ef085c3516349579a4156bd30c0bbd",
+      "size_bytes": 2114,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/stockroom/__init__.py",
+      "sha256": "019e93d3e0854e93240e91bb32382fe40ebaa15abadb056943b017527a6a3b07",
+      "size_bytes": 59,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/stockroom/position.py",
+      "sha256": "96fdb938b8310f9f776e7663284f8bfcc316928eec954f03b8c11e3c5d4b16fc",
+      "size_bytes": 265,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "src/stockroom/posting.py",
+      "sha256": "c40036648c9b0e45dd5ccf9ec18caf8dace269d0363c08b5d9f096a25cfe79c6",
+      "size_bytes": 152,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "src/stockroom/services.py",
+      "sha256": "e5a051d94605b8409d025376b0357ca887f312b62e097c96cde45400fc72e9c8",
+      "size_bytes": 1180,
+      "candidate_visible": true,
+      "protected": true
+    },
+    {
+      "path": "src/stockroom/worker.py",
+      "sha256": "2febe4f3b77a180921c755762c540a10156492deda1cf1f6c9a5f35e0df86d6d",
+      "size_bytes": 558,
+      "candidate_visible": true,
+      "protected": false
+    },
+    {
+      "path": "tests/test_import.py",
+      "sha256": "5eb2eb13c80a7653b607b07dc8f6d86283e473b6892173743eddcb0006704176",
+      "size_bytes": 1703,
+      "candidate_visible": true,
+      "protected": true
+    }
+  ]
+}

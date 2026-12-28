@@ -252,6 +252,13 @@ def prepare(root: Path, *, harness: str, model: str, case_path: Path,
                    "Write scratch scripts as files with your write tool, then execute their absolute paths.\n"
                    "Bash here-docs are unsupported by this OS sandbox; use a scratch file instead.\n"
                    "After running the public tests and any scratch checks, finish with a brief final summary.\n")
+    if protocol.get("repository_tools"):
+        from . import repository_tools
+        policy["inspection_hashes"] = repository_tools.install(run/"workspace", readable)
+        prompt += repository_tools.HELP
+        prompt += ("\nOnly the workspace queries above, the exact public test command and "
+                   "python3 followed by a single absolute scratch .py path are supported in bash. "
+                   "Use the native file tools for edits. Never search outside the workspace.")
     argv, environment = _configure(root, run, harness, model, gateway_port, rpc_port, protocol)
     if harness == "mirror":
         environment["MIRROR_RG_PATH"] = str(rg)
@@ -301,6 +308,7 @@ def prepare(root: Path, *, harness: str, model: str, case_path: Path,
               "initial_workspace": _files(run/"workspace"),
               "model_requests": 0, "candidate_code_executed": False,
               "hidden_verification_executed": False}
+    record["prepared_hashes"].update(policy.get("inspection_hashes", {}))
     write_json(run/"run.json", record)
     return {"run_dir": str(run), "run_id": run_id, "state": "prepared", "model_requests": 0}
 

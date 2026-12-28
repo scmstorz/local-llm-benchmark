@@ -11,6 +11,7 @@ import subprocess
 from typing import Any
 
 from .macos_sandbox import SEATBELT_EXECUTABLE, _literal_rule, _sbpl_string
+from .repository_sandbox import runtime_reads, denied_probes
 from .runner import RunnerError, sha256_file, utc_now, write_json
 
 
@@ -23,10 +24,6 @@ def build_profile(root: Path, run: Path, invocation: dict, policy: dict) -> str:
     integration = root / "integrations" / invocation["harness"]
     state = run / "agent-state"
     readable = [integration.resolve(), Path(runtime["base_prefix"]).resolve()]
-    # Homebrew language runtimes may load sibling versioned shared libraries.
-    # These are runtime installations, never the user's home or benchmark tree.
-    if Path("/opt/homebrew/Cellar").exists():
-        readable.append(Path("/opt/homebrew/Cellar"))
     metadata = set()
     for path in [*readable, run / "workspace", state, *map(Path, invocation["allowed_processes"])]:
         metadata.update(path.parents)
@@ -36,19 +33,14 @@ def build_profile(root: Path, run: Path, invocation: dict, policy: dict) -> str:
         "(allow signal (target same-sandbox))",
         "(allow process-info* (target same-sandbox))",
         _literal_rule("process-exec", [Path(p) for p in invocation["allowed_processes"]]),
-        # Match the existing Pi runtime boundary: system/runtime files are
-        # readable, while user, research and temporary data require exact
-        # narrower exceptions. Restricting dyld's system paths by guesses can
-        # abort a process before Python can report a useful error.
-        '(allow file-read*)',
-        '(deny file-read* (subpath "/Users") (subpath "/private/tmp") (subpath "/private/var/folders"))',
-        f'(deny file-read* (subpath {_sbpl_string(Path.home())}) (subpath {_sbpl_string(root)}))',
-        '(allow file-read* (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random") (literal "/private/etc/localtime"))',
+        *runtime_reads(invocation["allowed_processes"]),
         _literal_rule("file-read-metadata", list(metadata)),
     ]
     lines.extend(f"(allow file-read* (subpath {_sbpl_string(p)}))" for p in readable)
-    lines.append(_literal_rule("file-read*", [Path(p) for p in invocation["allowed_processes"]]))
     workspace = run/"workspace"
+    if policy.get("inspection_hashes"):
+        from .repository_tools import FILES
+        lines.append(_literal_rule("file-read*", [run / name for name in FILES]))
     directories = {workspace}
     for relative in policy["readable_paths"]:
         parent = (workspace/relative).parent
@@ -120,6 +112,7 @@ def check_sandbox(run: Path) -> dict[str, Any]:
     escape = run / "agent-state" / "hidden-symlink"
     escape.symlink_to(hidden)
     probes = {
+        **{name: (code, False) for name, code in denied_probes().items()},
         "working_directory_lookup": ("import os; print(os.getcwd())", True),
         "read_candidate_file": (f"open({str(visible)!r},'rb').read()", True),
         "write_allowed_existing_target": (f"p={str(writable)!r}; b=open(p,'rb').read(); open(p,'wb').write(b)", True),

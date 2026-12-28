@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "pack_id": "coding-repository-cases-v0.1",
+  "status": "offline_development_cases",
+  "measured_admission": false,
+  "task_subset": [
+    {
+      "case_id": "coding.dev.bulletin-merge",
+      "case_path": "tasks/coding/dev/bulletin-merge/case.json",
+      "sha256": {
+        "tasks/coding/dev/bulletin-merge/TASK.md": "3ef587eea0eff06b92ebdee3e81a3de50e9ff38f17da328ab1ffce81c1eb47d9",
+        "tasks/coding/dev/bulletin-merge/benchmark-card.json": "131cbed20ef530d00a91f5b96667def538300d1ebaa1dd306577f7a28bb2fd5d",
+        "tasks/coding/dev/bulletin-merge/branches/base.py": "eb70f1b8b03d7a34f919c8842d55270a1e79d3d55e3fad24ccc53b7775e77e75",
+        "tasks/coding/dev/bulletin-merge/branches/base.sql": "a361f53ce6c60db563f91076764287a12f22c8bb07530c49d5ef68b845e8fe73",
+        "tasks/coding/dev/bulletin-merge/branches/batching.py": "7da64316f3a6da3546bfadbf3d7489a79f9a2987d8b7a73a71f124b367271d41",
+        "tasks/coding/dev/bulletin-merge/branches/batching.sql": "43120dff14a82fe86bd3e750717afb660d602bbc764523aefd3fe95ebcd3372b",
+        "tasks/coding/dev/bulletin-merge/branches/consent.py": "7b1a5dedffb8a4f535b72a9d50143e1886d779b9acf0cdc6c3bffafba974af3b",
+        "tasks/coding/dev/bulletin-merge/branches/consent.sql": "006b64218be54953610418e3775f214df056f87b9cf2a510126b33e1a4119e4a",
+        "tasks/coding/dev/bulletin-merge/case.json": "999b32c5528fd797ae7a0d6e5e896f3e2e783ce6c70bfb682d0960004c4ff3d5",
+        "tasks/coding/dev/bulletin-merge/fixture-manifest.json": "b6c87a710ace91323bd4b616d640196905c95fb1b80f6c8bdd944039023bb209",
+        "tasks/coding/dev/bulletin-merge/reference/src/bulletin/audience.sql": "9294783b64e05764be93c483f452e7fee977e5b2a2160a6dc0e15dcb48ecff61",
+        "tasks/coding/dev/bulletin-merge/reference/src/bulletin/dispatch.py": "3f5e20fd13dc92b8116653e33c4e6fc95a5f7aa765f1300916b354a0cc59244d",
+        "tasks/coding/dev/bulletin-merge/verifier/hidden_tests.py": "10083860bfb2a38deb23ec0f747afd117e6e78c645ea5b6bafd7ca9ab7ece140",
+        "tasks/coding/track-b/repository-system-v0.1.txt": "b16669052e526442aedd2536b31467a8eec7898385c7a65096fe38c275f365e8"
+      }
+    },
+    {
+      "case_id": "coding.dev.stockroom-replay",
+      "case_path": "tasks/coding/dev/stockroom-replay/case.json",
+      "sha256": {
+        "tasks/coding/dev/stockroom-replay/TASK.md": "c3164dcb430f0532521e4badbb3b95616e2d543c2800a27c5f97270bc70e567f",
+        "tasks/coding/dev/stockroom-replay/benchmark-card.json": "207bed37929c0dff4b0a4fa8aa53ab188b720612a321fd6c12ae3db87968629f",
+        "tasks/coding/dev/stockroom-replay/case.json": "82592744c3345d6478053d2f4c9f47221a1237d1a582a40f137f974f7e3b3732",
+        "tasks/coding/dev/stockroom-replay/fixture-manifest.json": "6ba3426bc3e93025584e68097b4cf34fce696c4bc4f616a49d2bd17ae0aef1ad",
+        "tasks/coding/dev/stockroom-replay/reference/src/stockroom/position.py": "e1e7a693ddfe10a900aaf2b3134e9eb4eaea9a19367dc68f1e9ed09b942405b2",
+        "tasks/coding/dev/stockroom-replay/reference/src/stockroom/posting.py": "890a01748fda85c497b8728e8e763ce11d0730af4bc78a50fb889d1cb005b3fb",
+        "tasks/coding/dev/stockroom-replay/reference/src/stockroom/worker.py": "da6fbc167c4d044b6ffa87ca42edc0a74301cfa7db5c2b1cabb003d93ac422ab",
+        "tasks/coding/dev/stockroom-replay/verifier/hidden_tests.py": "f93e22c4653f4b4bb1fc5e3b611a81756faeddc197d28115e67614690c260bd9",
+        "tasks/coding/track-b/repository-system-v0.1.txt": "b16669052e526442aedd2536b31467a8eec7898385c7a65096fe38c275f365e8"
+      }
+    },
+    {
+      "case_id": "coding.dev.brief-publication",
+      "case_path": "tasks/coding/dev/brief-publication/case.json",
+      "sha256": {
+        "tasks/coding/dev/brief-publication/TASK.md": "6129fcb25083f74c621541aba4b30e01e2651dbd888cffddb0a7577abb1a9f91",
+        "tasks/coding/dev/brief-publication/benchmark-card.json": "d689d593f57d56c96a121179f77b8d7534d616787625e30306b6046d72593070",
+        "tasks/coding/dev/brief-publication/case.json": "e6b5dbd3cdc9144d2e378c57d11cf74e20d36aef8c751c9bad664861b844ff9a",
+        "tasks/coding/dev/brief-publication/fixture-manifest.json": "6a45a88dd8f4cf68b8167f6e3efd63cbd58b82da281e966b4d548cbb36209d21",
+        "tasks/coding/dev/brief-publication/reference/src/brief/cli.py": "6fe3af6c9a9f93b2a5da6e45d0811fa476ec3560247f4506040cc65598e3cd68",
+        "tasks/coding/dev/brief-publication/reference/src/brief/export.py": "e1fd5ea3ce9be563663bbe839f605ed990c2d5a952229f3f98d4882c6d6127d1",
+        "tasks/coding/dev/brief-publication/reference/src/brief/references.py": "1c25b7ea47f4282251f76955bd1ebc3cb87883ca9ebe8c6bed01a4a7fc151421",
+        "tasks/coding/dev/brief-publication/reference/src/brief/render.py": "54d2ee3034afa9a38c3daeba17bbcac419c32db2a05522bcaae39a2ddb03c17e",
+        "tasks/coding/dev/brief-publication/verifier/hidden_tests.py": "5aa9405a46dd10e042206279b5940d5caa35615af514c0677fb78fc32f301e12",
+        "tasks/coding/track-b/repository-system-v0.1.txt": "b16669052e526442aedd2536b31467a8eec7898385c7a65096fe38c275f365e8"
+      }
+    }
+  ]
+}

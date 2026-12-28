@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "card_version": "1.0.0",
+  "case_id": "coding.dev.agenda-recovery",
+  "case_version": "1.0.0",
+  "track": "A",
+  "task_family": "bug_fixing",
+  "title": "Restore recurring appointments",
+  "evaluation_goal": "Reconcile time-zone discontinuities, slot identities and change revisions in an offline calendar.",
+  "pre_run_task_features": [
+    "weekly_slots",
+    "clock_transitions",
+    "revision_resolution",
+    "interval_overlap"
+  ],
+  "public_tests": 4,
+  "hidden_tests": 9,
+  "verification_layers": [
+    "scope_integrity",
+    "public_tests",
+    "hidden_acceptance_tests"
+  ],
+  "primary_outcome": {
+    "name": "verified_success",
+    "type": "boolean",
+    "quality_scale_maximum": null
+  },
+  "provenance": {
+    "origin": "original_synthetic_fixture",
+    "language": "Python 3.11+ standard library",
+    "status": "development_case",
+    "harness_admission": false,
+    "track_b_requires": "valid harness termination plus all verification layers"
+  }
+}

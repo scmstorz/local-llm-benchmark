@@ -1,0 +1,622 @@
+{
+  "schema_version": "automatic-evaluation-audit-v0.1",
+  "base": [
+    "comprehensive-comparison-with-ripple-v0.1",
+    "muse-glimmer-1.5-vs-qwen-v0.1"
+  ],
+  "positions": 1032,
+  "old_results_changed": false,
+  "candidate_code_executed": false,
+  "model_requests": 0,
+  "original_documents": "1.0.0 / 2.1.0",
+  "new_documents": "1.1.0 / 2.1.0",
+  "original_logs": "5.0.0",
+  "new_logs": "5.1.0",
+  "counts": {
+    "artifact_refs": 3606,
+    "short": 360,
+    "heading_warning": 52,
+    "text_capped": 44,
+    "coding_records": 332,
+    "coding_test_logs": 293,
+    "artifacts_pass": 210,
+    "log_reports": 129,
+    "log_valid": 120,
+    "log_change": 3,
+    "new_full_contract": 6,
+    "rollout_reports": 64,
+    "rollout_valid": 64,
+    "supplier_reports": 35,
+    "supplier_valid": 35,
+    "practical": 48,
+    "rollout_change": 5
+  },
+  "totals": {
+    "coding": {
+      "n": 360,
+      "completed": 316,
+      "replayed": 0,
+      "old": 207,
+      "revised": 207,
+      "core": 0,
+      "core_checked": 0,
+      "grounded": 0,
+      "grounded_checked": 0
+    },
+    "log_investigation": {
+      "n": 144,
+      "completed": 131,
+      "replayed": 129,
+      "old": 24,
+      "revised": 25,
+      "core": 112,
+      "core_checked": 120,
+      "grounded": 101,
+      "grounded_checked": 122
+    },
+    "multi_format_documents": {
+      "n": 120,
+      "completed": 106,
+      "replayed": 99,
+      "old": 25,
+      "revised": 29,
+      "core": 91,
+      "core_checked": 99,
+      "grounded": 84,
+      "grounded_checked": 97
+    }
+  },
+  "by_model": {
+    "flint-1.1:40b-a2b-nvfp4": {
+      "coding": {
+        "n": 30,
+        "completed": 23,
+        "replayed": 0,
+        "old": 20,
+        "revised": 20,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 12,
+        "replayed": 12,
+        "old": 3,
+        "revised": 3,
+        "core": 11,
+        "core_checked": 12,
+        "grounded": 8,
+        "grounded_checked": 9
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 8,
+        "replayed": 8,
+        "old": 4,
+        "revised": 4,
+        "core": 8,
+        "core_checked": 8,
+        "grounded": 8,
+        "grounded_checked": 8
+      }
+    },
+    "gemma4:31b-mlx": {
+      "coding": {
+        "n": 30,
+        "completed": 27,
+        "replayed": 0,
+        "old": 17,
+        "revised": 17,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 12,
+        "replayed": 12,
+        "old": 0,
+        "revised": 0,
+        "core": 12,
+        "core_checked": 12,
+        "grounded": 12,
+        "grounded_checked": 12
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 8,
+        "replayed": 8,
+        "old": 0,
+        "revised": 0,
+        "core": 8,
+        "core_checked": 8,
+        "grounded": 8,
+        "grounded_checked": 8
+      }
+    },
+    "hf.co/mistralai/Ministral-3-14B-Reasoning-2512-GGUF:Q8_0": {
+      "coding": {
+        "n": 30,
+        "completed": 27,
+        "replayed": 0,
+        "old": 7,
+        "revised": 7,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 12,
+        "replayed": 10,
+        "old": 0,
+        "revised": 0,
+        "core": 6,
+        "core_checked": 10,
+        "grounded": 3,
+        "grounded_checked": 10
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 9,
+        "replayed": 9,
+        "old": 0,
+        "revised": 0,
+        "core": 9,
+        "core_checked": 9,
+        "grounded": 7,
+        "grounded_checked": 9
+      }
+    },
+    "inkling-2-mini:26b-a5b-nvfp4": {
+      "coding": {
+        "n": 30,
+        "completed": 29,
+        "replayed": 0,
+        "old": 29,
+        "revised": 29,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 12,
+        "replayed": 12,
+        "old": 6,
+        "revised": 7,
+        "core": 12,
+        "core_checked": 12,
+        "grounded": 10,
+        "grounded_checked": 12
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 9,
+        "replayed": 9,
+        "old": 5,
+        "revised": 5,
+        "core": 9,
+        "core_checked": 9,
+        "grounded": 8,
+        "grounded_checked": 9
+      }
+    },
+    "mistral-small3.2:24b-instruct-2506-q8_0": {
+      "coding": {
+        "n": 30,
+        "completed": 29,
+        "replayed": 0,
+        "old": 0,
+        "revised": 0,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 11,
+        "replayed": 11,
+        "old": 0,
+        "revised": 0,
+        "core": 11,
+        "core_checked": 11,
+        "grounded": 11,
+        "grounded_checked": 11
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 10,
+        "replayed": 6,
+        "old": 0,
+        "revised": 0,
+        "core": 3,
+        "core_checked": 6,
+        "grounded": 3,
+        "grounded_checked": 6
+      }
+    },
+    "muse-glimmer-1.5:latest": {
+      "coding": {
+        "n": 30,
+        "completed": 30,
+        "replayed": 0,
+        "old": 30,
+        "revised": 30,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 12,
+        "replayed": 12,
+        "old": 6,
+        "revised": 6,
+        "core": 12,
+        "core_checked": 12,
+        "grounded": 11,
+        "grounded_checked": 12
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 10,
+        "replayed": 10,
+        "old": 3,
+        "revised": 7,
+        "core": 10,
+        "core_checked": 10,
+        "grounded": 9,
+        "grounded_checked": 10
+      }
+    },
+    "nemotron-3.5-bolt:74b-a9b": {
+      "coding": {
+        "n": 30,
+        "completed": 24,
+        "replayed": 0,
+        "old": 18,
+        "revised": 18,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 11,
+        "replayed": 11,
+        "old": 1,
+        "revised": 1,
+        "core": 11,
+        "core_checked": 11,
+        "grounded": 7,
+        "grounded_checked": 11
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 10,
+        "replayed": 10,
+        "old": 2,
+        "revised": 2,
+        "core": 10,
+        "core_checked": 10,
+        "grounded": 10,
+        "grounded_checked": 10
+      }
+    },
+    "nemotron-3.5-lightning:30b-mlx": {
+      "coding": {
+        "n": 30,
+        "completed": 29,
+        "replayed": 0,
+        "old": 13,
+        "revised": 13,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 12,
+        "replayed": 12,
+        "old": 0,
+        "revised": 0,
+        "core": 8,
+        "core_checked": 8,
+        "grounded": 9,
+        "grounded_checked": 9
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 8,
+        "replayed": 9,
+        "old": 0,
+        "revised": 0,
+        "core": 8,
+        "core_checked": 9,
+        "grounded": 6,
+        "grounded_checked": 7
+      }
+    },
+    "ornith-1.5:35b": {
+      "coding": {
+        "n": 30,
+        "completed": 29,
+        "replayed": 0,
+        "old": 19,
+        "revised": 19,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 12,
+        "replayed": 12,
+        "old": 1,
+        "revised": 1,
+        "core": 12,
+        "core_checked": 12,
+        "grounded": 12,
+        "grounded_checked": 12
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 10,
+        "replayed": 10,
+        "old": 2,
+        "revised": 2,
+        "core": 10,
+        "core_checked": 10,
+        "grounded": 8,
+        "grounded_checked": 10
+      }
+    },
+    "qwen3.8:27b-mlx": {
+      "coding": {
+        "n": 30,
+        "completed": 29,
+        "replayed": 0,
+        "old": 27,
+        "revised": 27,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 12,
+        "replayed": 12,
+        "old": 5,
+        "revised": 5,
+        "core": 10,
+        "core_checked": 10,
+        "grounded": 12,
+        "grounded_checked": 12
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 10,
+        "replayed": 9,
+        "old": 5,
+        "revised": 5,
+        "core": 9,
+        "core_checked": 9,
+        "grounded": 9,
+        "grounded_checked": 9
+      }
+    },
+    "qwen4:35b-a3b-dflash2-nvfp4": {
+      "coding": {
+        "n": 30,
+        "completed": 14,
+        "replayed": 0,
+        "old": 6,
+        "revised": 6,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 3,
+        "replayed": 3,
+        "old": 0,
+        "revised": 0,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 2
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 7,
+        "replayed": 4,
+        "old": 0,
+        "revised": 0,
+        "core": 1,
+        "core_checked": 4,
+        "grounded": 1,
+        "grounded_checked": 4
+      }
+    },
+    "ripple-preview:65b": {
+      "coding": {
+        "n": 30,
+        "completed": 26,
+        "replayed": 0,
+        "old": 21,
+        "revised": 21,
+        "core": 0,
+        "core_checked": 0,
+        "grounded": 0,
+        "grounded_checked": 0
+      },
+      "log_investigation": {
+        "n": 12,
+        "completed": 10,
+        "replayed": 10,
+        "old": 2,
+        "revised": 2,
+        "core": 7,
+        "core_checked": 10,
+        "grounded": 6,
+        "grounded_checked": 10
+      },
+      "multi_format_documents": {
+        "n": 10,
+        "completed": 7,
+        "replayed": 7,
+        "old": 4,
+        "revised": 4,
+        "core": 6,
+        "core_checked": 7,
+        "grounded": 7,
+        "grounded_checked": 7
+      }
+    }
+  },
+  "checks_changed": [
+    {
+      "model": "inkling-2-mini:26b-a5b-nvfp4",
+      "case_id": "agentic.ops.checkout-pool-regression",
+      "system": "pi-log",
+      "seed": 42,
+      "before_failed": [
+        "distractor_rejection"
+      ],
+      "after_failed": [],
+      "source_grounding_pass": true,
+      "fully_accepted": false,
+      "updated_acceptance": true
+    },
+    {
+      "model": "nemotron-3.5-lightning:30b-mlx",
+      "case_id": "agentic.ops.checkout-pool-regression",
+      "system": "pi-log",
+      "seed": 42,
+      "before_failed": [
+        "citation_integrity",
+        "critical_evidence",
+        "distractor_rejection"
+      ],
+      "after_failed": [
+        "citation_integrity",
+        "critical_evidence"
+      ],
+      "source_grounding_pass": true,
+      "fully_accepted": false,
+      "updated_acceptance": false
+    },
+    {
+      "model": "ornith-1.5:35b",
+      "case_id": "agentic.ops.checkout-pool-regression",
+      "system": "pi-log",
+      "seed": 314159,
+      "before_failed": [
+        "distractor_rejection",
+        "bounded_impact"
+      ],
+      "after_failed": [
+        "bounded_impact"
+      ],
+      "source_grounding_pass": true,
+      "fully_accepted": false,
+      "updated_acceptance": false
+    },
+    {
+      "model": "ornith-1.5:35b",
+      "case_id": "agentic.documents.rollout-readiness-reconciliation",
+      "system": "mini-rollout",
+      "seed": 314159,
+      "before_failed": [
+        "conflict_resolution"
+      ],
+      "after_failed": [],
+      "source_grounding_pass": false,
+      "fully_accepted": false,
+      "updated_acceptance": false
+    },
+    {
+      "model": "muse-glimmer-1.5:latest",
+      "case_id": "agentic.documents.rollout-readiness-reconciliation",
+      "system": "mini-rollout",
+      "seed": 42,
+      "before_failed": [
+        "conflict_resolution"
+      ],
+      "after_failed": [],
+      "source_grounding_pass": true,
+      "fully_accepted": false,
+      "updated_acceptance": true
+    },
+    {
+      "model": "muse-glimmer-1.5:latest",
+      "case_id": "agentic.documents.rollout-readiness-reconciliation",
+      "system": "pi-rollout",
+      "seed": 42,
+      "before_failed": [
+        "conflict_resolution"
+      ],
+      "after_failed": [],
+      "source_grounding_pass": true,
+      "fully_accepted": false,
+      "updated_acceptance": true
+    },
+    {
+      "model": "muse-glimmer-1.5:latest",
+      "case_id": "agentic.documents.rollout-readiness-reconciliation",
+      "system": "canonical-rollout",
+      "seed": 314159,
+      "before_failed": [
+        "conflict_resolution"
+      ],
+      "after_failed": [],
+      "source_grounding_pass": true,
+      "fully_accepted": false,
+      "updated_acceptance": true
+    },
+    {
+      "model": "muse-glimmer-1.5:latest",
+      "case_id": "agentic.documents.rollout-readiness-reconciliation",
+      "system": "pi-rollout",
+      "seed": 314159,
+      "before_failed": [
+        "conflict_resolution"
+      ],
+      "after_failed": [],
+      "source_grounding_pass": true,
+      "fully_accepted": false,
+      "updated_acceptance": true
+    }
+  ],
+  "positions_by_family": {
+    "summarization": 72,
+    "general_knowledge": 240,
+    "source_grounded_writing": 48,
+    "coding": 360,
+    "log_investigation": 144,
+    "multi_format_documents": 120,
+    "practical_text": 48
+  },
+  "rules_sha256": {
+    "log_verification.py": "7fcd560ff83a47732de86404416de21c7e36b464cbefa22f8788daaffe0fdfa6",
+    "rollout_verification.py": "370f8d4a88cf25b8bd47e2598da61cbb5b5041a086606aa10064a616d3001e4e",
+    "multi_format_transfer_v021.py": "4cb55ea79125d158c40287bc80e24ce9586e8bec3e0125104d152237527e9bf1",
+    "multi_format_document_analysis.py": "8957d3940e4925d83d58286fb947bd4dd80876bf85acfd9d89c0594d118330bc",
+    "log_incident_v05.py": "84e6bdcd6c4ae080a9b1b03c5eff965b45a4f864d0b820086c47cd187061374b",
+    "checks.py": "1a322df3170c6ef17078a957765a0d550c792284507d05ac19f8068d986552ac"
+  }
+}

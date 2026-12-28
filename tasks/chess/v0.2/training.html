@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPT_HASH'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Zug für Zug · Partietraining</title>
+<style>
+:root{color-scheme:light;--green:#164b40;--ink:#163c34;--muted:#546b62;--paper:#faf8f2;--line:#d4ded5}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1150px,93vw);background:var(--paper);color:var(--ink);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,footer,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:80px;border-bottom:1px solid var(--line)}
+.brand{font:600 24px/1.1 Georgia,serif;letter-spacing:-.7px;display:flex;gap:10px;align-items:center}
+.brand span{font:30px/1 Georgia,serif;color:var(--green)}
+select,button{font:inherit;color:inherit;cursor:pointer}
+select{max-width:60%;padding:8px 26px 8px 8px;border:0;border-radius:4px;background:transparent;font-size:15px;font-weight:600;text-align-last:right}
+:focus-visible{outline:3px solid #b96720;outline-offset:3px}
+main{display:grid;grid-template-columns:min(49%,66vh) minmax(0,1fr);align-items:center;gap:clamp(34px,6vw,86px);padding:clamp(20px,5vh,52px) 0}
+figure{margin:0;min-width:0}
+.frame{padding:1.5% 1.5% 4.7% 4.7%;border-radius:11px;background:#1f433b;box-shadow:0 12px 30px -20px #21342966}
+.surface{position:relative;aspect-ratio:1/1}
+img,.overlay{width:100%;height:100%;display:block;position:absolute;inset:0}
+img{pointer-events:none;user-select:none}
+.axis{position:absolute;display:grid;place-items:center;align-items:center;pointer-events:none;color:#f3f4ea;font:500 clamp(11px,1vw,14px)/1 system-ui}
+.files{grid-template-columns:repeat(8,1fr);width:100%;height:5%;top:100%;left:0}
+.ranks{grid-template-rows:repeat(8,1fr);height:100%;width:5%;left:-5%;top:0}
+.overlay{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.square{display:block;position:relative;padding:0;appearance:none;border:0;background:transparent;border-radius:0;touch-action:manipulation}
+.square:focus-visible{outline:3px solid #144fac;outline-offset:-3px}
+
+
+.square:disabled{cursor:default}
+.square.moving{z-index:2;overflow:visible}
+.moving img{filter:drop-shadow(0 4px 3px #14261d55)}
+.square.landing{box-shadow:inset 0 0 0 3px #99600c}
+@media(hover:hover){.square:enabled:hover{background:#ffdf608c;box-shadow:inset 0 0 0 2px #73551e}}
+figcaption{font-size:14px;min-height:2em;text-align:center;padding:11px 0 0;font-variant-numeric:tabular-nums;color:var(--muted)}
+article{max-width:475px;padding-bottom:0;min-width:0}
+.row{color:var(--muted);font-size:13px;font-weight:630;letter-spacing:.035em}
+#steps{display:flex;gap:5px;margin:9px 0 25px}
+#steps span{flex:1;background:#d9e3da;height:4px;border-radius:4px}
+#steps .past{background:var(--green)}
+#steps .active{background:#ba8019}
+h1{font:normal clamp(31px,3.05vw,43px)/1.08 Georgia,serif;text-wrap:balance;letter-spacing:-.03em;margin:15px 0 20px}
+p{margin:0 0 15px}
+#intro{font-size:clamp(17px,1.54vw,20px)}
+#feedback{font-size:16px;border-left:3px solid #d5ad5d;padding:2px 0 2px 14px;color:#42594f}
+#feedback.hint{color:#804425;border-color:#bc7250}
+
+
+.actions{margin-top:24px;justify-content:flex-start;gap:24px}
+.actions button{border:0;background:transparent;padding:10px 0;font-size:15px;font-weight:630}
+
+
+
+#back{color:var(--muted);font-weight:500}
+footer{padding:14px 0 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:760px){
+body{width:min(94vw,465px);font-size:16px}
+header{height:52px;gap:4px}.brand{font-size:18px;gap:4px}.brand span{font-size:22px}
+select{font-size:13px;padding:8px 0;max-width:62%}
+main{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 0}
+figure{width:min(100%,46svh);margin:auto}figcaption{padding:6px 0 0;font-size:13px}
+article{padding:0;max-width:100%}.row{font-size:12px}#steps{margin:6px 0 12px}
+h1{font-size:clamp(25px,6.6vw,32px);margin:10px 0 13px}
+#intro,#feedback.revealed{font-size:16px;line-height:1.42}#feedback{font-size:15px}
+p{margin-bottom:10px}.actions{margin-top:12px}#action.go{padding:12px 17px}
+.actions button{min-height:42px}
+footer{display:block;font-size:11px}footer span{display:block;margin:4px 0}
+}
+
+main{min-height:min(700px,calc(100svh - 148px))}
+.square img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.square:enabled{touch-action:none}
+
+.square.origin{box-shadow:inset 0 0 0 4px #c6840a}
+.square.target:after{content:'';position:absolute;inset:36%;border-radius:100%;background:#06392c70}
+.square.take:after{inset:3%;background:transparent;border:4px solid #774c11aa}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#buttons,.actions{gap:12px;flex-wrap:wrap;justify-content:flex-start;display:flex}
+#buttons button{background:var(--green);color:white;border:0;border-radius:8px;padding:12px 21px;font-weight:600}
+#buttons button:hover{background:#0d352c}
+#buttons .candidate{font:600 19px/1.3 Georgia,serif;min-width:108px;padding:12px 18px}
+#buttons .candidate:hover{background:#276658}
+.actions{margin-top:8px;gap:20px;align-items:center}
+
+#feedback:empty,#buttons:empty,.actions:has([hidden]+[hidden]+[hidden]){display:none}
+#intro{margin-bottom:12px}
+#steps{margin-bottom:18px}
+#question{margin:0 0 14px}
+figcaption{min-height:64px}
+#travel{color:var(--ink);font-weight:600;line-height:2}
+#replay{background:none;border:0;padding:2px 3px 2px 12px;color:var(--green);font-weight:600}
+#replay:hover{text-decoration:underline;text-underline-offset:3px}
+#replay:disabled{cursor:default;opacity:.65}
+@media(max-width:760px){figcaption{min-height:56px}}
+#feedback{margin-bottom:16px}
+#side{font-weight:600}
+#reveal{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){main{min-height:0}#buttons button{padding:10px 15px}#steps{margin-bottom:12px}#feedback{margin-bottom:10px}#buttons .candidate{flex:1}.actions{margin-top:3px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span aria-hidden="true">♞</span>Zug für Zug</div>
+ <select id="topics" aria-label="Stellung wählen"></select>
+</header>
+<main>
+ <figure>
+  <div class="frame"><div class="surface">
+   <div class="axis ranks" aria-hidden="true"></div>
+   <div class="axis files" aria-hidden="true"></div>
+   <div class="overlay" id="squares" role="group" aria-label="Schachbrett. Pfeiltasten zum Bewegen, Eingabe wählt Start und Ziel."></div>
+   <svg viewBox="0 0 800 800" aria-hidden="true"><defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#aa361a"/></marker></defs><g id="arrows" stroke="#aa361a" stroke-width="14" opacity=".85"></g></svg>
+  </div></div>
+  <figcaption>
+   <div><span id="side"></span><span id="notation"></span></div>
+   <div><span id="travel" aria-live="polite"></span><button type="button" id="replay" hidden>↻ Wiederholen</button></div>
+  </figcaption>
+ </figure>
+ <article>
+  <div class="row"><span id="lesson"></span><span id="step"></span></div>
+  <div id="steps" aria-hidden="true"></div>
+  <section aria-live="polite" aria-atomic="true">
+   <h1 id="question"></h1>
+   <p id="intro"></p>
+   <p id="feedback"></p>
+  </section>
+  <div id="buttons"></div>
+  <div class="actions">
+   <button id="hint" type="button">Hinweis</button>
+   <button id="reveal" type="button">Zeig es mir</button>
+   <button id="back" type="button">← Zurück</button>
+  </div>
+ </article>
+</main>
+<footer><span>Partietraining · Deutsche Zugnotation · Das Brett bleibt in deiner Blickrichtung.</span><span>Figuren von Cburnett · CC BY-SA 3.0</span></footer>
+<script id="data" type="application/json">COURSE_DATA</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {lessons,icons}=JSON.parse(el('data').textContent);
+const topics=el('topics'),grid=el('squares'),buttons=el('buttons');
+lessons.forEach((unit,i)=>topics.add(new Option(unit.id+' · '+unit.title,i)));
+let index,unit,state,historyStack,position,legal,selected,focus,down;
+const side=white=>white?'Weiß':'Schwarz';
+const cells=new Map();
+const replay=el('replay'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let flight=null;
+const branch=()=>unit.branches[state.path];
+const fileRank=(white)=>white?['abcdefgh','87654321']:['hgfedcba','12345678'];
+function axes(){
+ const [files,ranks]=fileRank(unit.board.white);
+ for(const [name,letters] of [['files',files],['ranks',ranks]]){
+  document.querySelector('.'+name).replaceChildren(...Array.from(letters,a=>{
+   const s=document.createElement('span');s.textContent=a;return s;
+  }));
+ }
+ cells.clear();grid.replaceChildren();
+ for(const rank of ranks)for(const file of files){
+  const key=file+rank,btn=document.createElement('button');
+  btn.type='button';btn.className='square';btn.dataset.square=key;
+  btn.style.backgroundColor=('abcdefgh'.indexOf(file)+Number(rank))%2?'#91ac98':'#f5ebd7';
+  btn.onclick=()=>pick(key);
+  cells.set(key,btn);grid.append(btn);
+ }
+}
+function setFocus(key,move=false){
+ if(cells.has(focus))cells.get(focus).tabIndex=-1;
+ focus=key;const cell=cells.get(focus);cell.tabIndex=0;
+ if(move)cell.focus({preventScroll:true});
+}
+grid.onkeydown=e=>{
+ if(e.key==='Escape'){clearPick();return}
+ const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
+ if(!d)return;
+ e.preventDefault();
+ const keys=[...cells.keys()],i=keys.indexOf(e.target.dataset.square),j=i+d;
+ if(j>=0&&j<64&&(Math.abs(d)>1||Math.floor(i/8)===Math.floor(j/8)))setFocus(keys[j],true);
+};
+grid.onpointerdown=e=>{down=legal&&e.target.dataset.square};
+grid.onpointercancel=()=>{down=null};
+grid.onpointerup=e=>{
+ const start=down;down=null;
+ const end=document.elementFromPoint(e.clientX,e.clientY)?.dataset.square;
+ if(!legal||!start||!end||end===start||!Object.keys(legal).some(m=>m.startsWith(start)))return;
+ e.preventDefault();
+ // A touch browser can also dispatch a synthetic click to the source square.
+ const cancel=x=>{if(x.detail){x.stopImmediatePropagation();x.preventDefault()}};
+ grid.addEventListener('click',cancel,{once:true,capture:true});
+ setTimeout(()=>grid.removeEventListener('click',cancel,true),180);
+ selected=start;pick(end);
+};
+function draw(board){
+ position=board;
+ for(const [k,btn] of cells){
+  const p=icons[board.pieces[k]],last=board.last;
+  btn.className='square';btn.tabIndex=-1;btn.disabled=!legal;
+  btn.style.backgroundImage=last&&(last.slice(0,2)===k||last.slice(2,4)===k)?'linear-gradient(#ffce446b,#ffce446b)':'none';
+  btn.setAttribute('aria-label',k+' · '+(p?.name||'leer'));btn.replaceChildren();
+  if(p){
+   const im=new Image();im.src=p.src;im.alt='';im.draggable=false;
+   btn.append(im);
+  }
+ }
+ if(legal)setFocus([...cells.keys()].find(k=>Object.keys(legal).some(m=>m.startsWith(k))));
+ const xy=s=>{const i=[...cells.keys()].indexOf(s);return [i%8*100+50, Math.floor(i/8)*100+50]};
+ el('arrows').replaceChildren();
+ for(const a of board.arrows||[]){
+  const [x,y]=xy(a.slice(0,2)),[u,v]=xy(a.slice(2));
+  const len=Math.hypot(u-x,v-y),ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+  for(const [k,n] of Object.entries({x1:x+26*(u-x)/len,y1:y+26*(v-y)/len,x2:u-24*(u-x)/len,y2:v-24*(v-y)/len,'marker-end':'url(#tip)'}))ln.setAttribute(k,n);
+  el('arrows').append(ln);
+ }
+ el('side').textContent=side(board.white)+' am Zug';
+}
+// A change of variation starts at the shared root. Never slide between unrelated boards.
+function pathFor(s){
+ const br=unit.branches[s.path];
+ if(s.mode==='reply')return [unit.board,br.candidate,...br.frames.slice(0,br.offset)];
+ if(s.mode==='line')return [s.n?br.frames[s.n-1]:br.candidate,br.frames[s.n]];
+ return [];
+}
+function describe(before,after){
+ const move=after.last,from=move.slice(0,2),to=move.slice(2,4);
+ const name=icons[before.pieces[from]].name.replace(', ',' · ');
+ const promoted=move[4]?' = '+icons[move[4]].name.split(', ')[1]:'';
+ return name+' '+from+' → '+to+promoted;
+}
+function lockBoard(busy){
+ grid.inert=document.querySelector('article').inert=busy;
+ replay.disabled=busy;
+ down=null;
+}
+function stopFlight(){
+ flight?.cancel();flight=null;
+ lockBoard(false);
+}
+function playPath(path,finish,{reset=false,manual=false}={}){
+ if(flight)return;
+ if(!path.length||(!manual&&reduced.matches)||!grid.animate){finish();return}
+ lockBoard(true);
+ replay.hidden=false;
+ const bounds=grid.getBoundingClientRect();
+ if(bounds.top<0||bounds.bottom>innerHeight){
+  grid.scrollIntoView({block:'nearest',behavior:'instant'});
+ }
+ function step(i){
+  const before=path[i-1],after=path[i],move=after.last;
+  const from=cells.get(move.slice(0,2)),to=cells.get(move.slice(2,4));
+  draw({...before,last:move,arrows:[]});
+  from.classList.add('moving');to.classList.add('landing');
+  const keys=[...cells.keys()],a=keys.indexOf(move.slice(0,2)),b=keys.indexOf(move.slice(2,4));
+  const dx=b%8-a%8,dy=Math.floor(b/8)-Math.floor(a/8);
+  const delay=i>1?420:reset?650:150;
+  const duration=Math.min(900,510+85*Math.hypot(dx,dy));
+  el('side').textContent=reset&&i===1?'Wieder in der Ausgangsstellung':
+   path.length>2?'Zug '+i+' von '+(path.length-1):'Zug '+before.number;
+  el('notation').textContent='';
+  el('travel').textContent=describe(before,after);
+  // The target stays occupied until the arriving piece replaces it at landing.
+  flight=from.firstChild.animate([
+   {transform:'translate(0,0)'},
+   {transform:'translate('+dx*100+'%,'+dy*100+'%)'}
+  ],{delay,duration,easing:'cubic-bezier(.36,0,.24,1)',fill:'both'});
+  flight.onfinish=event=>{
+   if(event.target!==flight)return;
+   flight=null;
+   if(i+1<path.length)step(i+1);
+   else{lockBoard(false);finish()}
+  };
+ }
+ step(1);
+}
+function note(text,hint=false){
+ el('feedback').className=hint?'hint':'';
+ el('feedback').textContent=text;
+}
+function action(text,fn,cls=''){
+ const button=document.createElement('button');
+ button.type='button';button.textContent=text;button.className=cls;
+ button.onclick=fn;buttons.append(button);
+}
+function clearPick(){
+ selected=null;
+ for(const b of cells.values())b.classList.remove('origin','target','take');
+}
+function pick(k){
+ if(!legal||flight)return;
+ setFocus(k);
+ const moves=Object.keys(legal);
+ if(selected===k){clearPick();return}
+ if(selected){
+  const matches=moves.filter(m=>m.startsWith(selected+k));
+  if(matches.length>1){
+   legal=null;replay.disabled=true;el('hint').hidden=el('reveal').hidden=true;buttons.replaceChildren();note('In welche Figur möchtest du umwandeln?');
+   for(const m of matches)action(icons[m[4]].name.split(', ')[1],()=>{render();attempt(m)});
+   action('Abbrechen',()=>render());
+   buttons.firstChild.focus({preventScroll:true});return;
+  }
+  if(matches.length===1){clearPick();attempt(matches[0]);return}
+ }
+ const allowed=moves.filter(m=>m.startsWith(k));
+ if(!allowed.length){
+  note(selected?'Dieser Zug ist hier nicht legal. Wähle ein markiertes Ziel oder eine andere Figur.':'Wähle zuerst eine bewegliche Figur von '+side(position.white)+'.',true);
+  return;
+ }
+ clearPick();selected=k;cells.get(k).classList.add('origin');
+ for(const m of allowed){
+  const t=m.slice(2,4);cells.get(t).classList.add('target');
+  if(position.pieces[t])cells.get(t).classList.add('take');
+ }
+}
+function attempt(move){
+ const label=legal[move];
+ if(state.mode==='choice'){
+  const p=unit.branches.findIndex(b=>b.move===move);
+  if(p<0)return note(label+' ist legal. Für diesen Vergleich sind nur die beiden vorgeschlagenen Züge untersucht.',true);
+  go({mode:'reply',path:p,choice:p});
+ }else if(move===branch().response){
+  go({...state,mode:'line',n:branch().offset,found:true});
+ }else{
+  note(label+' · '+(branch().notes[move]||'Ein legaler Zug. Für die gezeigte Idee suchen wir eine andere Antwort. Versuch es noch einmal oder nutze den Hinweis.'),true);
+ }
+}
+function go(next){
+ const keyboard=document.activeElement?.matches(':focus-visible');
+ playPath(pathFor(next),()=>{
+  historyStack.push(state);state=next;render();
+  if(keyboard)(legal?cells.get(focus):buttons.firstChild)?.focus({preventScroll:true});
+ },{reset:next.mode==='reply'&&state.mode!=='choice'});
+}
+function render(){
+ clearPick();buttons.replaceChildren();note('');
+ const q=el('question'),intro=el('intro'),s=state,br=branch();
+ const choice=s.mode==='choice',reply=s.mode==='reply',done=s.mode==='done',first=s.path===s.choice;
+ legal=choice?unit.legal:reply?br.legal:null;
+ el('lesson').textContent=unit.id+' / '+lessons.length+' · '+unit.phase;
+ el('step').textContent=choice?'Deine Wahl':done?'Fazit':first?'Dein Zug':'Vergleich';
+ el('back').hidden=historyStack.length===0;
+ el('hint').hidden=el('reveal').hidden=!reply;
+ el('hint').textContent='Hinweis';
+ el('steps').replaceChildren(...Array.from({length:4},(_,i)=>{
+  const segment=document.createElement('span'),at=choice?0:done?3:first?1:2;
+  segment.className=i<at||done?'past':i===at?'active':'';
+  return segment;
+ }));
+ const sequence=showBoard();
+ if(choice){
+  q.textContent=unit.title;intro.textContent=unit.intro;
+  unit.branches.forEach((b,p)=>action(b.name,()=>attempt(b.move),'candidate'));
+  note('Spiele einen der beiden Züge am Brett oder wähle ihn unten.');
+ }else if(reply){
+  q.textContent=(first?'Nach ':'Und nach ')+sequence.join(' ')+'?';
+  intro.textContent=br.prompt;
+  note('Spiele jetzt für '+side(br.start.white)+'. Figur und Ziel anklicken oder die Figur ziehen.');
+  let count=0;
+  el('hint').onclick=()=>{
+   count++;note(count===1?br.hint:br.pieceHint+' · '+br.hint,true);
+   el('hint').textContent='Figur zeigen';
+   if(count===2){pickHint(br.response.slice(0,2));el('hint').hidden=true}
+  };
+  el('reveal').onclick=()=>go({...s,mode:'line',n:br.offset,found:false});
+ }else if(!done){
+  const f=br.frames[s.n];
+  q.textContent=(s.n===br.offset?(s.found?'Gefunden · ':'Auflösung · '):'')+f.label;
+  intro.textContent=f.text;
+  if(s.n<br.frames.length-1)action('Nächster Zug →',()=>go({...s,n:s.n+1}));
+  else if(first)action('Jetzt mit '+unit.branches[1-s.choice].name+' beginnen →',()=>go({mode:'reply',path:1-s.choice,choice:s.choice}));
+  else action('Zurück zur Ausgangsfrage →',()=>go({mode:'done',choice:s.choice}));
+ }else{
+  const selected=unit.branches[s.choice].name;
+  q.textContent=unit.status==='near'?'Was macht den Unterschied?':unit.status==='first'||unit.status==='second'?
+   'Besser ist hier '+unit.branches[unit.status==='first'?0:1].name:'Die Frage bleibt offen';
+  intro.textContent=unit.takeaway;
+  note('Deine Wahl war '+selected+'.');
+  action(index<lessons.length-1?'Nächste Stellung →':'Von vorn beginnen',()=>start((index+1)%lessons.length));
+ }
+}
+function showBoard(){
+ const s=state,br=branch(),choice=s.mode==='choice',reply=s.mode==='reply',done=s.mode==='done';
+ draw(choice||done?unit.board:reply?br.start:br.frames[s.n]);
+ const path=pathFor(s);
+ replay.hidden=!path.length||!grid.animate;
+ replay.disabled=false;
+ replay.textContent=reduced.matches?'▷ Abspielen':path.length>2?'↻ Beide Züge':'↻ Wiederholen';
+ replay.title=path.length>2?'Zug und Antwort wiederholen':'Zug wiederholen';
+ el('travel').textContent=path.length?describe(path.at(-2),path.at(-1)):'';
+ const sequence=choice||done?[]:[br.name,...br.frames.slice(0,reply?br.offset:s.n+1).map(f=>f.label)];
+ let number=unit.board.number,onWhite=unit.board.white;
+ const label=sequence.map((san,i)=>{
+  const move=(onWhite?number+'. ':i===0?number+'… ':'')+san;
+  if(!onWhite)number++;onWhite=!onWhite;return move;
+ }).join(' ');
+ el('notation').textContent=' · '+(label||'Zug '+number);
+ return sequence;
+}
+replay.onclick=()=>{
+ const origin=selected,keyboard=replay.matches(':focus-visible');
+ playPath(pathFor(state),()=>{
+  showBoard();
+  if(origin){clearPick();pick(origin)}
+  if(keyboard)replay.focus({preventScroll:true});
+ },{manual:true});
+};
+function pickHint(square){clearPick();pick(square)}
+function start(i){
+ stopFlight();
+ index=i;unit=lessons[i];topics.selectedIndex=index;historyStack=[];
+ state={mode:'choice'};axes();render();
+}
+function fromLink(){start(Math.max(0,lessons.findIndex(x=>x.id===location.hash.slice(1))))}
+topics.onchange=()=>start(topics.selectedIndex);
+el('back').onclick=()=>{if(!flight&&historyStack.length){state=historyStack.pop();render()}};
+window.onhashchange=fromLink;
+fromLink();
+</script>
+</body></html>

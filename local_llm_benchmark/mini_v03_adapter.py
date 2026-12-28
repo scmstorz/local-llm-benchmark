@@ -278,6 +278,9 @@ def start_mini_v03_run(
     run_dir.mkdir(parents=False, exist_ok=False)
     workspace = run_dir / "workspace"
     shutil.copytree(loaded["fixture_root"], workspace)
+    if loaded["protocol"].get("repository_tools"):
+        from . import repository_tools
+        repository_tools.install(workspace, loaded["case"]["candidate_context"]["files"])
 
     messages: list[dict[str, str]] = [
         {"role": "system", "content": loaded["system_prompt"]},

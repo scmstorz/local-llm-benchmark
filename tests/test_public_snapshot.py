@@ -135,11 +135,19 @@ class PublicSnapshotPolicyTests(unittest.TestCase):
             root = Path(directory)
             names = [
                 "SESSION_HANDOFF.md",
+                "INTERNAL_LEARNING_CASE_STUDY.md",
+                "tmp/research-note.md",
+                "docs/chess-coach-studienjournal.md",
+                "docs/practical-text-review-v0.2.md",
+                "tasks/refusal/v0.1/intensity.de.json",
+                "local_llm_benchmark/refusal_suite.py",
+                "tests/test_refusal_audit.py",
                 "tasks/studies/practical-model-profiles-v0.1.draft.json",
                 "tasks/studies/practical-profile-calibration-v0.1.draft.json",
                 "tasks/workflow-drafts/offline-writing-v0.1/conditions.draft.json",
             ]
             for name in names:
+                self.assertFalse(is_public(name), name)
                 path = root / name
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text("{}\n", encoding="utf-8")

@@ -321,6 +321,10 @@ def prepare_pi_v03_agent_run(
         public_test_command=public_test_command,
         maximum_write_bytes=loaded["artifact_contract"]["maximum_bytes"],
     )
+    if protocol.get("repository_tools"):
+        from . import repository_tools
+        policy["inspection_prefix"] = repository_tools.prefix(public_test_command)
+        policy["inspection_hashes"] = repository_tools.install(workspace, policy["readable_paths"])
     write_json(policy_path, policy)
     timeout_seconds = protocol["normal_capability_limits"][
         "maximum_active_wall_time_seconds"
