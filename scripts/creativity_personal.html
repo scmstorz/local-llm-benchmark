@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Lesetest · Mit diesem Entwurf weiterarbeiten?</title>
+<style>
+:root{color-scheme:light;--bg:#f4f4ef;--sheet:#fffffd;--ink:#172e31;--sub:#4c6163;--line:#cbd6d1;--accent:#116358;--tint:#e7f2eb;--focus:#b75a1c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100% - 32px, 800px);margin:28px auto 50px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--sheet);border:1px solid var(--line);border-radius:8px;line-height:1.3;padding:11px 16px;font-weight:600}
+button:hover:not(:disabled),label:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible,label:has(:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.primary{color:#fff;background:var(--accent);border-color:var(--accent)}
+.primary:hover:not(:disabled){background:#08483f}
+header,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:19px}
+.brand{font-weight:750;letter-spacing:-.4px;font-size:1.15rem}
+.badge,.eyebrow{font-size:.77rem;letter-spacing:.105em;text-transform:uppercase;font-weight:720;color:var(--accent)}
+nav{gap:7px;flex-wrap:nowrap}
+nav button{flex:1;padding:8px 0;font-weight:550;font-size:.95rem;background:none}
+nav .filled{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+nav button[aria-current=step]{background:var(--ink);color:#fff;border-color:var(--ink)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.65rem,4vw,2.1rem);letter-spacing:-.035em;line-height:1.16;margin:9px 0 16px;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-size:1.15rem;line-height:1.3}
+.muted,footer,.status{font-size:.91rem;color:var(--sub)}
+.card{background:var(--sheet);border-radius:15px;box-shadow:0 3px 14px #132f2810;border:1px solid #dfe4de;overflow:hidden}
+.block{padding:clamp(18px,4vw,32px)}
+.brief{background:#edf2ee;border-bottom:1px solid var(--line)}
+#task{font-size:1.01rem;line-height:1.53;white-space:pre-wrap;overflow-wrap:anywhere}
+#system{margin-top:12px}
+#text{font-family:Georgia,"Times New Roman",serif;font-size:1.185rem;line-height:1.6;overflow-wrap:anywhere;margin-top:12px;white-space:pre-wrap}
+#vote{border-top:1px solid var(--line)}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend{font-size:1.23rem;letter-spacing:-.02em;line-height:1.35;font-weight:680;padding:0}
+#prompt{margin-top:5px}
+.options{display:flex;gap:9px;margin:17px 0 12px;flex-wrap:wrap}
+label{display:flex;align-items:center;gap:8px}
+.options label{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:12px;font-weight:600;cursor:pointer;flex:auto;justify-content:center}
+.options label:hover{border-color:var(--accent)}
+input{accent-color:var(--accent);width:18px;height:18px;margin:0;flex-shrink:0}
+label:has(:checked){color:var(--accent);font-weight:710}
+.options label:has(:checked){background:var(--tint);border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.known{display:inline-flex;font-size:.92rem;color:var(--sub);padding:4px 0;cursor:pointer}
+textarea{width:100%;display:block;padding:10px 12px;min-height:54px;border:1px solid var(--line);border-radius:8px;background:#fff;resize:vertical;font-size:1rem;margin:6px 0 21px}
+#why{margin-top:19px}
+footer{padding:14px 0}
+#summary p,#finish{margin:10px 0 17px}
+#export{font:1rem/1.55 ui-monospace,Menlo,monospace;min-height:222px;overflow-wrap:anywhere;margin-bottom:12px}
+#jump{display:flex;flex-direction:column;gap:6px;margin:18px 0}
+#jump button{display:flex;justify-content:space-between;gap:14px;font-weight:500;text-align:left;overflow-wrap:anywhere}
+#jump button strong{color:var(--accent);text-align:right}
+#copyState{min-height:25px;margin:11px 0}
+[hidden]{display:none!important}
+@media(max-width:600px){main{width:calc(100% - 20px);margin-top:16px}.options{display:grid}.options label{justify-content:flex-start}.bar{gap:6px}.bar button{font-size:.93rem;padding:11px 12px}#text{font-size:1.12rem}.brief{padding:17px}nav{width:100%}header{margin-bottom:12px}#jump button{font-size:.91rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">Lesetest &nbsp;·&nbsp; <span class="muted" id="progress"></span></div>
+<nav id="tabs" aria-label="Zu einem Text wechseln"></nav>
+</header>
+<section class="card" id="reader">
+<div class="block brief">
+<p class="eyebrow" id="label"></p>
+<h1 tabindex="-1" id="title"></h1>
+<p id="task"></p>
+<p id="system" class="muted"></p>
+</div>
+<article class="block"><h2 class="eyebrow">Fassung</h2><div id="text"></div></article>
+<section id="vote" class="block">
+<fieldset>
+<legend>Würdest du mit dieser Fassung weiterarbeiten oder von vorn anfangen?</legend>
+<p id="prompt" class="muted">Du bist für die Abgabe verantwortlich und kannst noch redigieren. Entscheide nach deinem eigenen Urteil.</p>
+<div class="options">
+<label><input name="vote" type="radio" value="weiter">Weiterarbeiten</label>
+<label><input name="vote" type="radio" value="neu">Neu anfangen</label>
+<label><input name="vote" type="radio" value="offen">Unentschieden</label>
+</div>
+<label class="known"><input name="vote" type="radio" value="bekannt">Diese Fassung kannte ich schon · auslassen</label>
+</fieldset>
+<label for="note" id="why" class="muted">Was gab den Ausschlag? Ein Stichwort genügt. Optional.</label>
+<textarea id="note" rows="1" maxlength="800" placeholder="Deine Notiz"></textarea>
+<div class="bar"><button id="prev">Zurück</button><button class="primary" id="next" disabled>Nächster Text →</button></div>
+</section>
+</section>
+<section class="card block" hidden id="summary">
+<div class="badge">Deine Auswahl</div>
+<h1 id="done" tabindex="-1">Alle sechs Texte gelesen</h1>
+<p>Zum Ändern einen Text anklicken. Zum Abschließen die Entscheidungen kopieren und hier im Chat einfügen. Die Seite verschickt nichts.</p>
+<div id="jump"></div>
+<label for="export" class="muted">Zum Einfügen in den Chat</label>
+<textarea id="export" readonly rows="8"></textarea>
+<div class="bar"><button id="back">Zurück zum Lesen</button><button class="primary" id="copy">Entscheidungen kopieren</button></div>
+<div class="status" id="copyState" role="status"></div>
+</section>
+<footer id="storage"></footer>
+<noscript>Zum Ausfüllen bitte diese Datei im Browser mit JavaScript öffnen.</noscript>
+</main>
+<script type="application/json" id="cases">__ITEMS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {items,code}=JSON.parse($("cases").textContent);
+const key="lesetest-"+code, n=items.length;
+const votes=Array.from(document.querySelectorAll('input[name="vote"]'));
+const options={weiter:"Weiterarbeiten",neu:"Neu anfangen",offen:"Unentschieden",bekannt:"Schon bekannt"};
+const blank=()=>({pos:0,answers:items.map(()=>({vote:"",note:""}))});
+let state=blank();
+try{
+ const old=JSON.parse(localStorage.getItem(key));
+ if(old && Number.isInteger(old.pos) && old.pos>=0 && old.pos<=n && Array.isArray(old.answers) &&
+    old.answers.length===n && old.answers.every(a=>a && (a.vote==="" || Object.hasOwn(options,a.vote)) && typeof a.note==="string")) state=old;
+}catch(_error){}
+function save(){
+ try{
+  localStorage.setItem(key,JSON.stringify(state));
+  $("storage").textContent="Stand in diesem Browser gespeichert. Du kannst dieselbe Datei später wieder öffnen.";
+ }catch(_error){
+  $("storage").textContent="Dieser Browser kann hier nicht speichern. Bitte lass den Tab offen, bis du fertig bist.";
+ }
+}
+function button(text,action){
+ const el=document.createElement("button");el.type="button";el.textContent=text;el.addEventListener("click",action);return el;
+}
+function update(){
+ const count=state.answers.filter(a=>a.vote).length;
+ $("progress").textContent=count+" von "+n+" entschieden";
+ $("tabs").replaceChildren();
+ state.answers.forEach((a,i)=>{
+  const el=button(String(i+1)+(a.vote?" ✓":""),()=>show(i));
+  el.className=a.vote?"filled":"";
+  el.setAttribute("aria-label","Text "+(i+1)+(a.vote?", entschieden":""));
+  if(i===state.pos) el.setAttribute("aria-current","step");
+  $("tabs").append(el);
+ });
+ if(state.pos<n){
+  $("next").disabled=!state.answers[state.pos].vote;
+  $("next").textContent=count===n?"Zur Übersicht →":"Nächster Text →";
+ }
+ save();
+}
+function show(index,move=true){
+ if(index===n && state.answers.some(a=>!a.vote)) index=state.answers.findIndex(a=>!a.vote);
+ state.pos=index;
+ $("reader").hidden=index===n;
+ $("summary").hidden=index!==n;
+ if(index<n){
+  const item=items[index],a=state.answers[index];
+  $("label").textContent="Auftrag "+(index+1)+" von "+n;
+  $("title").textContent=item.title;
+  $("task").textContent=item.task;
+  $("system").textContent=item.system;
+  $("text").textContent=item.answer;
+  votes.forEach(v=>{v.checked=a.vote===v.value});
+  $("note").value=a.note;
+  $("prev").disabled=index===0;
+ }else{
+  $("jump").replaceChildren();
+  const lines=state.answers.map((a,i)=>{
+   const el=button((i+1)+" · "+items[i].title.split(" · ").pop(),()=>show(i));
+   const value=document.createElement("strong");
+   value.textContent=options[a.vote];el.append(value);$("jump").append(el);
+   return "L"+(i+1)+" "+a.vote+(a.note.trim()?" — "+a.note.trim().replace(/\s+/g," "):"");
+  });
+  $("export").value=["Lesetest "+code,...lines].join("\n");
+  $("copyState").textContent="";
+ }
+ update();
+ if(move){$(index===n?"done":"title").focus({preventScroll:true});window.scrollTo(0,0)}
+}
+votes.forEach(v=>v.addEventListener("change",()=>{
+ if(v.checked && state.pos<n){state.answers[state.pos].vote=v.value;update()}
+}));
+$("note").addEventListener("input",()=>{state.answers[state.pos].note=$("note").value;save()});
+$("prev").onclick=()=>show(Math.max(0,state.pos-1));
+$("next").onclick=()=>{
+ if(!state.answers[state.pos].vote)return;
+ for(let shift=1;shift<n;shift++){
+  const i=(state.pos+shift)%n;
+  if(!state.answers[i].vote){show(i);return}
+ }
+ show(n);
+};
+$("back").onclick=()=>show(n-1);
+$("copy").onclick=async()=>{
+ const area=$("export");
+ try{
+  await navigator.clipboard.writeText(area.value);
+  $("copyState").textContent="Kopiert. Jetzt im Chat einfügen.";
+ }catch(_error){
+  area.focus();area.select();
+  $("copyState").textContent="Der Text ist markiert. Bitte mit ⌘C oder Strg+C kopieren und im Chat einfügen.";
+ }
+};
+show(state.pos,false);
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+[
+  {
+    "name": "robit/nemotron-labs-cascade-3-30b-a3b:q8_0",
+    "digest": "ab9bc5828a249d63a47169b906d5c8ba84cb71b253265394259916ff0c3506de",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "think": true,
+    "prefix": "",
+    "renderer": "nemotron-3-nano",
+    "parser": "nemotron-3-nano",
+    "prior_profile": "cascade-3-30b-a3b-q8-0-thinking-ollama04025-v1",
+    "prior_cell": "c001",
+    "prior_plan_sha256": "837b9cc05d9838ada0c5d7f8c23c65614d393fce2ba5fe62a7d6cbecff541111"
+  },
+  {
+    "name": "gemma4:31b-mlx",
+    "digest": "a22a363052da770302019d5afab29bd967f9318e4377bddd297421189ea09d7d",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64
+    },
+    "think": true,
+    "prefix": "",
+    "renderer": "gemma4-large",
+    "parser": "gemma4",
+    "prior_profile": "gemma4-31b-thinking-ollama04017-workflow-v1",
+    "prior_cell": "position-002",
+    "prior_plan_sha256": "aad42e6124f86ec4130cbb28d842d43605a4a9ce0f2312f694732060a8d4c37b"
+  },
+  {
+    "name": "nemotron-3.5-lightning:30b-mlx",
+    "digest": "8b1474be6e54dc19eb7aa08bebfb9bda147c4b9ef9796a726131ad29ad15645a",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "think": true,
+    "prefix": "",
+    "renderer": "nemotron-3.5-nano",
+    "parser": "nemotron-3.5-nano",
+    "prior_profile": "lightning-thinking-ollama04017-comprehensive-v1",
+    "prior_cell": "position-005",
+    "prior_plan_sha256": "aad42e6124f86ec4130cbb28d842d43605a4a9ce0f2312f694732060a8d4c37b"
+  },
+  {
+    "name": "ornith-1.5:35b",
+    "digest": "9f3b89b2521908dd2e6f7a11fa368e62c8f89e1075f22604e4d1a76dd1240fcc",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "think": true,
+    "prefix": "",
+    "renderer": null,
+    "parser": null,
+    "prior_profile": "ornith15-thinking-ollama04017-comprehensive-v1",
+    "prior_cell": "position-006",
+    "prior_plan_sha256": "aad42e6124f86ec4130cbb28d842d43605a4a9ce0f2312f694732060a8d4c37b"
+  },
+  {
+    "name": "qwen3.8:27b-mlx",
+    "digest": "5642e97495e1a088883805981563dcdc4a040c2f53388b7a41d1f24d3622cf7e",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0
+    },
+    "think": "xhigh",
+    "prefix": "",
+    "renderer": "qwen3.8",
+    "parser": "qwen3.5",
+    "prior_profile": "qwen38-xhigh-ollama04017-core-v2",
+    "prior_cell": "position-068",
+    "prior_plan_sha256": "aad42e6124f86ec4130cbb28d842d43605a4a9ce0f2312f694732060a8d4c37b"
+  },
+  {
+    "name": "inkling-2-mini:26b-a5b-nvfp4",
+    "digest": "d183b1321cb57f018c738d2a826d70f575656fbcb7cec67f333d15b0f6a3d178",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "repeat_penalty": 1.0
+    },
+    "think": "max",
+    "prefix": "",
+    "renderer": "inkling2",
+    "parser": "inkling2",
+    "prior_profile": "inkling2-mini-max-ollama04017-core-proposed-v1",
+    "prior_cell": "position-260",
+    "prior_plan_sha256": "aad42e6124f86ec4130cbb28d842d43605a4a9ce0f2312f694732060a8d4c37b"
+  },
+  {
+    "name": "nemotron-3.5-bolt:74b-a9b",
+    "digest": "d6d3deeca27134af015d1ab4d57ee655dd6d624dbef4f5dfd18f4b54f76bb554",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "think": true,
+    "prefix": "",
+    "renderer": "nemotron-3.5-super",
+    "parser": "nemotron-3-nano",
+    "prior_profile": "bolt74b-thinking-ollama04017-core-proposed-v1",
+    "prior_cell": "position-261",
+    "prior_plan_sha256": "aad42e6124f86ec4130cbb28d842d43605a4a9ce0f2312f694732060a8d4c37b"
+  },
+  {
+    "name": "flint-1.1:40b-a2b-nvfp4",
+    "digest": "6b0c6f02bb3add72ad2a0e115330ae885cb6288971c962a184d32a8f11fb7c52",
+    "num_ctx": 262144,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0
+    },
+    "think": true,
+    "prefix": "",
+    "renderer": "flint",
+    "parser": "flint",
+    "prior_profile": "flint11-nvfp4-thinking-262k-suite-v1",
+    "prior_cell": "f001",
+    "prior_plan_sha256": "2c15311ce7981254fcc8f50c54f898e94f5bc580a7e01136c22ac402456cd5b6"
+  },
+  {
+    "name": "mistral-small3.2:24b-instruct-2506-q8_0",
+    "digest": "9b58e7bb625cc16ba3ff689a57b01fffa2557854712cc0094750cbcc02cae17a",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 0.15,
+      "top_p": 0.9,
+      "top_k": 40,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0
+    },
+    "think": null,
+    "prefix": "",
+    "renderer": null,
+    "parser": null,
+    "prior_profile": "small32-q8-ollama04022-technical-v1",
+    "prior_cell": "m001",
+    "prior_plan_sha256": "7919ead3edcd50b6df5968a447d665248206128b74ef39e8db7f630584d67028"
+  },
+  {
+    "name": "hf.co/mistralai/Ministral-3-14B-Reasoning-2512-GGUF:Q8_0",
+    "digest": "f6211072052ba4ddf3b08eb6b2c8b7971acad4e37270587db155de901a042f36",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.9,
+      "top_k": 40,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0
+    },
+    "think": null,
+    "prefix": "# HOW YOU SHOULD THINK AND ANSWER\n\nFirst draft your thinking process (inner monologue) until you arrive at a response. Format your response using Markdown, and use LaTeX for any mathematical equations. Write both your thoughts and the response in the same language as the input.\n\nYour thinking process must follow the template below:[THINK]Your thoughts or/and draft, like working through an exercise on scratch paper. Be as casual and as long as you want until you are confident to generate the response to the user.[/THINK]Here, provide a self-contained response.",
+    "renderer": null,
+    "parser": null,
+    "prior_profile": "ministral_reasoning-q8-ollama04022-technical-v1",
+    "prior_cell": "m002",
+    "prior_plan_sha256": "7919ead3edcd50b6df5968a447d665248206128b74ef39e8db7f630584d67028"
+  },
+  {
+    "name": "muse-glimmer-1.5:latest",
+    "digest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 64
+    },
+    "think": "xhigh",
+    "prefix": "",
+    "renderer": "glimmer-1.5",
+    "parser": "glimmer",
+    "prior_profile": "muse-glimmer-1-5-mlx-nvfp4-xhigh-ollama04025-v1",
+    "prior_cell": "g001",
+    "prior_plan_sha256": "ad25568769c17fbb3d03ca390253dee5bd293490e2e88765cd1889ac2beacc3e"
+  },
+  {
+    "name": "qwen4:35b-a3b-dflash2-nvfp4",
+    "digest": "43527c09f44fa6a1a93595f6f666bdd36de03411cb3eee8848dfc8c6f6087b56",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0
+    },
+    "think": "xhigh",
+    "prefix": "",
+    "renderer": "qwen4",
+    "parser": "qwen4",
+    "prior_profile": "qwen4-35b-a3b-dflash2-nvfp4-xhigh-ollama04022-v1",
+    "prior_cell": "q001",
+    "prior_plan_sha256": "1f1bb3930b9bebd4588e6c1cab4afeeb0b59be112c07b02a160e5fad5d3d5901"
+  },
+  {
+    "name": "ripple-preview:65b",
+    "digest": "0e919750fcf07a5105d7655097b031002d6456ec2d29cebc9b54d24dd92c53f5",
+    "num_ctx": 131072,
+    "sampling": {
+      "temperature": 0.8,
+      "top_p": 0.9,
+      "top_k": 40,
+      "min_p": 0.0,
+      "repeat_penalty": 1.0,
+      "presence_penalty": 0.0
+    },
+    "think": null,
+    "prefix": "",
+    "renderer": "ripple",
+    "parser": "ripple",
+    "prior_profile": "ripple65b-model-managed-ollama04022-technical-defaults-v1",
+    "prior_cell": "r001",
+    "prior_plan_sha256": "1c6ba4469122769bd9132848632cf46764c18ca4572b0a3a8f0d49ee6157fb1a"
+  }
+]

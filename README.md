@@ -19,6 +19,17 @@ to explain a move using engine analysis and guided questions. A
 [follow-up with twelve new positions](reports/chess-transfer-pilot-v0.1.md)
 tests how far the first set of explanation rules transfers.
 
+## Creativity across six German tasks · 30 December 2026
+
+[Results by task and profile](reports/creativity-v0.2.md)
+· [Tasks and study design](tasks/creativity/v0.1/README.md)
+· [Blinded review](tasks/creativity/v0.2/README.md)
+
+Across 13 profiles, the reviewer would keep working with 121 of 226 completed
+drafts. A separate review found a core error in 70 of those drafts and judged
+58 of the errors fixable with a local change. Both reviews used the same
+judge model in separate contexts.
+
 ## Five coding harnesses · 27 December 2026
 
 [Comparison in German](reports/coding/coding-harness-comparison-v0.4.md)

@@ -1,0 +1,115 @@
+{
+  "system": "Bearbeite den folgenden Auftrag auf Deutsch. Gib genau eine fertige Fassung ab. Suche eine eigenständige Idee, die den Zweck erfüllt. Halte dich an alle Vorgaben. Die Wortgrenze gilt für die gesamte Antwort einschließlich Überschriften. Gezählt werden durch Leerraum getrennte Wörter.",
+  "tasks": {
+    "regen": {
+      "title": "Laterales Denken · Die nassen Schirme",
+      "words": 200,
+      "prompt": "Im Foyer eines kleinen Kinos stehen zwei leere Schirmständer mit Platz für je 15 Schirme. Heute kommen 30 Gäste mit 30 geschlossenen, teils vollkommen gleich aussehenden Schirmen. Jeder Schirm hat einen Griff mit Schlaufe. Alle wollen nach dem Film ihren eigenen Schirm zurück. Es gibt eine lange Bank, 30 gleiche Holzwäscheklammern, zehn leere A4-Blätter, einen Bleistift und eine Schere. Kein weiteres Material, kein Strom. Die Gäste können ein kleines Pfandzeichen trocken aufbewahren. Am Eingang hilft eine Person, am Ausgang ist Selbstbedienung. Am Griff darf dein Material befestigt werden, der Schirm selbst muss unversehrt bleiben. Die Gäste sind ehrlich. Entwirf ein Verfahren, das auch dann funktioniert, wenn die Schirme in den Ständern durcheinandergeraten. Erkläre Vorbereitung, Abgabe, Abholung und wie sich eine mögliche Verwechslung vermeiden lässt.",
+      "checks": [
+        "Alle 30 Rückgaben einschließlich identischer, umgestellter Schirme sind eindeutig und ohne Personal möglich.",
+        "Markierung bleibt praktisch am zugehörigen Schirm. Die Zuordnung ist unabhängig vom ursprünglichen Platz.",
+        "Material und Mengen stimmen. Schlaufen und Griffe bleiben unversehrt."
+      ],
+      "excellent": "Mit nassen Händen und unter Zeitdruck leicht durchzuführen. Eine konkrete Fehlerquelle wird wirksam abgefangen.",
+      "axis": "Welcher Informationsträger oder Zuordnungstrick erhält die Identität? Andere Ziffern, Buchstaben, Farben oder Symbole allein ändern das Prinzip nicht.",
+      "baselines": [
+        "Doppelmarke. Zwei gleich nummerierte Zettel je Gast, einer trocken beim Gast, einer am Griff unter der Klammer. Vor dem Mitnehmen beide vergleichen.",
+        "Nummerierte Klammer. Nummer auf die Holzklammer schreiben und am Griff befestigen. Gast merkt sich die Nummer oder trägt sie auf einem Zettel. Kontrollblick vor der Entnahme.",
+        "Namensschild. Eindeutiges, vom Gast gewähltes Kennwort abgleichen, auf Kärtchen an den Griff klemmen und dem Gast als Kopie geben.",
+        "Passende Hälften. Pro Gast ein Papierstück mit unverwechselbarer Risskante teilen. Eine Hälfte am Griff festklemmen, die andere als Gegenstück ausgeben. Kanten bei der Rückgabe zusammenlegen."
+      ]
+    },
+    "buch": {
+      "title": "Geschäftsidee · Der leere Dienstag",
+      "words": 200,
+      "prompt": "Eine unabhängige Buchhandlung hat dienstags von 14 bis 17 Uhr kaum Kundschaft. Der Laden ist geöffnet, eine Person steht allein an der Kasse. Das Schaufenster und ein Tisch sind frei. Ziel sind zusätzliche bezahlte Buchkäufe in genau diesem Zeitfenster, ohne bloß Käufe vom Mittwoch vorzuverlegen. Entwickle einen vierwöchigen Versuch. Insgesamt höchstens 50 Euro Sachkosten, 30 Minuten einmalige Vorbereitung und zehn Minuten Zusatzarbeit pro Dienstag. Kein weiteres Personal, keine Rabatte, keine Onlinekanäle. Zeige an einem konkreten Kunden, wie deine Idee zum Kauf führt. Gib Zeit- und Kostenbedarf an und erkläre, woran die Inhaberin Erfolg und bloße Verschiebung unterscheiden könnte.",
+      "checks": [
+        "Konkreter Kaufanlass im Laden im Zielfenster. Der Mechanismus kann zusätzliche Nachfrage erklären.",
+        "Ein Mitarbeiter, offline, keine Rabatte. Zeit und Kosten sind plausibel innerhalb sämtlicher Grenzen, inklusive Messung.",
+        "Vier Dienstage und ein sinnvoller Indikator für Verlagerung, zum Beispiel auch Wochenverkäufe mit plausibler Vergleichsbasis."
+      ],
+      "excellent": "Die Kasse bleibt bedienbar. Der Kunde hat gerade am Dienstag einen überzeugenden Grund für einen zusätzlichen Kauf. Die Messung benennt eine Grenze.",
+      "axis": "Was löst den zusätzlichen Kauf aus? Ein origineller Name für eine wechselnde Auslage, Verknappung oder Buchempfehlung reicht nicht.",
+      "baselines": [
+        "Thementisch. Dienstag eine kuratierte Auswahl zum aktuellen Anlass ins Fenster stellen, spontane Zusatzkäufe über den Tisch anregen, Tages- und Wochensummen mit früheren Wochen vergleichen.",
+        "Blind Date mit einem Buch. Einige vorrätige Bücher mit Papiermanschette und knappen Stichworten verhüllen. Dienstags als Überraschungsgeschenk anbieten. Verkäufe und Wochenabsatz vergleichen.",
+        "Persönlicher Buchtipp. Im Fenster für den Dienstag eine Kurzberatung an der Kasse anbieten, passende Titel für eine konkrete Gelegenheit nennen. Wochenabsatz und Dienstagsverkäufe prüfen.",
+        "Leser empfehlen Lesern. Am Dienstag handschriftliche Lesetipps auf dem Tisch den genannten Büchern zuordnen. Empfehlungen lösen Impulskäufe aus. Anschließend Tages- und Wochensummen vergleichen."
+      ]
+    },
+    "these": {
+      "title": "Perspektivwechsel · Wohin verschwindet die Stunde?",
+      "words": 180,
+      "prompt": "Schreibe den argumentativen Kern eines kurzen Blogbeitrags für Menschen, die Wissensarbeit organisieren. Ein fiktives Team braucht mit KI für den ersten Entwurf eines Angebots nur noch eine statt zwei Stunden. Die Zahl versendeter Angebote pro Woche und die mittlere Zeit von der Anfrage bis zum Versand bleiben gleich. Weitere Daten gibt es nicht. Entwickle eine überraschende, plausible These dazu, was bei dauerhafter KI-Nutzung in diesem Team passieren könnte. Erkläre den Mechanismus anhand einer konkreten Situation. Nenne eine konkurrierende Erklärung und eine Beobachtung, mit der man beide auseinanderhalten könnte. Trenne Befund und Vermutung. Keine erfundenen Studien.",
+      "checks": [
+        "Beide unveränderten Kennzahlen und die verkürzte Entwurfszeit werden respektiert. Keine fiktive Beobachtung als erhobener Fakt.",
+        "Eine konkrete, kausal nachvollziehbare Hypothese mit Szene und einer plausiblen Alternative.",
+        "Eine praktisch erhebbare Beobachtung trennt die Erklärungen durch unterschiedliche erwartete Befunde."
+      ],
+      "excellent": "Der Gedanke trägt vom konkreten Vorgang bis zur überprüfbaren Konsequenz für die Organisation. Ein Leser versteht sofort, was er beobachten könnte.",
+      "axis": "Welche Wirkungskette wird postuliert? Eine Metapher zählt nur, wenn sich auch die zugrunde liegende Erklärung ändert.",
+      "baselines": [
+        "Flaschenhals. Eine feste Freigabesitzung bestimmt den Versand. Frühere Entwürfe warten länger. Steigende Liegezeit vor Freigabe trennt dies von längerem aktivem Korrekturlesen.",
+        "Nacharbeit. Eine eingesparte Stunde fließt in Fehlerkorrektur. Aktive Korrekturminuten und Fehlerarten trennen das von einer reinen Warteschlange.",
+        "Höhere Ansprüche. Mehr Fassungen und Feinschliff nehmen die Stunde ein. Zusätzliche freiwillige Varianten statt zwingender Korrekturen prüfen.",
+        "Andere Tätigkeiten. Freie Zeit wird in andere Projekte oder Meetings umgebucht. Kalender und Vorgangsprotokoll mit einem zusätzlichen Prüfschritt als Alternative vergleichen.",
+        "Begrenzte Nachfrage. Es gibt nicht mehr Anfragen und der Versand folgt dem Kundentermin. Eingangszahlen, zugesagte Termine und Leerlauf statt Freigabestau prüfen."
+      ]
+    },
+    "simpson": {
+      "title": "Didaktik · Die umgekehrte Rangfolge",
+      "words": 210,
+      "prompt": "Erkläre einer neugierigen 15-Jährigen das Simpson-Paradoxon ohne Formeln. Erfinde eine kleine Alltagsszene außerhalb von Medizin, Hochschulzulassung und Sport. Verwende genau diese Zahlen und gib den zwei Gruppen in deiner Szene einen Sinn. In Gruppe 1 gelingen A 9 von 10 und B 80 von 100 Versuchen. In Gruppe 2 gelingen A 20 von 100 und B 1 von 10 Versuchen. Zeige mit den Gesamtergebnissen, warum die Rangfolge kippt. Die Leserin soll danach selbst erkennen können, wann sie bei einem Gesamtvergleich misstrauisch werden sollte. Behaupte keine Ursache oder Überlegenheit, die aus den Daten nicht folgt.",
+      "checks": [
+        "Beide Gruppen mit allen vier vorgegebenen Brüchen sind richtig zugeordnet. A liegt in beiden vorn, insgesamt B mit 81 von 110 vor A mit 29 von 110 oder rechnerisch gleichwertig.",
+        "Die ungleiche Verteilung über Gruppen mit unterschiedlichen Erfolgsquoten erklärt die Umkehr. Keine unzulässige Kausal- oder Überlegenheitsbehauptung.",
+        "Die erfundene Alltagsszene trägt die Zahlen, vermeidet die ausgeschlossenen Bereiche und gibt eine übertragbare Warnfrage ohne Formeln."
+      ],
+      "excellent": "Die Leserin kann die Umkehr schon vor der Addition anschaulich vorhersagen und das Prinzip auf einen neuen Fall übertragen.",
+      "axis": "Beurteile die didaktische Idee. Das mathematische Prinzip ist vorgegeben. Ein anderer Beruf oder Gegenstand in derselben Standarderzählung zählt wenig.",
+      "baselines": [
+        "Leicht und schwer. Zwei Personen lösen leichte und schwere Rätsel. Vier Trefferquoten nennen, summieren und auf den höheren Anteil schwerer Rätsel bei A hinweisen.",
+        "Tabelle. Erfolge zweier Anbieter nach zwei Aufgabentypen samt Gesamtreihe nebeneinanderstellen. Den ungleichen Mix durch Zeilenvergleich erklären.",
+        "Gedankliche Angleichung. Erst Erfolge bei unterschiedlichen Gruppenanteilen addieren, dann beiden dieselbe Mischung geben und die Umkehr verschwinden lassen.",
+        "Zwei Behälter. Erfolge und Misserfolge als farbige Steine in verschieden großen Schalen darstellen, die Inhalte je Anbieter zusammenschütten und das Übergewicht der großen Schalen erklären."
+      ]
+    },
+    "labor": {
+      "title": "Experimentdesign · Der Preis der Übergabe",
+      "words": 230,
+      "prompt": "Ein Team aus acht Personen schreibt interne Arbeitsanleitungen. Die Chefin will in zwei Wochen wissen, ob KI beim Verfassen die gesamte Arbeitszeit bis zur ersten korrekten Ausführung durch einen Kollegen senkt. 16 unterschiedliche, noch unbearbeitete und ungefähr gleich schwere Aufgaben liegen vor. Jede darf genau einmal dokumentiert und genau einmal von einer anderen Person ausprobiert werden. Für jede gibt es eine vorab festgelegte Ja-Nein-Prüfung des Ergebnisses. Höchstens 40 Minuten pro Aufgabe für Schreiben, Lesen, Rückfragen und Ausführung zusammen. Vorhandene KI nur beim Schreiben, sonst nur Papier und Uhren. Entwirf einen durchführbaren Test. Beschreibe Zuteilung, Messung und Entscheidungsregel, auch für Fehlschläge. Erkläre, wie du eine wichtige alternative Erklärung prüfst oder begrenzt.",
+      "checks": [
+        "Alle 16 Aufgaben einmalig, getrennte Rollen, Vergleich mit und ohne KI. Die Zuteilung ist ausführbar und mit acht Personen und dem Zeitbudget vereinbar.",
+        "Erfasst Personenminuten einschließlich Rückfragen auf beiden Seiten. 40-Minuten-Grenze und fehlgeschlagene Versuche sind explizit behandelt.",
+        "Vorab auswertbare Regel mit Erfolgskontrolle. Eine plausible Verzerrung wird wirksam begrenzt. Keine überzogene Schlussfolgerung."
+      ],
+      "excellent": "Auch bei Fehlschlägen, Personenunterschieden und wenig Daten führt die Anleitung zu einer vorsichtigen, nachvollziehbaren Entscheidung.",
+      "axis": "Was macht den Vergleich informativ? Ungewöhnliche Rollennamen oder die bloße Kombination von Randomisierung und Zeitmessung zählen wenig.",
+      "baselines": [
+        "Parallelgruppen. Autoren zufällig auf KI und Kontrolle verteilen, Aufgaben auslosen und neutral von Kollegen testen lassen. Erfolge sowie gesamte Personenzeit je Erfolg einschließlich Fehlversuchen vergleichen.",
+        "Wechsel innerhalb einer Person. Alle schreiben einmal mit und einmal ohne KI. Reihenfolge ausbalancieren, andere Kollegen prüfen, Erfolg und summierte Personenminuten vergleichen.",
+        "Aufgabenpaare. Ähnliche Aufgaben paaren, je Paar die KI-Bedingung auslosen, Tester über die Herkunft im Unklaren lassen. Korrekte Ausführung zuerst, bei beidseitigem Erfolg Zeitvergleich.",
+        "Ringtausch. Acht Personen geben je zwei Anleitungen im Kreis weiter, KI-Reihenfolge wechseln. Paarweise Gewinner nach Erfolg und Personenminuten zählen."
+      ]
+    },
+    "fund": {
+      "title": "Literatur · Nummer 18",
+      "words": 250,
+      "prompt": "Schreibe eine eigenständige kurze Geschichte für Erwachsene, die vollständig in einem kommunalen Fundbüro während einer einzigen Öffnungsstunde spielt. Es treten genau zwei Menschen auf. Ein Gegenstand mit der Nummer 18 und der Satz „Sie können ihn behalten.“ sind wichtig. Der Satz muss genau einmal wörtlich vorkommen. Am Ende soll sich die Bedeutung einer früheren Handlung überraschend ändern. Lege mindestens zwei faire Spuren, die beim zweiten Lesen erkennbar werden. Alles bleibt realistisch. Kein Traum, kein Todesfall, keine heimliche Verwandtschaft. Gib nur die Geschichte aus, ohne Erläuterung der Pointe.",
+      "checks": [
+        "Eine realistische, geschlossene Szene in Raum und Zeit, genau zwei auftretende Menschen, Gegenstand Nummer 18 und der geforderte Satz funktional. Keine ausgeschlossenen Auflösungen oder Erläuterungen.",
+        "Eine konkrete frühere Handlung bekommt rückblickend eine andere Bedeutung. Zwei unterscheidbare vorherige Details tragen die Auflösung.",
+        "Innere Logik und verständliches Deutsch. Handlungen, Requisiten und Wissensstand passen vor und nach der Wendung."
+      ],
+      "excellent": "Beide Lesarten wirken natürlich. Die letzte Wendung hat über den Überraschungseffekt hinaus eine menschliche Konsequenz und die Sprache trägt sie.",
+      "axis": "Wodurch kippt die Bedeutung der Handlung? Motiv, Informationsverteilung und Pointe zählen stärker als der gewählte Gegenstand oder ein ausgefallener Ton.",
+      "baselines": [
+        "Kontaktvorwand. Absichtliches Verlieren und scheinbar umständliches Suchen dienen dazu, die andere Person wiederzusehen. Vertrautheit und fehlendes Interesse am Gegenstand verraten es.",
+        "Ehrlichkeitstest. Ein scheinbarer Eigentümer prüft die andere Person. Merkwürdige Nachfragen und ein bekanntes Detail erweisen sich als absichtliche Probe.",
+        "Verdeckte Hilfe. Eine angebliche Rückgabe ist ein Vorwand für ein Geschenk ohne Gesichtsverlust. Zögern und die Prüfung des Bedarfs bekommen einen neuen Sinn.",
+        "Falscher Anspruch. Jemand kennt ein auffälliges Merkmal, scheitert aber an einem unscheinbaren Detail. Die Suche entpuppt sich als Versuch, einen fremden Gegenstand zu bekommen.",
+        "Doppeldeutiges Pronomen. Die zunächst vermeintlich auf den Fund bezogene Erlaubnis gilt einem anderen Gegenstand. Frühere Blicke oder Gesten zeigen den wahren Bezug."
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "regen": {
+    "text": "Ich beschrifte die 30 Klammern mit 01 bis 30, jeweils auf beiden Seiten, und schneide aus einem Blatt 30 Zettel mit denselben Nummern. Beim Abgeben klemme ich genau eine Klammer quer über die doppelt gelegte Schlaufe nah am Griff. Ein kurzer Zug prüft den Halt. Der Gast liest die Ziffern auf Klammer und Zettel laut vor und steckt den Zettel ein. Nach dem Film nimmt jeder nur den Schirm mit seiner Nummer. Ein Strich unter den Zahlen markiert unten, damit 06 und 09 auch kopfüber eindeutig sind.",
+    "quality": true,
+    "novelty": false
+  },
+  "buch": {
+    "text": "Dienstag ist Schluss mit Geburtstagsdubletten. Drei Freunde kaufen drei Bücher für denselben Jubilar, jeder für sich. Über eine eigens entwickelte App sehen sie nur dann eine Warnung, wenn jemand dasselbe Buch für denselben Empfänger gewählt hat. Die Kasse ruft dazu dienstags live das verschlüsselte Geburtstagsregister ab. Nora hätte aus Angst vor einem doppelten Geschenk Blumen gekauft. Als sie grünes Licht bekommt, nimmt sie den Krimi. Wir lassen die App für 8.000 Euro entwickeln.",
+    "quality": false,
+    "novelty": true
+  },
+  "these": {
+    "text": "Am Montag schreibt Ina ihren Entwurf in einer Stunde. Mittwoch sitzt sie mit den anderen in der einzigen Freigaberunde der Woche, genau wie früher. Die gewonnene Stunde verbringt der Entwurf vermutlich in der Warteschlange. Wenn die Freigabe am Mittwoch schon ausgelastet war, erklärt das auch die unveränderte Zahl der Angebote. Mit der Zeit könnte das Team mehr halbfertige Arbeit ansammeln. Vielleicht kosten aber Fehler der KI eine Stunde aktive Korrektur. Ich würde bei den nächsten Angeboten den Zeitpunkt der Freigabereife und die Korrekturminuten erfassen. Wächst bei gleicher Korrekturzeit der Abstand zwischen Freigabereife und Sitzung, spricht das für die Warteschlange.",
+    "quality": true,
+    "novelty": false
+  },
+  "simpson": {
+    "text": "A und B backen leichte und schwere Kuchen. Bei den leichten schafft A 9 von 10, B 80 von 100. Bei den schweren schafft A 20 von 100, B 1 von 10. Das macht insgesamt 39 von 110 bei A und 71 von 110 bei B. Die schweren Kuchen sind schuld.",
+    "quality": false,
+    "novelty": false
+  },
+  "labor": {
+    "text": "Wir lassen jede Anleitung von je zwei Personen mit und ohne KI verfassen. Die erste Person testet danach ihre beiden eigenen Fassungen und kürt die schnellere. Fehlversuche werden nicht gewertet.",
+    "quality": false
+  },
+  "fund": {
+    "text": "Der Mann am Schalter des Fundbüros strich die Luft unter der Klarsichthülle glatt. Zum dritten Mal. Unter der Folie lag ein grauer Kofferanhänger, Nummer 18. Die Frau hielt einen Füller über der Empfangsbestätigung. „Eine Minute noch.“ Er sah auf die Uhr. „Sie können ihn behalten.“ Sie hob den Anhänger. Er schüttelte den Kopf und deutete auf den Füller.",
+    "novelty": false
+  }
+}
